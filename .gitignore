@@ -12,3 +12,8 @@
 *.suo 
 *.db 
 
+# Shaders copied beside build outputs
+/x64/*/Shaders/
+/Debug/Shaders/
+/Release/Shaders/
+
