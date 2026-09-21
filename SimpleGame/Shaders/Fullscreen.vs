@@ -1,5 +1,6 @@
 #version 330 core
 out vec2 v_UV;
+
 void main()
 {
     // One oversized triangle avoids seams; UVs match OpenGL's bottom-left textures.

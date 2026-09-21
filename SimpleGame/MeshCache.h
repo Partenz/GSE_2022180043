@@ -1,0 +1,55 @@
+#pragma once
+#include "Dependencies/glew.h"
+#include "RenderTypes.h"
+#include <array>
+#include <cstddef>
+#include <vector>
+
+// Immutable primitive meshes shared by every draw in one OpenGL context.
+class MeshCache
+{
+public:
+
+    enum class Kind
+    {
+        Triangle,
+        Quad,
+        Ellipse,
+        Count
+    };
+
+    struct Mesh
+    {
+        // CPU vertices are retained for occlusion queries; GPU vertices never change.
+        std::vector<Point> vertices;
+        GLint first = 0;
+        GLsizei count = 0;
+    };
+
+    MeshCache() = default;
+    ~MeshCache();
+    MeshCache(const MeshCache&) = delete;
+    MeshCache& operator=(const MeshCache&) = delete;
+
+    bool Initialize();
+
+    bool IsInitialized() const
+    {
+        return m_VertexBuffer != 0;
+    }
+
+    GLuint VertexBuffer() const
+    {
+        return m_VertexBuffer;
+    }
+
+    const Mesh& Get(Kind kind) const
+    {
+        return m_Meshes[static_cast<size_t>(kind)];
+    }
+
+private:
+
+    std::array<Mesh, static_cast<size_t>(Kind::Count)> m_Meshes;
+    GLuint m_VertexBuffer = 0;
+};

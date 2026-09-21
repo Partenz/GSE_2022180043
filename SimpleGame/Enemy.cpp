@@ -1,0 +1,321 @@
+#include "stdafx.h"
+#include "World.h"
+#include <algorithm>
+#include <cmath>
+
+Enemy::Enemy(World& world) : WorldActor(world)
+{
+    drawOrder = 5;
+    updateOrder = 30;
+    tickEnabled = true;
+}
+
+void Enemy::Update(float dt)
+{
+    if (m_World.m_Player->progress.dead)
+    {
+        return;
+    }
+    auto& enemy = *this;
+    const bool safe =
+        std::hypot(m_World.m_Player->X(), m_World.m_Player->Y()) < LevelOne::SafeRadius;
+    if (m_World.m_Level.cleared ||
+        (!boss && (std::hypot(X() - m_World.m_Player->X(), Y() - m_World.m_Player->Y()) > 22.0 ||
+                   !m_World.HasNavigationPath(X(), Y()))))
+    {
+        Destroy();
+        return;
+    }
+    if (enemy.health <= 0.0f)
+    {
+        ++m_World.m_Player->progress.life.kills;
+        m_World.GainExperience(enemy.boss ? 40 : 3);
+        m_World.SpawnLoot(enemy.X(), enemy.Y(), DropKind::Soul, enemy.boss ? 40 : 8);
+        if (enemy.boss || m_World.m_Player->progress.life.kills % 4 == 0)
+        {
+            m_World.SpawnLoot(enemy.X(), enemy.Y(), DropKind::Heal, 30);
+        }
+        if (enemy.boss || m_World.m_Player->progress.life.kills % 5 == 0)
+        {
+            m_World.SpawnLoot(enemy.X(), enemy.Y(), DropKind::Upgrade, 1);
+        }
+        if (enemy.boss)
+        {
+            m_World.m_Level.cleared = true;
+            m_World.m_Scene.ClearChildren(m_World.m_EnemyRoot);
+            m_World.Notify(
+                L"레벨 1 완료! 잿빛 수호자를 쓰러뜨렸습니다. 남은 아이템을 모으고 자유롭게 "
+                L"탐험하세요.");
+        }
+        enemy.Destroy();
+        return;
+    }
+
+    enemy.hitFlash = (std::max)(0.0f, enemy.hitFlash - dt);
+    enemy.attackTimer -= dt;
+    const double distance =
+        std::hypot(enemy.X() - m_World.m_Player->X(), enemy.Y() - m_World.m_Player->Y());
+    if (safe || distance > 22.0 || m_World.m_Level.cleared)
+    {
+        enemy.windup = 0.0f;
+        return;
+    }
+
+    if (enemy.boss && enemy.windup > 0.0f)
+    {
+        enemy.windup -= dt;
+        if (enemy.windup <= 0.0f)
+        {
+            if (distance < 2.6 &&
+                m_World.ClearShot(
+                    enemy.X(), enemy.Y(), m_World.m_Player->X(), m_World.m_Player->Y()))
+            {
+                m_World.DamagePlayer(24.0f);
+            }
+            enemy.attackTimer = enemy.health < enemy.maxHealth * 0.5f ? 2.2f : 3.2f;
+        }
+    }
+    else if (enemy.boss && distance < 3.1 && enemy.attackTimer <= 0.0f)
+    {
+        enemy.windup = 1.0f;
+    }
+    else
+    {
+        const Point direction = m_World.FlowDirection(enemy.X(), enemy.Y());
+        const float speed = enemy.boss ? 1.25f : enemy.fast ? 2.0f : 1.45f;
+        if (distance > (enemy.boss ? 1.6 : 0.65))
+        {
+            const double nx = enemy.X() + direction.x * speed * dt;
+            const double ny = enemy.Y() + direction.y * speed * dt;
+            if (std::hypot(nx, ny) >= LevelOne::SafeRadius)
+            {
+                m_World.MoveUnit(enemy, direction.x * speed * dt, direction.y * speed * dt);
+            }
+        }
+        if (!enemy.boss && distance < 0.85 && enemy.attackTimer <= 0.0f &&
+            m_World.ClearShot(enemy.X(), enemy.Y(), m_World.m_Player->X(), m_World.m_Player->Y()))
+        {
+            m_World.DamagePlayer(enemy.fast ? 12.0f : 9.0f);
+            enemy.attackTimer = 1.0f;
+        }
+    }
+
+    if (m_World.m_Player->progress.dead)
+    {
+        return;
+    }
+}
+
+void Enemy::Draw(Renderer& r) const
+{
+    const auto& enemy = *this;
+
+    const Point p = m_World.Project(enemy.X(), enemy.Y());
+    const float z = m_World.m_Zoom;
+    const float scale = z * (enemy.boss ? 1.75f : 1.0f);
+    const float facing =
+        (m_World.m_Player->X() - enemy.X()) - (m_World.m_Player->Y() - enemy.Y()) < 0 ? -1.0f
+                                                                                      : 1.0f;
+    const float phase =
+        m_World.m_Time * (enemy.fast ? 11.0f : 6.0f) + static_cast<float>(enemy.Id() % 97) * 0.37f;
+    const double distance =
+        std::hypot(enemy.X() - m_World.m_Player->X(), enemy.Y() - m_World.m_Player->Y());
+    const bool chasing =
+        distance > (enemy.boss ? 1.6 : 0.65) && distance < 22.0 &&
+        std::hypot(m_World.m_Player->X(), m_World.m_Player->Y()) >= LevelOne::SafeRadius &&
+        enemy.windup <= 0.0f;
+    const float stride = chasing ? std::sin(phase) * 2.0f : 0.0f;
+    const float breathing = std::sin(phase * 0.5f) * 0.6f;
+    const float raised = enemy.windup > 0.0f ? (1.0f - enemy.windup) * 15.0f : 0.0f;
+    const float variation = static_cast<float>(enemy.Id() % 3) * 0.025f;
+
+    // Local silhouettes use the existing cached triangle/quad meshes. Mirroring
+    // and animation affect only draw instances, never the shared geometry.
+    auto at = [&](Point local)
+    {
+        return Point{p.x + local.x * scale * facing, p.y + local.y * scale};
+    };
+    auto triangle = [&](Point a, Point b, Point c, Color color)
+    {
+        r.Polygon({at(a), at(b), at(c)}, color);
+    };
+    auto quad = [&](Point a, Point b, Point c, Point d, Color color)
+    {
+        r.Polygon({at(a), at(b), at(c), at(d)}, color);
+    };
+    auto line = [&](Point a, Point b, float width, Color color)
+    {
+        r.Line(at(a), at(b), width * scale, color);
+    };
+    auto flesh = [&](Color color)
+    {
+        if (enemy.hitFlash > 0.0f)
+        {
+            color.r = color.r * 0.35f + 0.62f;
+            color.g = color.g * 0.35f + 0.49f;
+            color.b = color.b * 0.35f + 0.37f;
+        }
+        return color;
+    };
+
+    const Color outline = flesh({0.12f, 0.13f, 0.12f});
+    const Color bone = flesh({0.78f, 0.72f, 0.53f});
+    const Color mouth = {0.13f, 0.045f, 0.035f};
+    const Color eye = {1.0f, 0.46f, 0.16f, 1.0f, enemy.windup > 0.0f ? 5.0f : 3.6f};
+    r.Ellipse(p, (enemy.fast ? 24.0f : 18.0f) * scale, 6 * scale, {0.035f, 0.06f, 0.045f, 0.40f});
+
+    if (enemy.fast && !enemy.boss)
+    {
+        const Color hide = flesh({0.43f + variation, 0.24f, 0.18f});
+        const Color mane = flesh({0.23f, 0.16f, 0.14f});
+        const Color flank = flesh({0.57f + variation, 0.34f, 0.23f});
+
+        // A low, forward-reaching wolf shape, with a jagged mane and hooked tail.
+        quad({-17, -21}, {-31, -29}, {-27, -16}, {-14, -13}, mane);
+        triangle({-31, -29}, {-34, -34}, {-29, -19}, outline);
+        for (float side : {-1.0f, 1.0f})
+        {
+            const float hip = side * 13.0f;
+            const float step = side * stride;
+            quad({hip - 4, -16}, {hip + 3, -15}, {hip + 5 + step, -5}, {hip - 1 + step, -3}, mane);
+            quad({hip - 1 + step, -5},
+                 {hip + 5 + step, -5},
+                 {hip + 7 - step, 1},
+                 {hip - 3 - step, 1},
+                 hide);
+            triangle({hip + 3 - step, -1}, {hip + 9 - step, 2}, {hip + 4 - step, 2}, bone);
+        }
+        quad({-21, -24 + breathing}, {-7, -30 + breathing}, {15, -25}, {21, -13}, outline);
+        quad({-20, -21 + breathing}, {1, -27 + breathing}, {18, -17}, {-13, -10}, hide);
+        triangle({-12, -21}, {4, -24}, {12, -13}, flank);
+        for (int i = 0; i < 4; ++i)
+        {
+            const float x = -15.0f + i * 6.0f;
+            triangle(
+                {x - 4, -24}, {x - 5, -32 - static_cast<float>(i % 2) * 3}, {x + 5, -26}, mane);
+        }
+
+        quad({9, -29}, {22, -27}, {28, -17}, {15, -13}, mane);
+        triangle({10, -28}, {9, -39}, {18, -30}, outline);
+        triangle({18, -28}, {24, -36}, {25, -23}, hide);
+        quad({16, -24}, {27, -23}, {34, -17}, {23, -12}, hide);
+        quad({20, -17}, {33, -17}, {29, -10}, {19, -12}, mouth);
+        triangle({23, -17}, {27, -16}, {25, -9}, bone);
+        triangle({29, -16}, {32, -16}, {30, -11}, bone);
+        triangle({32, -21}, {36, -18}, {31, -16}, outline);
+        triangle({19, -25}, {25, -23}, {20, -21}, eye);
+        line({17, -28}, {26, -25}, 2.0f, outline);
+        line({-6, -22}, {-2, -16}, 1.4f, bone);
+        line({-2, -23}, {2, -17}, 1.2f, bone);
+    }
+    else
+    {
+        const Color hide =
+            flesh(enemy.boss ? Color{0.27f, 0.25f, 0.27f} : Color{0.32f + variation, 0.38f, 0.23f});
+        const Color plate =
+            flesh(enemy.boss ? Color{0.43f, 0.37f, 0.35f} : Color{0.44f + variation, 0.47f, 0.29f});
+        const Color dark =
+            flesh(enemy.boss ? Color{0.17f, 0.16f, 0.19f} : Color{0.23f, 0.27f, 0.16f});
+
+        // Heavy planted feet and long forearms frame the hunched torso.
+        for (float side : {-1.0f, 1.0f})
+        {
+            const float step = side * stride;
+            quad({side * 3, -15},
+                 {side * 11, -16},
+                 {side * 13, -4 + step},
+                 {side * 5, -3 + step},
+                 dark);
+            quad({side * 5, -5 + step},
+                 {side * 13, -5 + step},
+                 {side * 17, 1 + step},
+                 {side * 4, 1 + step},
+                 outline);
+            for (int claw = 0; claw < 3; ++claw)
+            {
+                const float x = side * (6.0f + claw * 3.0f);
+                triangle({x, -1 + step}, {x + side * 2, -1 + step}, {x + side * 2, 3 + step}, bone);
+            }
+
+            const float lift = enemy.boss ? raised : side * stride * 0.6f;
+            quad({side * 11, -33},
+                 {side * 22, -29 - lift * 0.3f},
+                 {side * 26, -12 - lift},
+                 {side * 17, -10 - lift},
+                 dark);
+            quad({side * 20, -19 - lift},
+                 {side * 27, -16 - lift},
+                 {side * 26, -7 - lift},
+                 {side * 17, -10 - lift},
+                 hide);
+            for (int claw = 0; claw < 3; ++claw)
+            {
+                const float x = side * (18.0f + claw * 3.0f);
+                triangle({x, -10 - lift},
+                         {x + side * 2.5f, -9 - lift},
+                         {x + side * 3, -2 - lift + claw},
+                         bone);
+            }
+
+            triangle({side * 10, -31},
+                     {side * 18, -46 - (enemy.boss ? 6.0f : 0.0f)},
+                     {side * 23, -28},
+                     plate);
+            triangle({side * 20, -27}, {side * 31, -35}, {side * 26, -19}, dark);
+        }
+
+        quad({-15, -35 + breathing}, {12, -38 + breathing}, {17, -18}, {-12, -13}, outline);
+        quad({-13, -32 + breathing}, {11, -35 + breathing}, {13, -16}, {-9, -13}, hide);
+        triangle({-12, -30}, {0, -34}, {-1, -17}, plate);
+        triangle({2, -34}, {13, -30}, {10, -20}, plate);
+        line({-6, -22}, {7, -26}, 1.5f, dark);
+
+        if (enemy.boss)
+        {
+            const Color ember = {
+                1.0f, 0.39f, 0.12f, 1.0f, enemy.health < enemy.maxHealth * 0.5f ? 5.0f : 3.5f};
+            line({-2, -32}, {2, -27}, 1.2f, ember);
+            line({2, -27}, {-3, -22}, 1.2f, ember);
+            line({-3, -22}, {1, -16}, 1.0f, ember);
+            line({2, -27}, {10, -29}, 0.9f, ember);
+        }
+
+        // Angular brow, sunken eye sockets and an open jaw replace the round face.
+        quad({-11, -43 + breathing}, {8, -45 + breathing}, {14, -31}, {-8, -28}, dark);
+        quad({-9, -40 + breathing}, {8, -42 + breathing}, {11, -31}, {-6, -29}, plate);
+        triangle({-10, -38}, {-19, -43}, {-11, -31}, hide);
+        triangle({9, -40}, {19, -43}, {13, -32}, hide);
+        quad({-7, -32}, {10, -33}, {7, -23}, {-4, -24}, mouth);
+        triangle({-6, -32}, {-2, -32}, {-3, -23}, bone);
+        triangle({6, -33}, {10, -33}, {7, -24}, bone);
+        triangle({0, -25}, {2, -29}, {3, -25}, bone);
+        triangle({-8, -39}, {-1, -36}, {-7, -35}, eye);
+        triangle({3, -37}, {10, -40}, {9, -35}, eye);
+        line({-10, -41}, {-1, -38}, 2.2f, dark);
+        line({2, -39}, {11, -43}, 2.2f, dark);
+
+        if (enemy.boss)
+        {
+            for (float side : {-1.0f, 1.0f})
+            {
+                quad({side * 7, -43}, {side * 17, -48}, {side * 24, -62}, {side * 12, -53}, bone);
+                triangle({side * 17, -48}, {side * 24, -62}, {side * 22, -45}, dark);
+                triangle({side * 3, -43}, {side * 5, -55}, {side * 9, -44}, plate);
+            }
+        }
+        else
+        {
+            triangle({-4, -42}, {-7, -49 - variation * 30}, {0, -44}, dark);
+            line({8, -43}, {5, -34}, 1.2f, bone);
+        }
+    }
+
+    const float width = (enemy.boss ? 54.0f : enemy.fast ? 46.0f : 36.0f) * scale;
+    const float top = p.y - (enemy.boss ? 69.0f : enemy.fast ? 44.0f : 55.0f) * scale;
+    r.Rect(p.x - width / 2, top, width, 4 * z, {0.13f, 0.16f, 0.15f});
+    r.Rect(p.x - width / 2,
+           top,
+           width * std::clamp(enemy.health / enemy.maxHealth, 0.0f, 1.0f),
+           4 * z,
+           {0.87f, 0.34f, 0.28f});
+}

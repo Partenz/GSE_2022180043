@@ -33,12 +33,14 @@ void main()
         vec2 texel = 1.0 / vec2(textureSize(u_Source, 0));
         result = vec3(0.0);
         for (int y = -1; y <= 1; y += 2)
+        {
             for (int x = -1; x <= 1; x += 2)
             {
-                vec3 sampleColor = texture(u_Source, v_UV + vec2(x,y) * texel * 0.5).rgb;
+                vec3 sampleColor = texture(u_Source, v_UV + vec2(x, y) * texel * 0.5).rgb;
                 // Extract before averaging so small flames survive downsampling.
                 result += (u_Mode == 0 ? extractBright(sampleColor) : sampleColor) * 0.25;
             }
+        }
     }
     FragColor = vec4(result, 1.0);
 }

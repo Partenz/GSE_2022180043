@@ -19,8 +19,8 @@ vec3 filmic(vec3 x)
 vec3 toSRGB(vec3 linearColor)
 {
     return mix(12.92 * linearColor,
-        1.055 * pow(linearColor, vec3(1.0 / 2.4)) - 0.055,
-        step(vec3(0.0031308), linearColor));
+               1.055 * pow(linearColor, vec3(1.0 / 2.4)) - 0.055,
+               step(vec3(0.0031308), linearColor));
 }
 
 void main()
@@ -30,8 +30,7 @@ void main()
     float edge = smoothstep(0.55, 1.30, radius);
     vec3 color = texture(u_Scene, v_UV).rgb;
     color = mix(color, texture(u_BlurredScene, v_UV).rgb, edge * u_EdgeBlurStrength);
-    vec3 bloom = texture(u_Bloom, v_UV).rgb * 0.65
-        + texture(u_WideBloom, v_UV).rgb * 0.35;
+    vec3 bloom = texture(u_Bloom, v_UV).rgb * 0.65 + texture(u_WideBloom, v_UV).rgb * 0.35;
     color += bloom * u_BloomStrength;
     color = max(color * u_Exposure, vec3(0.0));
     color = u_ToneMapping ? filmic(color) : clamp(color, 0.0, 1.0);

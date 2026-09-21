@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <cstddef>
 #include <initializer_list>
 #include <map>
@@ -6,51 +7,111 @@
 #include <utility>
 #include <vector>
 #include "Dependencies/glew.h"
+#include "RenderTypes.h"
+#include "MeshCache.h"
+#include "ShaderLibrary.h"
 #include "PostProcessing.h"
-
-struct Point { float x, y; };
-// RGB is authored in sRGB. Emission multiplies linear radiance in the HDR world pass.
-struct Color { float r, g, b, a = 1.0f, emission = 1.0f; };
 
 // Top-left screen origin, pixel coordinates, painter's order.
 class Renderer
 {
 public:
+
     Renderer(int width, int height);
     ~Renderer();
     Renderer(const Renderer&) = delete;
     Renderer& operator=(const Renderer&) = delete;
-    bool IsInitialized() const { return m_Program && m_VBO && m_VAO; }
+
+    bool IsInitialized() const
+    {
+        return m_Program && m_MeshCache.IsInitialized() && m_InstanceVBO && m_VAO;
+    }
+
     void Resize(int width, int height);
-    int Width() const { return m_Width; }
-    int Height() const { return m_Height; }
+
+    int Width() const
+    {
+        return m_Width;
+    }
+
+    int Height() const
+    {
+        return m_Height;
+    }
+
     void Begin(Color background);
     void FinishWorld();
-    PostProcessing& Post() { return m_Post; }
-    const PostProcessing& Post() const { return m_Post; }
+
+    PostProcessing& Post()
+    {
+        return m_Post;
+    }
+
+    const PostProcessing& Post() const
+    {
+        return m_Post;
+    }
+
     void Flush();
     void Polygon(std::initializer_list<Point> points, Color color);
+    // Corner RGBA is interpolated; the whole quad shares colors[0].emission.
+    void GradientQuad(const std::array<Point, 4>& corners, const std::array<Color, 4>& colors);
     void Rect(float x, float y, float width, float height, Color color);
     void Ellipse(Point center, float rx, float ry, Color color);
     void Line(Point a, Point b, float width, Color color);
     void Text(float x, float y, const std::string& text, Color color, bool large = false);
-    void Text(float x, float y, const std::wstring& text, Color color, bool large = false, float maxWidth = 0);
+    void Text(float x,
+              float y,
+              const std::wstring& text,
+              Color color,
+              bool large = false,
+              float maxWidth = 0);
     int TextLines(const std::wstring& text, float maxWidth, bool large = false);
-    // Mark a group of submitted shapes; do not Flush before fading that group.
-    size_t GeometryMark() const { return m_Vertices.size(); }
-    void FadeOccluder(size_t firstVertex, Point topLeft, Point bottomRight, float opacity);
+
+    // Opaque instance marker; do not Flush before fading the marked group.
+    size_t GeometryMark() const
+    {
+        return m_Instances.size();
+    }
+
+    void FadeOccluder(size_t firstInstance, Point topLeft, Point bottomRight, float opacity);
+
 private:
-    struct Vertex { float x, y, r, g, b, a, emission; };
-    struct Glyph { GLuint list = 0; float advance = 0; };
+
+    using MeshKind = MeshCache::Kind;
+
+    struct Instance
+    {
+        // Unit-square corners in screen pixels: top-left, top-right, bottom-right, bottom-left.
+        // Arbitrary quads retain their original shape; triangles use the first three corners.
+        std::array<Point, 4> corners;
+        std::array<Color, 4> colors;
+        MeshKind mesh;
+    };
+
+    struct Glyph
+    {
+        GLuint list = 0;
+        float advance = 0;
+    };
+
     const Glyph& GetGlyph(wchar_t character, bool large);
     std::vector<std::wstring> WrapText(const std::wstring& text, float maxWidth, bool large);
+    void BindInstances(size_t firstInstance);
+    static Point TransformPoint(const Instance& instance, Point local);
     void Triangle(Point a, Point b, Point c, Color color);
-    GLuint CompileShader(const char* filename, GLenum type);
-    GLuint CreateProgram(const char* vertexFile, const char* fragmentFile);
-    int m_Width, m_Height;
-    GLuint m_Program = 0, m_VBO = 0, m_VAO = 0;
+    int m_Width;
+    int m_Height;
+    GLuint m_Program = 0;
+    GLuint m_InstanceVBO = 0;
+    GLuint m_VAO = 0;
     GLint m_LinearOutput = -1;
+    GLint m_ViewportSize = -1;
+    // Owners precede their borrowers so cached GL resources outlive post-processing.
+    ShaderLibrary m_Shaders;
+    MeshCache m_MeshCache;
     PostProcessing m_Post;
-    std::vector<Vertex> m_Vertices;
+    std::vector<Instance> m_Instances;
+    size_t m_InstanceCapacity = 0;
     std::map<std::pair<wchar_t, bool>, Glyph> m_Glyphs;
 };

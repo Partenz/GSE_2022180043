@@ -1,81 +1,133 @@
 #pragma once
 #include "Renderer.h"
+#include "LevelOne.h"
+#include "SceneGraph.h"
+#include "GameActors.h"
+#include "WorldSession.h"
+#include "NavigationField.h"
 #include <array>
 #include <cstdint>
 #include <map>
 #include <set>
 #include <utility>
 
-// Rendering prototype only: transient world, no saves, AI service or death rules.
+// Expanding world with a Level 1 farming/combat tutorial. State lasts for this session.
 class World
 {
 public:
+
+    World();
     void Update(float dt, float screenX, float screenY, bool running);
     void Draw(Renderer& renderer);
     void Zoom(int direction);
     void ReturnHome();
     void Interact();
-    void ToggleChunks() { m_ShowChunks = !m_ShowChunks; }
-    void TogglePause() { m_Paused = !m_Paused; }
+    void StartNextLife();
+    void ToggleAttackRange();
+
+    void ToggleChunks()
+    {
+        m_ShowChunks = !m_ShowChunks;
+    }
+
+    void TogglePause()
+    {
+        m_Paused = !m_Paused;
+    }
 
 private:
+
     using Coord = std::int64_t;
-    static const int ChunkSize = 16;
-    enum class Ground { Grass, Path, Water, Flowers };
-    enum class Prop { None, Tree, Rock, Pillar, Chest, Herb, Lore, Shrine };
-    struct Tile { Ground ground; Prop prop; float tint; };
-    struct Chunk { std::array<Tile, ChunkSize * ChunkSize> tiles; };
-    struct Actor { double x, y; Color coat; const wchar_t* name; const wchar_t* line; };
-    struct House { double x, y; Color roof; };
-    struct Interaction
-    {
-        int actor = -1;
-        Coord x = 0, y = 0;
-        Prop object = Prop::None;
-    };
-    std::map<std::pair<Coord, Coord>, Chunk> m_Chunks;
-    std::array<Actor, 3> m_Actors = {{
-        { -1.2, 0.0, {0.67f,0.40f,0.23f}, L"마라 / 불꽃지기", L"돌아오는 이들을 위해, 이 불은 꺼뜨리지 않아요." },
-        { 2.0, 0.0, {0.40f,0.51f,0.59f}, L"엘리안 / 여행자", L"저 오래된 돌 너머에는 아직 아무도 모르는 길이 있어요." },
-        { 0.0, -2.5, {0.54f,0.44f,0.63f}, L"이보 / 정원사", L"오늘 조금만 돌봐 주면, 내일은 새싹이 돋아날 거예요." }
-    }};
-    std::array<House, 3> m_Houses = {{
-        {-4.0,-3.0,{0.46f,0.24f,0.19f}},
-        {3.0,-4.0,{0.29f,0.36f,0.38f}},
-        {-5.0,2.0,{0.48f,0.34f,0.22f}}
-    }};
-    double m_PlayerX = 0.0, m_PlayerY = 2.5;
-    double m_CameraX = 0.0, m_CameraY = 2.5;
-    float m_Zoom = 1.0f, m_Time = 0.0f, m_Walk = 0.0f;
-    float m_Width = 1280.0f, m_Height = 800.0f;
-    bool m_ShowChunks = false, m_Paused = false, m_Moving = false;
-    int m_Dialog = -1;
+    static const int ChunkSize = TerrainChunkSize;
+    using Chunk = TerrainChunkActor;
+    SceneGraph m_Scene;
+    ActorId m_TerrainRoot = 0;
+    ActorId m_VillageRoot = 0;
+    ActorId m_EnemyRoot = 0;
+    ActorId m_ProjectileRoot = 0;
+    ActorId m_LootRoot = 0;
+    ActorId m_LegacyRoot = 0;
+    PlayerActor* m_Player = nullptr;
+    std::map<std::pair<Coord, Coord>, ActorId> m_Chunks;
+    WorldSession m_Session;
+    NavigationField m_Navigation;
+    double m_CameraX = 0.0;
+    double m_CameraY = 2.5;
+    float m_Zoom = 1.0f;
+    float m_Time = 0.0f;
+    float m_Walk = 0.0f;
+    float m_Width = 1280.0f;
+    float m_Height = 800.0f;
+    bool m_ShowChunks = false;
+    bool m_Paused = false;
+    bool m_Moving = false;
+    ActorId m_Dialog = 0;
+    LevelOne m_Level;
     // Changes outlive chunk eviction, but not application exit.
     std::set<std::pair<Coord, Coord>> m_UsedObjects;
-    std::uint64_t m_Herbs = 0, m_Fragments = 0, m_Records = 0, m_Shrines = 0;
-    std::wstring m_ObjectTitle, m_ObjectMessage;
+    std::uint64_t m_Herbs = 0;
+    std::uint64_t m_Fragments = 0;
+    std::uint64_t m_Records = 0;
+    std::uint64_t m_Shrines = 0;
+    std::wstring m_ObjectTitle;
+    std::wstring m_ObjectMessage;
 
-    static std::uint64_t Hash(Coord x, Coord y);
-    static double Noise(double x, double y);
+    std::uint64_t Hash(Coord x, Coord y) const;
+    double Noise(double x, double y) const;
+    double RoadDistance(double x, double y) const;
     static Coord ChunkAt(double position);
-    static Tile Generate(Coord x, Coord y);
-    static Tile GenerateTerrain(Coord x, Coord y);
+    Tile Generate(Coord x, Coord y) const;
+    Tile GenerateTerrain(Coord x, Coord y) const;
     static bool IsInteractable(Prop prop);
     static bool IsSolid(Prop prop);
     static const wchar_t* ObjectName(Prop prop);
     bool ObjectUsed(Coord x, Coord y) const;
-    Interaction FindInteraction();
+    ActorId FindInteraction();
     bool CanReach(double x, double y);
     void UseObject(Coord x, Coord y, Prop prop);
     const Tile& GetTile(Coord x, Coord y);
+    static Color GroundColor(const Tile& tile);
+    Color GroundCorner(Coord x, Coord y);
     void Stream();
     bool Walkable(double x, double y);
     Point Project(double x, double y, float height = 0.0f) const;
     void Diamond(Renderer& r, double x, double y, float radius, Color color);
     void DrawProp(Renderer& r, double x, double y, Prop prop, float tint);
-    void DrawObject(Renderer& r, Coord x, Coord y, Prop prop);
-    void DrawHouse(Renderer& r, const House& house);
+    void DrawObject(Renderer& r, Coord tileX, Coord tileY, Prop prop, double x, double y);
+    void DrawHouse(Renderer& r, const HouseActor& house);
     void DrawPerson(Renderer& r, double x, double y, Color coat, bool player);
-    void DrawHearth(Renderer& r);
+    void DrawHearth(Renderer& r, const HearthActor& hearth);
     void DrawHUD(Renderer& r);
+    void PrepareCombat(float dt);
+    void BuildFlow();
+    Point FlowDirection(double x, double y) const;
+    void MoveUnit(Actor& actor, double dx, double dy);
+    bool ClearShot(double x, double y, double targetX, double targetY);
+    void SpawnEnemies(float dt);
+    void GainExperience(int amount);
+    void DamagePlayer(float amount);
+    void Die();
+    void Notify(const std::wstring& message);
+    void DrawCombatGround(Renderer& r);
+
+    void DrawCombatHUD(Renderer& r);
+    std::wstring TutorialGoal() const;
+    void InitializeScene();
+    void SpawnStarterLoot();
+    void SpawnLoot(double x, double y, DropKind kind, int amount);
+    bool HasNavigationPath(double x, double y) const;
+    void DrawTerrain(Renderer& r, const TerrainChunkActor& chunk);
+    void DrawWorldEffects(Renderer& r);
+    friend class PlayerActor;
+    friend class Enemy;
+    friend class Projectile;
+    friend class Loot;
+    friend class NPCActor;
+    friend class LegacyNPC;
+    friend class HouseActor;
+    friend class HearthActor;
+    friend class PropActor;
+    friend class TerrainChunkActor;
+    friend class WorldEffectsActor;
+    friend class HUDActor;
 };

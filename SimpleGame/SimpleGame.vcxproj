@@ -160,18 +160,29 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <Text Include="..\프로토타입_실행안내.txt" />
+    <Text Include="..\레벨1_플레이안내.txt" />
+    <Text Include="Shaders\README.md" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Renderer.h" />
+    <ClInclude Include="RenderProfiler.h" />
+    <ClInclude Include="RenderTypes.h" />
+    <ClInclude Include="MeshCache.h" />
+    <ClInclude Include="ShaderLibrary.h" />
     <ClInclude Include="PostProcessing.h" />
     <ClInclude Include="World.h" />
+    <ClInclude Include="LevelOne.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Renderer.cpp" />
+    <ClCompile Include="RenderProfiler.cpp" />
+    <ClCompile Include="MeshCache.cpp" />
+    <ClCompile Include="ShaderLibrary.cpp" />
     <ClCompile Include="PostProcessing.cpp" />
     <ClCompile Include="World.cpp" />
+    <ClCompile Include="WorldGameplay.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
     <ClCompile Include="stdafx.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -186,6 +197,34 @@
     <None Include="Shaders\Fullscreen.vs" />
     <None Include="Shaders\PostFilter.fs" />
     <None Include="Shaders\PostComposite.fs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Actor.h" />
+    <ClInclude Include="SceneGraph.h" />
+    <ClInclude Include="WorldActor.h" />
+    <ClInclude Include="LifeRecord.h" />
+    <ClInclude Include="PlayerProgress.h" />
+    <ClInclude Include="WorldSession.h" />
+    <ClInclude Include="NavigationField.h" />
+    <ClInclude Include="TerrainTypes.h" />
+    <ClInclude Include="PlayerActor.h" />
+    <ClInclude Include="Enemy.h" />
+    <ClInclude Include="Projectile.h" />
+    <ClInclude Include="Loot.h" />
+    <ClInclude Include="WorldActors.h" />
+    <ClInclude Include="LegacyNPC.h" />
+    <ClInclude Include="GameActors.h" />
+    <ClCompile Include="Actor.cpp" />
+    <ClCompile Include="SceneGraph.cpp" />
+    <ClCompile Include="PlayerProgress.cpp" />
+    <ClCompile Include="PlayerActor.cpp" />
+    <ClCompile Include="Enemy.cpp" />
+    <ClCompile Include="Projectile.cpp" />
+    <ClCompile Include="Loot.cpp" />
+    <ClCompile Include="WorldActors.cpp" />
+    <ClCompile Include="LegacyNPC.cpp" />
+    <ClCompile Include="WorldScene.cpp" />
+    <Text Include="..\ACTOR_SCENE_GRAPH.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="CopyPrototypeShaders" AfterTargets="Build">

@@ -8,6 +8,7 @@ but WITHOUT ANY WARRANTY.
 
 #include "stdafx.h"
 #include "Renderer.h"
+#include "RenderProfiler.h"
 #include "World.h"
 #include "Dependencies/freeglut.h"
 #include <Windows.h>
@@ -29,8 +30,8 @@ namespace
 
     void ClearInput()
     {
-        std::fill(std::begin(keys),std::end(keys),false);
-        std::fill(std::begin(special),std::end(special),false);
+        std::fill(std::begin(keys), std::end(keys), false);
+        std::fill(std::begin(special), std::end(special), false);
     }
 
     void Close()
@@ -42,36 +43,74 @@ namespace
 
     void Display()
     {
-        if (closing || !renderer) return;
+        if (closing || !renderer)
+        {
+            return;
+        }
+        RenderProfiler::BeginFrame();
         world.Draw(*renderer);
         glutSwapBuffers();
+        RenderProfiler::EndFrame();
     }
 
     void Reshape(int width, int height)
     {
-        if (renderer) renderer->Resize(width,height);
+        if (renderer)
+        {
+            renderer->Resize(width, height);
+        }
         glutPostRedisplay();
     }
 
     void Keyboard(unsigned char raw, int, int)
     {
         const unsigned char key = static_cast<unsigned char>(std::tolower(raw));
-        if (keys[key]) return;
+        if (keys[key])
+        {
+            return;
+        }
         keys[key] = true;
         switch (key)
         {
-        case 27: Close(); glutLeaveMainLoop(); break;
-        case 'e': world.Interact(); break;
-        case 'c': world.ToggleChunks(); break;
-        case 'p': world.TogglePause(); ClearInput(); break;
-        case 'r': world.ReturnHome(); ClearInput(); break;
-        case '+': case '=': world.Zoom(1); break;
-        case '-': case '_': world.Zoom(-1); break;
-        case '[': case ']':
+        case 27:
+            Close();
+            glutLeaveMainLoop();
+            break;
+        case 'e':
+            world.Interact();
+            break;
+        case 13:
+            world.StartNextLife();
+            ClearInput();
+            break;
+        case 'v':
+            world.ToggleAttackRange();
+            break;
+        case 'c':
+            world.ToggleChunks();
+            break;
+        case 'p':
+            world.TogglePause();
+            ClearInput();
+            break;
+        case 'r':
+            world.ReturnHome();
+            ClearInput();
+            break;
+        case '+':
+        case '=':
+            world.Zoom(1);
+            break;
+        case '-':
+        case '_':
+            world.Zoom(-1);
+            break;
+        case '[':
+        case ']':
             if (renderer)
             {
                 auto& exposure = renderer->Post().Options().exposure;
-                exposure = std::clamp(exposure + (key == ']' ? 0.1f : -0.1f),0.1f,4.0f);
+                exposure = std::clamp(exposure + (key == ']' ? 0.1f : -0.1f), 0.1f, 4.0f);
             }
             break;
         }
@@ -84,69 +123,105 @@ namespace
 
     void SpecialDown(int key, int, int)
     {
-        if (key < 0 || key >= 256 || special[key]) return;
+        if (key < 0 || key >= 256 || special[key])
+        {
+            return;
+        }
         special[key] = true;
-        if (!renderer) return;
+        if (!renderer)
+        {
+            return;
+        }
         auto& effects = renderer->Post().Options();
         switch (key)
         {
-        case GLUT_KEY_F1: effects.enabled = !effects.enabled; break;
-        case GLUT_KEY_F2: effects.bloom = !effects.bloom; break;
-        case GLUT_KEY_F3: effects.vignette = !effects.vignette; break;
-        case GLUT_KEY_F4: effects.edgeBlur = !effects.edgeBlur; break;
-        case GLUT_KEY_F5: effects.toneMapping = !effects.toneMapping; break;
-        case GLUT_KEY_F6: renderer->Post().Reset(); break;
+        case GLUT_KEY_F1:
+            effects.enabled = !effects.enabled;
+            break;
+        case GLUT_KEY_F2:
+            effects.bloom = !effects.bloom;
+            break;
+        case GLUT_KEY_F3:
+            effects.vignette = !effects.vignette;
+            break;
+        case GLUT_KEY_F4:
+            effects.edgeBlur = !effects.edgeBlur;
+            break;
+        case GLUT_KEY_F5:
+            effects.toneMapping = !effects.toneMapping;
+            break;
+        case GLUT_KEY_F6:
+            renderer->Post().Reset();
+            break;
         }
     }
 
     void SpecialUp(int key, int, int)
     {
-        if (key >= 0 && key < 256) special[key] = false;
+        if (key >= 0 && key < 256)
+        {
+            special[key] = false;
+        }
     }
 
-    void Wheel(int, int direction, int, int) { world.Zoom(direction); }
+    void Wheel(int, int direction, int, int)
+    {
+        world.Zoom(direction);
+    }
 
     void Tick(int)
     {
-        if (closing) return;
+        if (closing)
+        {
+            return;
+        }
         const auto now = std::chrono::steady_clock::now();
-        const float dt = (std::min)(0.05f,std::chrono::duration<float>(now-lastTick).count());
+        const float dt = (std::min)(0.05f, std::chrono::duration<float>(now - lastTick).count());
         lastTick = now;
         DWORD foregroundProcess = 0;
-        GetWindowThreadProcessId(GetForegroundWindow(),&foregroundProcess);
-        if (foregroundProcess != GetCurrentProcessId()) ClearInput();
+        GetWindowThreadProcessId(GetForegroundWindow(), &foregroundProcess);
+        if (foregroundProcess != GetCurrentProcessId())
+        {
+            ClearInput();
+        }
         const float x = static_cast<float>((keys['d'] || special[GLUT_KEY_RIGHT]) -
-            (keys['a'] || special[GLUT_KEY_LEFT]));
+                                           (keys['a'] || special[GLUT_KEY_LEFT]));
         const float y = static_cast<float>((keys['s'] || special[GLUT_KEY_DOWN]) -
-            (keys['w'] || special[GLUT_KEY_UP]));
-        world.Update(dt,x,y,(GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0);
+                                           (keys['w'] || special[GLUT_KEY_UP]));
+        world.Update(dt, x, y, (GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0);
         glutPostRedisplay();
-        glutTimerFunc(16,Tick,0);
+        glutTimerFunc(16, Tick, 0);
     }
-}
+} // namespace
 
 int main(int argc, char** argv)
 {
-    glutInit(&argc,argv);
+    glutInit(&argc, argv);
     // Bitmap HUD text uses legacy raster functions alongside the shader renderer.
-    glutInitContextVersion(3,3);
+    glutInitContextVersion(3, 3);
     glutInitContextProfile(GLUT_COMPATIBILITY_PROFILE);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
-    glutInitWindowSize(1280,800);
-    glutInitWindowPosition(80,60);
-    const int window = glutCreateWindow("GSE | Life & World - Quarter-view Prototype");
-    if (window <= 0) return 1;
+    glutInitWindowSize(1280, 800);
+    glutInitWindowPosition(80, 60);
+    const int window = glutCreateWindow("GSE | Life & World - Level 1");
+    if (window <= 0)
+    {
+        return 1;
+    }
 
     glewExperimental = GL_TRUE;
     const GLenum result = glewInit();
     if (result != GLEW_OK || !GLEW_VERSION_3_3)
     {
         std::cerr << "OpenGL 3.3 compatibility context and GLEW are required.\n";
-        if (result != GLEW_OK) std::cerr << glewGetErrorString(result) << '\n';
+        if (result != GLEW_OK)
+        {
+            std::cerr << glewGetErrorString(result) << '\n';
+        }
         glutDestroyWindow(window);
         return 1;
     }
-    renderer.reset(new Renderer(1280,800));
+    renderer.reset(new Renderer(1280, 800));
     if (!renderer->IsInitialized())
     {
         std::cerr << "Renderer initialization failed. Check the shader error above.\n";
@@ -155,13 +230,17 @@ int main(int argc, char** argv)
         return 1;
     }
 
-    std::cout << "Quarter-view rendering prototype\n"
+    std::cout
+        << "Level 1: farming, auto combat and inherited lives\n"
         << "WASD / arrows: move | Shift: run | wheel / +/-: zoom\n"
         << "E: interact / close | C: chunk grid | R: return home | P: pause | Esc: exit\n"
+        << "V: attack range | Enter: next life after death | Combat pauses during dialogue\n"
         << "F1: post FX | F2: bloom | F3: vignette | F4: edge blur | F5: HDR tone map\n"
         << "F6: reset FX | [ / ]: exposure | HUD is not post-processed\n"
-        << "Terrain is transient. No saving, death inheritance or AI service is connected.\n";
-    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE,GLUT_ACTION_GLUTMAINLOOP_RETURNS);
+        << "Random world and inherited NPCs last for this session. No disk save or AI service.\n"
+        << "[Render] Every 1s: FPS, average frame ms, glDraw calls/frame (last/avg/min/max).\n"
+        << "[Render] Includes geometry and post FX; excludes bitmap text and GL state changes.\n";
+    glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);
     glutIgnoreKeyRepeat(1);
     glutDisplayFunc(Display);
     glutReshapeFunc(Reshape);
@@ -172,7 +251,7 @@ int main(int argc, char** argv)
     glutMouseWheelFunc(Wheel);
     glutCloseFunc(Close);
     lastTick = std::chrono::steady_clock::now();
-    glutTimerFunc(16,Tick,0);
+    glutTimerFunc(16, Tick, 0);
     glutMainLoop();
     return 0;
 }
