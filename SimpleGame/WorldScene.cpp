@@ -1,5 +1,6 @@
 #include "stdafx.h"
 #include "World.h"
+#include "RenderProfiler.h"
 #include <cmath>
 
 void World::InitializeScene()
@@ -66,9 +67,15 @@ bool World::HasNavigationPath(double x, double y) const
 
 void World::Draw(Renderer& r)
 {
+    if (!m_ProfilingSceneLogged)
+    {
+        RenderProfiler::Event("world_seed=" + std::to_string(m_Session.seed));
+        m_ProfilingSceneLogged = true;
+    }
     m_Width = static_cast<float>(r.Width());
     m_Height = static_cast<float>(r.Height());
     Stream();
+    RenderProfiler::RecordWorld(m_CameraX, m_CameraY, m_Zoom, m_Chunks.size());
     r.Begin({0.12f, 0.20f, 0.19f});
     m_Scene.Draw(r, RenderLayer::Terrain);
     m_Scene.Draw(r, RenderLayer::GroundEffects);

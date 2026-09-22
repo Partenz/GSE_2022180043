@@ -36,7 +36,12 @@ namespace
 
     void Close()
     {
+        if (closing)
+        {
+            return;
+        }
         closing = true;
+        RenderProfiler::Shutdown();
         // Free GPU objects while the FreeGLUT window's context still exists.
         renderer.reset();
     }
@@ -48,8 +53,14 @@ namespace
             return;
         }
         RenderProfiler::BeginFrame();
+        const auto drawStart = std::chrono::steady_clock::now();
         world.Draw(*renderer);
+        const auto drawEnd = std::chrono::steady_clock::now();
         glutSwapBuffers();
+        const auto swapEnd = std::chrono::steady_clock::now();
+        RenderProfiler::RecordDisplay(
+            std::chrono::duration<double, std::milli>(drawEnd - drawStart).count(),
+            std::chrono::duration<double, std::milli>(swapEnd - drawEnd).count());
         RenderProfiler::EndFrame();
     }
 
@@ -153,6 +164,9 @@ namespace
         case GLUT_KEY_F6:
             renderer->Post().Reset();
             break;
+        case GLUT_KEY_F7:
+            renderer->ToggleBatching();
+            break;
         }
     }
 
@@ -188,7 +202,11 @@ namespace
                                            (keys['a'] || special[GLUT_KEY_LEFT]));
         const float y = static_cast<float>((keys['s'] || special[GLUT_KEY_DOWN]) -
                                            (keys['w'] || special[GLUT_KEY_UP]));
+        const auto updateStart = std::chrono::steady_clock::now();
         world.Update(dt, x, y, (GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0);
+        RenderProfiler::RecordUpdate(std::chrono::duration<double, std::milli>(
+                                         std::chrono::steady_clock::now() - updateStart)
+                                         .count());
         glutPostRedisplay();
         glutTimerFunc(16, Tick, 0);
     }
@@ -237,6 +255,7 @@ int main(int argc, char** argv)
         << "V: attack range | Enter: next life after death | Combat pauses during dialogue\n"
         << "F1: post FX | F2: bloom | F3: vignette | F4: edge blur | F5: HDR tone map\n"
         << "F6: reset FX | [ / ]: exposure | HUD is not post-processed\n"
+        << "F7: unified batching / adjacent reference | Detailed CSV and events: exe/Logs\n"
         << "Random world and inherited NPCs last for this session. No disk save or AI service.\n"
         << "[Render] Every 1s: FPS, average frame ms, glDraw calls/frame (last/avg/min/max).\n"
         << "[Render] Includes geometry and post FX; excludes bitmap text and GL state changes.\n";

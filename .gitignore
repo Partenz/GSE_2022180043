@@ -17,3 +17,7 @@
 /Debug/Shaders/
 /Release/Shaders/
 
+# Runtime mesh cache and profiling captures (generated beside the executable)
+**/Cache/primitives_v1*
+**/Logs/render_*
+

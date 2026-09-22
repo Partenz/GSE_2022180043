@@ -166,6 +166,7 @@
   <ItemGroup>
     <ClInclude Include="Renderer.h" />
     <ClInclude Include="RenderProfiler.h" />
+    <ClInclude Include="RuntimePaths.h" />
     <ClInclude Include="RenderTypes.h" />
     <ClInclude Include="MeshCache.h" />
     <ClInclude Include="ShaderLibrary.h" />
@@ -225,6 +226,8 @@
     <ClCompile Include="LegacyNPC.cpp" />
     <ClCompile Include="WorldScene.cpp" />
     <Text Include="..\ACTOR_SCENE_GRAPH.md" />
+    <Text Include="..\RENDERING_PERFORMANCE_REPORT.md" />
+    <None Include="..\tools\Analyze-RenderProfile.ps1" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="CopyPrototypeShaders" AfterTargets="Build">

@@ -17,6 +17,13 @@ Renderer::Renderer(int width, int height) : m_Width(width), m_Height(height)
     }
     m_LinearOutput = glGetUniformLocation(m_Program, "u_LinearOutput");
     m_ViewportSize = glGetUniformLocation(m_Program, "u_ViewportSize");
+    m_MeshVertices = glGetUniformLocation(m_Program, "u_MeshVertices");
+    if (m_MeshVertices < 0)
+    {
+        std::cerr
+            << "SolidRect.vs is outdated: copy the current Shaders folder beside the executable.\n";
+        return;
+    }
     glGenVertexArrays(1, &m_VAO);
     glGenBuffers(1, &m_InstanceVBO);
     if (!IsInitialized())
@@ -25,10 +32,7 @@ Renderer::Renderer(int width, int height) : m_Width(width), m_Height(height)
     }
 
     glBindVertexArray(m_VAO);
-    glBindBuffer(GL_ARRAY_BUFFER, m_MeshCache.VertexBuffer());
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 2, GL_FLOAT, GL_FALSE, sizeof(Point), nullptr);
-    for (GLuint attribute = 1; attribute <= 7; ++attribute)
+    for (GLuint attribute = 1; attribute <= 8; ++attribute)
     {
         glEnableVertexAttribArray(attribute);
         glVertexAttribDivisor(attribute, 1);
@@ -71,6 +75,13 @@ void Renderer::Resize(int width, int height)
 
 void Renderer::Begin(Color background)
 {
+    RenderProfiler::SetPass(RenderProfiler::Pass::World);
+    RenderProfiler::SetBatching(m_Batching);
+    const auto& effects = m_Post.Options();
+    const unsigned mask = (effects.enabled ? 1U : 0U) | (effects.bloom ? 2U : 0U) |
+                          (effects.vignette ? 4U : 0U) | (effects.edgeBlur ? 8U : 0U) |
+                          (effects.toneMapping ? 16U : 0U) | (m_Post.Available() ? 32U : 0U);
+    RenderProfiler::RecordContext(m_Width, m_Height, mask, effects.exposure);
     m_Instances.clear();
     if (m_Post.BeginScene())
     {
@@ -110,6 +121,11 @@ void Renderer::BindInstances(size_t firstInstance)
     attribute(5, 4, offsetof(Instance, colors) + sizeof(Color));
     attribute(6, 4, offsetof(Instance, colors) + sizeof(Color) * 2);
     attribute(7, 4, offsetof(Instance, colors) + sizeof(Color) * 3);
+    glVertexAttribIPointer(8,
+                           1,
+                           GL_INT,
+                           sizeof(Instance),
+                           reinterpret_cast<const void*>(base + offsetof(Instance, mesh)));
 }
 
 Point Renderer::TransformPoint(const Instance& instance, Point local)
@@ -182,6 +198,7 @@ void Renderer::Line(Point a, Point b, float width, Color color)
 
 void Renderer::Flush()
 {
+    RenderProfiler::RecordFlush(m_Instances.empty());
     if (m_Instances.empty() || !IsInitialized())
     {
         return;
@@ -189,9 +206,13 @@ void Renderer::Flush()
     glUseProgram(m_Program);
     glUniform1i(m_LinearOutput, m_Post.Capturing() ? 1 : 0);
     glUniform2f(m_ViewportSize, static_cast<float>(m_Width), static_cast<float>(m_Height));
+    glActiveTexture(GL_TEXTURE0);
+    glBindTexture(GL_TEXTURE_BUFFER, m_MeshCache.VertexTexture());
+    glUniform1i(m_MeshVertices, 0);
     glBindVertexArray(m_VAO);
     glBindBuffer(GL_ARRAY_BUFFER, m_InstanceVBO);
-    if (m_Instances.size() > m_InstanceCapacity)
+    const bool reallocated = m_Instances.size() > m_InstanceCapacity;
+    if (reallocated)
     {
         m_InstanceCapacity =
             (std::max)(m_Instances.size(), (std::max)(size_t{1024}, m_InstanceCapacity * 2));
@@ -206,22 +227,61 @@ void Renderer::Flush()
                     static_cast<GLsizeiptr>(m_Instances.size() * sizeof(Instance)),
                     m_Instances.data());
 
-    size_t first = 0;
-    while (first < m_Instances.size())
+    size_t runs = 0;
+    size_t usefulVertices = 0;
+    std::array<size_t, 3> kinds = {};
+    for (size_t i = 0; i < m_Instances.size(); ++i)
     {
-        const MeshKind kind = m_Instances[first].mesh;
-        size_t end = first + 1;
-        while (end < m_Instances.size() && m_Instances[end].mesh == kind)
+        const auto kind = m_Instances[i].mesh;
+        ++kinds[static_cast<size_t>(kind)];
+        usefulVertices += m_MeshCache.Get(kind).count;
+        if (i == 0 || kind != m_Instances[i - 1].mesh)
         {
-            ++end;
+            ++runs;
         }
-        // Batch adjacent equal meshes only: sorting by mesh would break painter order and alpha.
-        const MeshCache::Mesh& mesh = m_MeshCache.Get(kind);
-        BindInstances(first);
-        RenderProfiler::DrawArraysInstanced(
-            GL_TRIANGLES, mesh.first, mesh.count, static_cast<GLsizei>(end - first));
-        first = end;
     }
+    RenderProfiler::RecordBatch(m_Instances.size(),
+                                runs,
+                                m_Instances.size() * sizeof(Instance),
+                                reallocated,
+                                kinds,
+                                usefulVertices,
+                                m_Batching ? m_Instances.size() * MeshCache::SlotVertices
+                                           : usefulVertices);
+
+    if (m_Batching)
+    {
+        // Keep painter order intact. The shader fetches each instance's cached mesh slot.
+        // Bound draw size and attribute offsets even for exceptionally large queues.
+        constexpr size_t MaxBatchInstances = 16384;
+        for (size_t first = 0; first < m_Instances.size(); first += MaxBatchInstances)
+        {
+            const size_t count = (std::min)(MaxBatchInstances, m_Instances.size() - first);
+            BindInstances(first);
+            RenderProfiler::DrawArraysInstanced(
+                GL_TRIANGLES, 0, MeshCache::SlotVertices, static_cast<GLsizei>(count));
+        }
+    }
+    else
+    {
+        size_t first = 0;
+        while (first < m_Instances.size())
+        {
+            const MeshKind kind = m_Instances[first].mesh;
+            size_t end = first + 1;
+            while (end < m_Instances.size() && m_Instances[end].mesh == kind)
+            {
+                ++end;
+            }
+            // Batch adjacent equal meshes only: sorting by mesh would break painter order and alpha.
+            const MeshCache::Mesh& mesh = m_MeshCache.Get(kind);
+            BindInstances(first);
+            RenderProfiler::DrawArraysInstanced(
+                GL_TRIANGLES, 0, mesh.count, static_cast<GLsizei>(end - first));
+            first = end;
+        }
+    }
+    glBindTexture(GL_TEXTURE_BUFFER, 0);
     glBindVertexArray(0);
     m_Instances.clear();
 }
@@ -229,7 +289,16 @@ void Renderer::Flush()
 void Renderer::FinishWorld()
 {
     Flush();
+    RenderProfiler::SetPass(RenderProfiler::Pass::Post);
     m_Post.Composite();
+    RenderProfiler::SetPass(RenderProfiler::Pass::UI);
+}
+
+void Renderer::ToggleBatching()
+{
+    Flush();
+    m_Batching = !m_Batching;
+    RenderProfiler::Event(m_Batching ? "batch_mode=unified" : "batch_mode=adjacent_reference");
 }
 
 void Renderer::FadeOccluder(size_t firstInstance, Point topLeft, Point bottomRight, float opacity)
@@ -323,6 +392,7 @@ void Renderer::FadeOccluder(size_t firstInstance, Point topLeft, Point bottomRig
 
 void Renderer::Text(float x, float y, const std::string& text, Color color, bool large)
 {
+    RenderProfiler::RecordTextBoundary();
     Flush();
     // The bundled bitmap font requires a compatibility context.
     glUseProgram(0);
@@ -342,6 +412,7 @@ const Renderer::Glyph& Renderer::GetGlyph(wchar_t character, bool large)
     {
         return found->second;
     }
+    RenderProfiler::RecordGlyphMiss();
 
     Glyph glyph;
     glyph.advance = large ? 20.0f : 16.0f;
@@ -432,6 +503,7 @@ int Renderer::TextLines(const std::wstring& text, float maxWidth, bool large)
 void Renderer::Text(
     float x, float y, const std::wstring& text, Color color, bool large, float maxWidth)
 {
+    RenderProfiler::RecordTextBoundary();
     Flush();
     glUseProgram(0);
     glColor4f(color.r, color.g, color.b, color.a);

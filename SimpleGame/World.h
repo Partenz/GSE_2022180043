@@ -50,6 +50,7 @@ private:
     PlayerActor* m_Player = nullptr;
     std::map<std::pair<Coord, Coord>, ActorId> m_Chunks;
     WorldSession m_Session;
+    bool m_ProfilingSceneLogged = false;
     NavigationField m_Navigation;
     double m_CameraX = 0.0;
     double m_CameraY = 2.5;

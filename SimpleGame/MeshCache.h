@@ -10,7 +10,7 @@ class MeshCache
 {
 public:
 
-    enum class Kind
+    enum class Kind : GLint
     {
         Triangle,
         Quad,
@@ -26,6 +26,9 @@ public:
         GLsizei count = 0;
     };
 
+    // Every kind occupies one fixed slot in the texture buffer; unused triangles are degenerate.
+    static constexpr GLsizei SlotVertices = 60;
+
     MeshCache() = default;
     ~MeshCache();
     MeshCache(const MeshCache&) = delete;
@@ -35,12 +38,17 @@ public:
 
     bool IsInitialized() const
     {
-        return m_VertexBuffer != 0;
+        return m_VertexBuffer != 0 && m_VertexTexture != 0;
     }
 
     GLuint VertexBuffer() const
     {
         return m_VertexBuffer;
+    }
+
+    GLuint VertexTexture() const
+    {
+        return m_VertexTexture;
     }
 
     const Mesh& Get(Kind kind) const
@@ -50,6 +58,11 @@ public:
 
 private:
 
+    bool LoadFile();
+    void SaveFile() const;
+    void Generate();
+
     std::array<Mesh, static_cast<size_t>(Kind::Count)> m_Meshes;
     GLuint m_VertexBuffer = 0;
+    GLuint m_VertexTexture = 0;
 };

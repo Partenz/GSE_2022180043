@@ -37,6 +37,9 @@
     <ClInclude Include="RenderProfiler.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="RuntimePaths.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="RenderTypes.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -179,5 +182,7 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <Text Include="..\ACTOR_SCENE_GRAPH.md" />
+    <Text Include="..\RENDERING_PERFORMANCE_REPORT.md" />
+    <None Include="..\tools\Analyze-RenderProfile.ps1" />
   </ItemGroup>
 </Project>

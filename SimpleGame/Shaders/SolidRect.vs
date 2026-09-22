@@ -1,5 +1,4 @@
 #version 330 core
-layout(location = 0) in vec2 a_Position;
 layout(location = 1) in vec4 a_Corners01;
 layout(location = 2) in vec4 a_Corners23;
 layout(location = 3) in vec4 a_Color;
@@ -7,12 +6,16 @@ layout(location = 4) in float a_Emission;
 layout(location = 5) in vec4 a_Color1;
 layout(location = 6) in vec4 a_Color2;
 layout(location = 7) in vec4 a_Color3;
+layout(location = 8) in int a_MeshKind;
+uniform samplerBuffer u_MeshVertices;
 uniform vec2 u_ViewportSize;
 out vec4 v_Color;
 out float v_Emission;
 
 void main()
 {
+    // MeshCache::SlotVertices = 60; padded triangles collapse to one point.
+    vec2 a_Position = texelFetch(u_MeshVertices, a_MeshKind * 60 + gl_VertexID).xy;
     // Cached local-space mesh; placement, deformation and tint belong to each instance.
     vec2 top = mix(a_Corners01.xy, a_Corners01.zw, a_Position.x);
     vec2 bottom = mix(a_Corners23.zw, a_Corners23.xy, a_Position.x);

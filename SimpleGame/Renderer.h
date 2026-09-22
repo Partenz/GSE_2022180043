@@ -53,6 +53,7 @@ public:
     }
 
     void Flush();
+    void ToggleBatching();
     void Polygon(std::initializer_list<Point> points, Color color);
     // Corner RGBA is interpolated; the whole quad shares colors[0].emission.
     void GradientQuad(const std::array<Point, 4>& corners, const std::array<Color, 4>& colors);
@@ -107,6 +108,8 @@ private:
     GLuint m_VAO = 0;
     GLint m_LinearOutput = -1;
     GLint m_ViewportSize = -1;
+    GLint m_MeshVertices = -1;
+    bool m_Batching = true;
     // Owners precede their borrowers so cached GL resources outlive post-processing.
     ShaderLibrary m_Shaders;
     MeshCache m_MeshCache;
