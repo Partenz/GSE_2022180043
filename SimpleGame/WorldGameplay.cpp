@@ -303,6 +303,7 @@ void World::Die()
     m_Dialog = 0;
     m_ObjectMessage.clear();
     m_ObjectTitle.clear();
+    m_SaveRequested = true;
 }
 
 void World::StartNextLife()
@@ -336,6 +337,7 @@ void World::StartNextLife()
     m_Paused = false;
     ReturnHome();
     Notify(L"새로운 삶이 시작되었습니다. 이전 삶의 전승자는 사망한 장소에서 기다립니다.");
+    m_SaveRequested = true;
 }
 
 void World::PrepareCombat(float dt)

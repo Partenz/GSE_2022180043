@@ -55,6 +55,9 @@
     <ClInclude Include="World.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
+    <ClInclude Include="SaveGame.h">
+      <Filter>헤더 파일</Filter>
+    </ClInclude>
     <ClInclude Include="LevelOne.h">
       <Filter>헤더 파일</Filter>
     </ClInclude>
@@ -82,6 +85,12 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="World.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="SaveGame.cpp">
+      <Filter>소스 파일</Filter>
+    </ClCompile>
+    <ClCompile Include="WorldSave.cpp">
       <Filter>소스 파일</Filter>
     </ClCompile>
     <ClCompile Include="WorldGameplay.cpp">
@@ -182,6 +191,7 @@
       <Filter>소스 파일</Filter>
     </ClCompile>
     <Text Include="..\ACTOR_SCENE_GRAPH.md" />
+    <Text Include="..\SAVE_SYSTEM.md" />
     <Text Include="..\RENDERING_PERFORMANCE_REPORT.md" />
     <None Include="..\tools\Analyze-RenderProfile.ps1" />
   </ItemGroup>

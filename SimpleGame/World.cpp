@@ -547,6 +547,7 @@ void World::UseObject(Coord x, Coord y, Prop prop)
     if (!used && ObjectUsed(x, y))
     {
         ++m_Player->progress.life.objectsUsed;
+        m_SaveRequested = true;
     }
 }
 
@@ -1026,7 +1027,7 @@ void World::DrawHUD(Renderer& r)
     r.Text(34,
            bottom + 19,
            wide ? "WASD / ARROWS  Move     SHIFT  Run     WHEEL / +/-  Zoom     E  Interact     V  "
-                  "Range"
+                  "Range   F9 Save"
                 : "WASD Move   E Interact   R Home",
            ink);
     std::ostringstream status;

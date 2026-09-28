@@ -41,6 +41,7 @@ namespace
             return;
         }
         closing = true;
+        world.SaveGame("exit");
         RenderProfiler::Shutdown();
         // Free GPU objects while the FreeGLUT window's context still exists.
         renderer.reset();
@@ -167,6 +168,14 @@ namespace
         case GLUT_KEY_F7:
             renderer->ToggleBatching();
             break;
+        case GLUT_KEY_F9:
+            world.SaveGame();
+            break;
+        case GLUT_KEY_F10:
+            world.StartNewWorld();
+            ClearInput();
+            special[GLUT_KEY_F10] = true;
+            break;
         }
     }
 
@@ -207,6 +216,7 @@ namespace
         RenderProfiler::RecordUpdate(std::chrono::duration<double, std::milli>(
                                          std::chrono::steady_clock::now() - updateStart)
                                          .count());
+        world.AutoSave();
         glutPostRedisplay();
         glutTimerFunc(16, Tick, 0);
     }
@@ -248,6 +258,7 @@ int main(int argc, char** argv)
         return 1;
     }
 
+    world.LoadGame();
     std::cout
         << "Level 1: farming, auto combat and inherited lives\n"
         << "WASD / arrows: move | Shift: run | wheel / +/-: zoom\n"
@@ -256,7 +267,9 @@ int main(int argc, char** argv)
         << "F1: post FX | F2: bloom | F3: vignette | F4: edge blur | F5: HDR tone map\n"
         << "F6: reset FX | [ / ]: exposure | HUD is not post-processed\n"
         << "F7: unified batching / adjacent reference | Detailed CSV and events: exe/Logs\n"
-        << "Random world and inherited NPCs last for this session. No disk save or AI service.\n"
+        << "Auto-resume from Saves/autosave.gse | F9: save | Autosave: 30s, checkpoints and exit\n"
+        << "F10: new world (previous saves archived in Saves/Archives)\n"
+        << "Inherited NPCs and world progress persist. No AI service is connected.\n"
         << "[Render] Every 1s: FPS, average frame ms, glDraw calls/frame (last/avg/min/max).\n"
         << "[Render] Includes geometry and post FX; excludes bitmap text and GL state changes.\n";
     glutSetOption(GLUT_ACTION_ON_WINDOW_CLOSE, GLUT_ACTION_GLUTMAINLOOP_RETURNS);

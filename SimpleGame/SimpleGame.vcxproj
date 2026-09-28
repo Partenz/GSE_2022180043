@@ -172,6 +172,7 @@
     <ClInclude Include="ShaderLibrary.h" />
     <ClInclude Include="PostProcessing.h" />
     <ClInclude Include="World.h" />
+    <ClInclude Include="SaveGame.h" />
     <ClInclude Include="LevelOne.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
@@ -183,6 +184,8 @@
     <ClCompile Include="ShaderLibrary.cpp" />
     <ClCompile Include="PostProcessing.cpp" />
     <ClCompile Include="World.cpp" />
+    <ClCompile Include="SaveGame.cpp" />
+    <ClCompile Include="WorldSave.cpp" />
     <ClCompile Include="WorldGameplay.cpp" />
     <ClCompile Include="SimpleGame.cpp" />
     <ClCompile Include="stdafx.cpp">
@@ -226,6 +229,7 @@
     <ClCompile Include="LegacyNPC.cpp" />
     <ClCompile Include="WorldScene.cpp" />
     <Text Include="..\ACTOR_SCENE_GRAPH.md" />
+    <Text Include="..\SAVE_SYSTEM.md" />
     <Text Include="..\RENDERING_PERFORMANCE_REPORT.md" />
     <None Include="..\tools\Analyze-RenderProfile.ps1" />
   </ItemGroup>

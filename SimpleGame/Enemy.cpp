@@ -42,6 +42,7 @@ void Enemy::Update(float dt)
         if (enemy.boss)
         {
             m_World.m_Level.cleared = true;
+            m_World.m_SaveRequested = true;
             m_World.m_Scene.ClearChildren(m_World.m_EnemyRoot);
             m_World.Notify(
                 L"레벨 1 완료! 잿빛 수호자를 쓰러뜨렸습니다. 남은 아이템을 모으고 자유롭게 "

@@ -10,8 +10,9 @@
 #include <map>
 #include <set>
 #include <utility>
+#include <chrono>
 
-// Expanding world with a Level 1 farming/combat tutorial. State lasts for this session.
+// Expanding world with a Level 1 farming/combat tutorial and versioned save snapshots.
 class World
 {
 public:
@@ -24,6 +25,10 @@ public:
     void Interact();
     void StartNextLife();
     void ToggleAttackRange();
+    bool LoadGame();
+    bool SaveGame(const char* reason = "manual");
+    void AutoSave();
+    void StartNewWorld();
 
     void ToggleChunks()
     {
@@ -51,6 +56,10 @@ private:
     std::map<std::pair<Coord, Coord>, ActorId> m_Chunks;
     WorldSession m_Session;
     bool m_ProfilingSceneLogged = false;
+    bool m_SaveAllowed = false;
+    bool m_PrimarySaveValid = false;
+    bool m_SaveRequested = false;
+    std::chrono::steady_clock::time_point m_LastSaveAttempt = std::chrono::steady_clock::now();
     NavigationField m_Navigation;
     double m_CameraX = 0.0;
     double m_CameraY = 2.5;
@@ -64,7 +73,7 @@ private:
     bool m_Moving = false;
     ActorId m_Dialog = 0;
     LevelOne m_Level;
-    // Changes outlive chunk eviction, but not application exit.
+    // Sparse changes persist across chunk eviction and application restarts.
     std::set<std::pair<Coord, Coord>> m_UsedObjects;
     std::uint64_t m_Herbs = 0;
     std::uint64_t m_Fragments = 0;
