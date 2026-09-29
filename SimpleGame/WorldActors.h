@@ -25,6 +25,12 @@ public:
     }
 
     void Interact() override;
+
+    virtual std::wstring Dialogue() const
+    {
+        return line;
+    }
+
     Color coat;
     std::wstring name;
     std::wstring line;

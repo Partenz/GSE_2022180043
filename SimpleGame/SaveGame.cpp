@@ -18,7 +18,7 @@ namespace
     static_assert(sizeof(int) == 4 && sizeof(float) == 4 && sizeof(double) == 8 &&
                       sizeof(wchar_t) == 2,
                   "Save format v1 targets Windows scalar widths");
-    constexpr std::uint32_t Version = 1; // Includes procedural world generation rules.
+    constexpr std::uint32_t Version = 2; // v1 payload prefix retained for migration.
     constexpr size_t MaxBytes = 64 * 1024 * 1024;
     constexpr std::uint32_t MaxItems = 100000;
 
@@ -273,7 +273,8 @@ namespace
         {
             if (!Position(npc.x, npc.y) || npc.generation < 1 || npc.generation > d.generation ||
                 npc.level < 1 || npc.level > 20 || npc.weaponRank < 0 || npc.weaponRank > 20 ||
-                !Record(npc.record) || !seen.insert(npc.generation).second)
+                !Record(npc.record) || npc.personalAge < 0 || npc.personalAge > 500000 ||
+                !seen.insert(npc.generation).second)
             {
                 return false;
             }
@@ -285,6 +286,30 @@ namespace
         for (const auto& cell : d.usedObjects)
         {
             if (!Position(static_cast<double>(cell.first), static_cast<double>(cell.second)))
+            {
+                return false;
+            }
+        }
+        const auto& village = d.village;
+        if (d.coins < 0 || d.coins > 100000000 || village.treasury < 0 ||
+            village.treasury > 100000000 || village.food < 0 || village.food > 100 ||
+            village.herbs < 0 || village.herbs > 100 || village.prey < 0 || village.prey > 3 ||
+            village.preyHealth <= 0 || village.preyHealth > 40 || village.regrowth < 0 ||
+            village.regrowth > 20 || village.elapsed < 0 || village.trades < 0 ||
+            (!village.citizens.empty() && village.citizens.size() != 5))
+        {
+            return false;
+        }
+        std::set<int> slots;
+        for (const auto& npc : village.citizens)
+        {
+            if (npc.slot < 0 || npc.slot >= 5 || !slots.insert(npc.slot).second ||
+                npc.profession != (npc.slot == 4 ? 0 : npc.slot) || npc.goal < 0 || npc.goal > 2 ||
+                npc.action < 0 || npc.action > 3 || !Position(npc.x, npc.y) ||
+                std::abs(npc.x) > 24 || std::abs(npc.y) > 24 || npc.health <= 0 ||
+                npc.health > npc.maxHealth || npc.maxHealth < 100 || npc.maxHealth > 200 ||
+                npc.work < 0 || npc.work > 100000000 || npc.coins < 0 || npc.coins > 100000000 ||
+                npc.goods < 0 || npc.goods > 4 || npc.insight < 0 || npc.insight > 100000)
             {
                 return false;
             }
@@ -315,7 +340,7 @@ bool SaveGame::Read(const std::filesystem::path& path, SaveGameData& data, std::
         error = "invalid_header";
         return false;
     }
-    if (header[1] != Version)
+    if (header[1] != 1 && header[1] != Version)
     {
         error = "unsupported_version";
         return false;
@@ -330,6 +355,19 @@ bool SaveGame::Read(const std::filesystem::path& path, SaveGameData& data, std::
     SaveGameData candidate;
     Archive archive(bytes, true);
     candidate.Serialize(archive);
+    if (header[1] >= 2)
+    {
+        archive(candidate.village, candidate.coins);
+        for (auto& npc : candidate.legacies)
+        {
+            archive(npc.personalAge);
+        }
+        if (candidate.village.citizens.size() != 5)
+        {
+            error = "invalid_citizens";
+            return false;
+        }
+    }
     if (!archive.Good() || !Validate(candidate))
     {
         error = "invalid_state";
@@ -341,9 +379,19 @@ bool SaveGame::Read(const std::filesystem::path& path, SaveGameData& data, std::
 
 bool SaveGame::Write(SaveGameData& data, bool backupPrimary, std::string& error)
 {
+    if (data.village.citizens.size() != 5)
+    {
+        error = "invalid_citizens";
+        return false;
+    }
     std::vector<char> bytes;
     Archive archive(bytes, false);
     data.Serialize(archive);
+    archive(data.village, data.coins);
+    for (auto& npc : data.legacies)
+    {
+        archive(npc.personalAge);
+    }
     if (!archive.Good() || !Validate(data))
     {
         error = "invalid_or_oversized_state";

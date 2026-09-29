@@ -195,4 +195,11 @@
     <Text Include="..\RENDERING_PERFORMANCE_REPORT.md" />
     <None Include="..\tools\Analyze-RenderProfile.ps1" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="VillageState.h" />
+    <ClInclude Include="VillageActors.h" />
+    <ClCompile Include="VillageActors.cpp" />
+    <ClCompile Include="WorldVillage.cpp" />
+    <Text Include="..\OPEN_WORLD_PROTOTYPE.md" />
+  </ItemGroup>
 </Project>

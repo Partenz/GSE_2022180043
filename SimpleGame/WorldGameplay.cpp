@@ -333,6 +333,7 @@ void World::StartNextLife()
     m_Scene.ClearChildren(m_LootRoot);
     SpawnStarterLoot();
     m_Herbs = 0;
+    m_Coins = 20;
     m_Fragments = 0;
     m_Paused = false;
     ReturnHome();
@@ -481,7 +482,8 @@ void World::DrawCombatGround(Renderer& r)
 
 void World::DrawCombatHUD(Renderer& r)
 {
-    if (m_Dialog != 0 || !m_ObjectMessage.empty())
+    if (m_Dialog != 0 || !m_ObjectMessage.empty() ||
+        (m_ShowVillageLedger && !m_Player->progress.dead))
     {
         return;
     }

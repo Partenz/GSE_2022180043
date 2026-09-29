@@ -1,6 +1,7 @@
 #pragma once
 #include "PlayerProgress.h"
 #include "LevelOne.h"
+#include "VillageState.h"
 #include <cstdint>
 #include <filesystem>
 #include <string>
@@ -68,6 +69,7 @@ struct SavedLegacy
     std::wstring personality;
     std::wstring pattern;
     std::wstring emotion;
+    float personalAge = 0; // v2 extension, deliberately excluded from the v1 prefix.
 
     template <class A> void Serialize(A& a)
     {
@@ -92,12 +94,17 @@ struct SaveGameData
     bool paused = false;
     bool showRange = true;
     bool showChunks = false;
-    std::uint64_t herbs = 0, fragments = 0, records = 0, shrines = 0;
+    std::uint64_t herbs = 0;
+    std::uint64_t fragments = 0;
+    std::uint64_t records = 0;
+    std::uint64_t shrines = 0;
     std::vector<std::pair<std::int64_t, std::int64_t>> usedObjects;
     std::vector<SavedEnemy> enemies;
     std::vector<SavedLoot> loot;
     std::vector<SavedProjectile> projectiles;
     std::vector<SavedLegacy> legacies;
+    VillageState village;
+    int coins = 20;
 
     template <class A> void Serialize(A& a)
     {

@@ -8,6 +8,9 @@ public:
 
     explicit LegacyNPC(World& world);
     void Draw(Renderer& renderer) const override;
+    void Update(float dt) override;
+    std::wstring Dialogue() const override;
+    float personalAge = 0;
 
     std::wstring InteractionLabel() const override
     {

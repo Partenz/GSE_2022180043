@@ -91,6 +91,14 @@ namespace
         case 'e':
             world.Interact();
             break;
+        case 'n':
+            world.ToggleVillageLedger();
+            break;
+        case '1':
+        case '2':
+        case '3':
+            world.VillageCommand(key - '0');
+            break;
         case 13:
             world.StartNextLife();
             ClearInput();

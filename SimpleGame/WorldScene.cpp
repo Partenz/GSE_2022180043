@@ -12,30 +12,14 @@ void World::InitializeScene()
     m_LootRoot = m_Scene.Spawn<Actor>(m_Scene.Root()).Id();
     m_LegacyRoot = m_Scene.Spawn<Actor>(m_Scene.Root()).Id();
     m_Player = &m_Scene.Spawn<PlayerActor>(m_Scene.Root(), *this);
-    m_Scene.Spawn<NPCActor>(m_VillageRoot,
-                            *this,
-                            -1.2,
-                            0.0,
-                            Color{0.67f, 0.40f, 0.23f},
-                            L"마라 / 불꽃지기",
-                            L"돌아오는 이들을 위해, 이 불은 꺼뜨리지 않아요.",
-                            0);
-    m_Scene.Spawn<NPCActor>(m_VillageRoot,
-                            *this,
-                            2.0,
-                            0.0,
-                            Color{0.40f, 0.51f, 0.59f},
-                            L"엘리안 / 여행자",
-                            L"저 오래된 돌 너머에는 아직 아무도 모르는 길이 있어요.",
-                            1);
-    m_Scene.Spawn<NPCActor>(m_VillageRoot,
-                            *this,
-                            0.0,
-                            -2.5,
-                            Color{0.54f, 0.44f, 0.63f},
-                            L"이보 / 정원사",
-                            L"오늘 조금만 돌봐 주면, 내일은 새싹이 돋아날 거예요.",
-                            2);
+    for (int slot = 0; slot < 5; ++slot)
+    {
+        m_Scene.Spawn<CitizenActor>(m_VillageRoot, *this, slot);
+    }
+    for (int site = 0; site < 5; ++site)
+    {
+        m_Scene.Spawn<VillageSiteActor>(m_VillageRoot, *this, site);
+    }
     m_Scene.Spawn<HouseActor>(m_VillageRoot, *this, -4.0, -3.0, Color{0.46f, 0.24f, 0.19f});
     m_Scene.Spawn<HouseActor>(m_VillageRoot, *this, 3.0, -4.0, Color{0.29f, 0.36f, 0.38f});
     m_Scene.Spawn<HouseActor>(m_VillageRoot, *this, -5.0, 2.0, Color{0.48f, 0.34f, 0.22f});

@@ -46,6 +46,13 @@ bool World::SaveGame(const char* reason)
         data.records = m_Records;
         data.shrines = m_Shrines;
         data.usedObjects.assign(m_UsedObjects.begin(), m_UsedObjects.end());
+        data.village = m_Village;
+        data.village.citizens.clear();
+        data.coins = m_Coins;
+        for (const auto* citizen : m_Scene.FindAll<CitizenActor>())
+        {
+            data.village.citizens.push_back(citizen->state);
+        }
         for (const auto* e : m_Scene.FindAll<Enemy>())
         {
             data.enemies.push_back({e->X(),
@@ -80,7 +87,8 @@ bool World::SaveGame(const char* reason)
                                      npc->line,
                                      npc->personality,
                                      npc->pattern,
-                                     npc->emotion});
+                                     npc->emotion,
+                                     npc->personalAge});
         }
         std::string error;
         if (!::SaveGame::Write(data, m_PrimarySaveValid, error))
@@ -195,6 +203,24 @@ try
     m_Fragments = data.fragments;
     m_Records = data.records;
     m_Shrines = data.shrines;
+    m_Village = data.village;
+    m_Coins = data.coins;
+    m_VillageLogTimer = 0;
+    m_VillageCpuTotal = 0;
+    m_VillageCpuMax = 0;
+    m_VillageUpdates = 0;
+    for (auto* citizen : m_Scene.FindAll<CitizenActor>())
+    {
+        for (const auto& saved : data.village.citizens)
+        {
+            if (saved.slot == citizen->state.slot)
+            {
+                citizen->RestoreState(saved);
+            }
+        }
+    }
+    RenderProfiler::Event(data.village.citizens.empty() ? "village save_migration=v1_defaults"
+                                                        : "village save_restored=1");
     m_UsedObjects.clear();
     m_UsedObjects.insert(data.usedObjects.begin(), data.usedObjects.end());
     for (const auto& e : data.enemies)
@@ -238,6 +264,7 @@ try
         actor.personality = npc.personality;
         actor.pattern = npc.pattern;
         actor.emotion = npc.emotion;
+        actor.personalAge = npc.personalAge;
     }
     m_Dialog = 0;
     m_ObjectTitle.clear();
@@ -250,7 +277,10 @@ try
     m_SaveRequested = false;
     for (auto* npc : m_Scene.FindAll<NPCActor>())
     {
-        npc->Update(0);
+        if (!dynamic_cast<CitizenActor*>(npc))
+        {
+            npc->Update(0);
+        }
     }
     Notify(data.player.dead ? L"이전 삶의 마지막 순간을 불러왔습니다. Enter로 다음 삶을 시작하세요."
            : m_PrimarySaveValid ? L"이전 실행의 진행 상황을 불러왔습니다."
@@ -327,6 +357,13 @@ void World::StartNewWorld()
     }
     m_Session.random.seed(m_Session.seed);
     m_Level = LevelOne{};
+    m_Village = VillageState{};
+    m_Coins = 20;
+    m_ShowVillageLedger = false;
+    m_VillageLogTimer = 0;
+    m_VillageCpuTotal = 0;
+    m_VillageCpuMax = 0;
+    m_VillageUpdates = 0;
     m_Navigation = NavigationField{};
     m_CameraX = 0;
     m_CameraY = 2.5;

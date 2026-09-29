@@ -1,9 +1,24 @@
 #include "stdafx.h"
 #include "World.h"
+#include <algorithm>
 
 LegacyNPC::LegacyNPC(World& world) : NPCActor(world, 0, 0, {0.38f, 0.55f, 0.65f}, L"", L"")
 {
     drawOrder = 8;
+}
+
+void LegacyNPC::Update(float dt)
+{
+    personalAge = (std::min)(500000.0f, personalAge + dt);
+}
+
+std::wstring LegacyNPC::Dialogue() const
+{
+    return line + L"\n새 삶의 목표: " +
+           (record.kills > record.objectsUsed ? L"싸움이 남긴 흔적 이해하기"
+                                              : L"내 삶의 의미 찾기") +
+           L" · 깨달음 " + std::to_wstring(static_cast<int>(personalAge / 30)) +
+           L"\n이전 사람의 흔적을 받았지만, 나는 나의 시간을 살아갑니다.";
 }
 
 void LegacyNPC::Draw(Renderer& renderer) const

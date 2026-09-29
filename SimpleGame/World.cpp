@@ -339,7 +339,10 @@ void World::Stream()
     const Coord cy = ChunkAt(m_CameraY);
     for (auto it = m_Chunks.begin(); it != m_Chunks.end();)
     {
-        if (std::abs(it->first.first - cx) > radius || std::abs(it->first.second - cy) > radius)
+        const bool villageChunk = it->first.first >= -1 && it->first.first <= 0 &&
+                                  it->first.second >= -1 && it->first.second <= 0;
+        if (!villageChunk &&
+            (std::abs(it->first.first - cx) > radius || std::abs(it->first.second - cy) > radius))
         {
             m_Scene.Destroy(it->second);
             it = m_Chunks.erase(it);
@@ -378,11 +381,16 @@ bool World::Walkable(double x, double y)
 
 void World::Update(float dt, float screenX, float screenY, bool running)
 {
-    if (m_Paused || m_Player->progress.dead)
+    if (m_Paused)
     {
         return;
     }
     m_Time += dt;
+    UpdateVillage(dt);
+    if (m_Player->progress.dead)
+    {
+        return;
+    }
     const NPCActor* speaker = m_Scene.Get<NPCActor>(m_Dialog);
     if (speaker && !speaker->IsVisible())
     {
@@ -935,11 +943,8 @@ void World::DrawHUD(Renderer& r)
     r.Rect(20, 20, 3, 138, gold);
     r.Text(38, 44, L"삶과 세계 · 제" + std::to_wstring(m_Session.generation) + L"대 여정", gold);
     const bool village = std::hypot(m_Player->X(), m_Player->Y()) < 6.5;
-    r.Text(38, 70, village ? L"불씨 마을" : L"아직 쓰이지 않은 들판", ink, true);
-    r.Text(38,
-           94,
-           L"전승자 " + std::to_wstring(m_Scene.Count<LegacyNPC>()) + L"명 · 파밍과 전투",
-           muted);
+    r.Text(38, 70, village ? L"에르딘 · 등불 수확제" : L"에르딘 외곽", ink, true);
+    r.Text(38, 94, L"소지금 " + std::to_wstring(m_Coins) + L"닢 · N 주민 현황", muted);
     r.Text(38,
            120,
            L"약초 " + std::to_wstring(m_Herbs) + L"  ·  빛 조각 " + std::to_wstring(m_Fragments),
@@ -1005,6 +1010,10 @@ void World::DrawHUD(Renderer& r)
         {
             const auto& legacy = *actor;
             marker(legacy.X(), legacy.Y(), {0.55f, 0.82f, 1.0f}, 3);
+        }
+        for (const auto* citizen : m_Scene.FindAll<CitizenActor>())
+        {
+            marker(citizen->X(), citizen->Y(), {0.45f, 0.85f, 0.52f}, 2.5f);
         }
         r.Ellipse({mx + 52.5f, my + 52.5f}, 3, 3, gold);
         r.Text(mx, my + 124, "LOCAL MAP / X-Y", muted);
@@ -1081,10 +1090,10 @@ void World::DrawHUD(Renderer& r)
     {
         const bool dialogue = speaker != nullptr;
         const std::wstring title = dialogue ? speaker->name : m_ObjectTitle;
-        const std::wstring body = dialogue ? speaker->line : m_ObjectMessage;
+        const std::wstring body = dialogue ? speaker->Dialogue() : m_ObjectMessage;
         const float width = (std::min)(620.0f, m_Width - 40);
         const float textWidth = (std::max)(1.0f, width - 36);
-        const std::wstring footer = L"읽는 동안 전투가 멈춥니다 · E 닫기";
+        const std::wstring footer = L"전투만 멈춥니다 · 주민은 생활 중 · E 닫기";
         const int nameLines = r.TextLines(title, textWidth, true);
         const int bodyLines = r.TextLines(body, textWidth);
         const int footerLines = r.TextLines(footer, textWidth);
@@ -1100,6 +1109,7 @@ void World::DrawHUD(Renderer& r)
         r.Text(x + 18, y + bodyBaseline, body, ink, false, textWidth);
         r.Text(x + 18, y + footerBaseline, footer, muted, false, textWidth);
     }
+    DrawVillageHUD(r);
     if (m_Paused)
     {
         r.Rect(m_Width * 0.5f - 85, 130, 170, 40, {0.08f, 0.14f, 0.14f, 0.95f});

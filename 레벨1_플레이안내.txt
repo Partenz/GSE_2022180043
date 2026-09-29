@@ -147,3 +147,11 @@ SimpleGame/WorldActors.*, LegacyNPC.* : 지형·배치물·NPC·HUD
 SimpleGame/PlayerProgress.*, LifeRecord.h : 성장과 삶의 기록
 SimpleGame/WorldScene.cpp : 씬 구성과 렌더링 패스
 자세한 구조와 확장 예제는 ACTOR_SCENE_GRAPH.md 참고.
+
+[에르딘 생활형 오픈월드 추가]
+- N: 주민/시장 현황. E: 주민과 시설 설명.
+- 시장(0,-1) 근처 1: 회복 구매, 2: 내 약초 판매, 3: 축제 기부.
+- 주민은 사냥·재배·거래·연구·휴식을 반복합니다.
+- 대화 중에도 다른 주민이 생활하며, P로 전체 일시정지합니다.
+- 기존 저장은 유지하고 신규 생활 상태를 추가합니다. F10은 마을도 초기화합니다.
+- 자세한 구현 범위와 확인 절차: OPEN_WORLD_PROTOTYPE.md

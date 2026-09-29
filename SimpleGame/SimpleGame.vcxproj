@@ -243,4 +243,11 @@
   </Target>
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
+  <ItemGroup>
+    <ClInclude Include="VillageState.h" />
+    <ClInclude Include="VillageActors.h" />
+    <ClCompile Include="VillageActors.cpp" />
+    <ClCompile Include="WorldVillage.cpp" />
+    <Text Include="..\OPEN_WORLD_PROTOTYPE.md" />
+  </ItemGroup>
 </Project>

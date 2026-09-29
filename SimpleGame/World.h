@@ -5,6 +5,7 @@
 #include "GameActors.h"
 #include "WorldSession.h"
 #include "NavigationField.h"
+#include "VillageActors.h"
 #include <array>
 #include <cstdint>
 #include <map>
@@ -29,6 +30,12 @@ public:
     bool SaveGame(const char* reason = "manual");
     void AutoSave();
     void StartNewWorld();
+    void VillageCommand(int command);
+
+    void ToggleVillageLedger()
+    {
+        m_ShowVillageLedger = !m_ShowVillageLedger;
+    }
 
     void ToggleChunks()
     {
@@ -73,6 +80,17 @@ private:
     bool m_Moving = false;
     ActorId m_Dialog = 0;
     LevelOne m_Level;
+    VillageState m_Village;
+    int m_Coins = 20;
+    bool m_ShowVillageLedger = false;
+    float m_VillageLogTimer = 0;
+    double m_VillageCpuTotal = 0;
+    double m_VillageCpuMax = 0;
+    unsigned m_VillageUpdates = 0;
+    void UpdateVillage(float dt);
+    void DrawVillageHUD(Renderer& r);
+    friend class CitizenActor;
+    friend class VillageSiteActor;
     // Sparse changes persist across chunk eviction and application restarts.
     std::set<std::pair<Coord, Coord>> m_UsedObjects;
     std::uint64_t m_Herbs = 0;
