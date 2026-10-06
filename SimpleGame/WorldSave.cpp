@@ -46,6 +46,7 @@ bool World::SaveGame(const char* reason)
         data.records = m_Records;
         data.shrines = m_Shrines;
         data.usedObjects.assign(m_UsedObjects.begin(), m_UsedObjects.end());
+        data.story = m_Story;
         data.village = m_Village;
         data.village.citizens.clear();
         data.coins = m_Coins;
@@ -63,7 +64,8 @@ bool World::SaveGame(const char* reason)
                                     e->windup,
                                     e->hitFlash,
                                     e->boss,
-                                    e->fast});
+                                    e->fast,
+                                    e->species});
         }
         for (const auto* item : m_Scene.FindAll<Loot>())
         {
@@ -91,13 +93,29 @@ bool World::SaveGame(const char* reason)
                                      npc->personalAge});
         }
         std::string error;
-        if (!::SaveGame::Write(data, m_PrimarySaveValid, error))
+        const bool storyCheckpoint = std::string(reason) == "story_checkpoint";
+        // Manual save and exit can happen before the next timer callback.
+        if (!storyCheckpoint && m_StoryCheckpointRequested && !m_Story.failed)
+        {
+            if (!::SaveGame::Write(data, false, error, true))
+            {
+                RenderProfiler::Event("story checkpoint_failed=" + error);
+                Notify(L"퀘스트 체크포인트를 저장하지 못했습니다. 기존 저장은 유지합니다.");
+                return false;
+            }
+            m_StoryCheckpointRequested = false;
+        }
+        if (!::SaveGame::Write(
+                data, storyCheckpoint ? false : m_PrimarySaveValid, error, storyCheckpoint))
         {
             RenderProfiler::Event("save failed=" + error + " trigger=" + reason);
             Notify(L"저장하지 못했습니다. 저장 폴더와 여유 공간을 확인해 주세요.");
             return false;
         }
-        m_PrimarySaveValid = true;
+        if (!storyCheckpoint)
+        {
+            m_PrimarySaveValid = true;
+        }
         const double milliseconds = std::chrono::duration<double, std::milli>(
                                         std::chrono::steady_clock::now() - m_LastSaveAttempt)
                                         .count();
@@ -120,13 +138,32 @@ bool World::SaveGame(const char* reason)
     }
 }
 
-bool World::LoadGame()
+bool World::LoadGame(bool storyCheckpoint)
 try
 {
+    const bool primaryWasValid = m_PrimarySaveValid;
+    if (storyCheckpoint)
+    {
+        SaveGameData checkpoint;
+        std::string checkpointError;
+        if (!::SaveGame::Read(::SaveGame::Path().parent_path() / L"story_checkpoint.gse",
+                              checkpoint,
+                              checkpointError) ||
+            checkpoint.seed != m_Session.seed || checkpoint.story.quest != m_Story.quest ||
+            checkpoint.story.failed)
+        {
+            m_ObjectTitle = L"체크포인트 복원 실패";
+            m_ObjectMessage =
+                L"현재 세계와 퀘스트의 정상 체크포인트를 찾지 못했습니다. 기존 저장은 유지합니다.";
+            RenderProfiler::Event("story restore_failed=" + checkpointError);
+            return false;
+        }
+    }
     m_SaveAllowed = false;
     m_PrimarySaveValid = false;
     m_LastSaveAttempt = std::chrono::steady_clock::now();
-    const auto path = ::SaveGame::Path();
+    const auto path = storyCheckpoint ? ::SaveGame::Path().parent_path() / L"story_checkpoint.gse"
+                                      : ::SaveGame::Path();
     RenderProfiler::Event("save path=" + path.u8string());
     const auto backup = std::filesystem::path(path.wstring() + L".bak");
     std::error_code ec;
@@ -174,6 +211,13 @@ try
             return false;
         }
     }
+    if (storyCheckpoint &&
+        (data.seed != m_Session.seed || data.story.failed || data.story.quest != m_Story.quest))
+    {
+        m_SaveAllowed = true;
+        Notify(L"이 세계와 퀘스트에 맞는 체크포인트가 아닙니다. 복원을 중단합니다.");
+        return false;
+    }
     // Parsing/checks complete before replacing any live state. Rebuild actors through SceneGraph.
     for (ActorId root : {m_TerrainRoot, m_EnemyRoot, m_ProjectileRoot, m_LootRoot, m_LegacyRoot})
     {
@@ -192,6 +236,13 @@ try
     m_Player->SetVisible(!data.player.dead);
     m_Player->SetInput(0, 0, false);
     m_Level = data.level;
+    // Existing saves may stand inside a newly built house. Preserve progress and
+    // relocate only blocked living actors to the unchanged central square.
+    if (!data.player.dead && !Walkable(m_Player->X(), m_Player->Y()))
+    {
+        m_Player->SetWorldPosition(0, 2.5);
+        RenderProfiler::Event("village load_relocation=player reason=blocked_layout");
+    }
     m_CameraX = data.cameraX;
     m_CameraY = data.cameraY;
     m_Zoom = data.zoom;
@@ -203,6 +254,11 @@ try
     m_Fragments = data.fragments;
     m_Records = data.records;
     m_Shrines = data.shrines;
+    m_Story = data.story;
+    m_StorySyncedQuest = -1;
+    m_StorySyncedMask = -1;
+    m_StoryRetryAfter = {};
+    m_StoryCheckpointRequested = data.formatVersion < 3;
     m_Village = data.village;
     m_Coins = data.coins;
     m_VillageLogTimer = 0;
@@ -215,7 +271,15 @@ try
         {
             if (saved.slot == citizen->state.slot)
             {
-                citizen->RestoreState(saved);
+                auto restored = saved;
+                if (!Walkable(restored.x, restored.y))
+                {
+                    restored.x = restored.slot - 2.0;
+                    restored.y = 1;
+                    RenderProfiler::Event("village load_relocation=citizen slot=" +
+                                          std::to_string(restored.slot));
+                }
+                citizen->RestoreState(restored);
             }
         }
     }
@@ -234,6 +298,7 @@ try
         actor.hitFlash = e.hitFlash;
         actor.boss = e.boss;
         actor.fast = e.fast;
+        actor.species = e.species;
     }
     for (const auto& item : data.loot)
     {
@@ -282,6 +347,12 @@ try
             npc->Update(0);
         }
     }
+    SyncStoryActors();
+    if (storyCheckpoint)
+    {
+        m_SaveRequested = true;
+        m_PrimarySaveValid = primaryWasValid;
+    }
     Notify(data.player.dead ? L"이전 삶의 마지막 순간을 불러왔습니다. Enter로 다음 삶을 시작하세요."
            : m_PrimarySaveValid ? L"이전 실행의 진행 상황을 불러왔습니다."
                                 : L"이전 백업에서 진행 상황을 복구했습니다.");
@@ -302,6 +373,20 @@ void World::AutoSave()
     if (!m_SaveAllowed)
     {
         return;
+    }
+    if (m_StoryCheckpointRequested && !m_Story.failed)
+    {
+        if (std::chrono::steady_clock::now() < m_StoryRetryAfter)
+        {
+            return;
+        }
+        if (!SaveGame("story_checkpoint"))
+        {
+            m_StoryRetryAfter = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+            return;
+        }
+        m_StoryCheckpointRequested = false;
+        m_SaveRequested = true;
     }
     if (m_SaveRequested ||
         std::chrono::steady_clock::now() - m_LastSaveAttempt >= std::chrono::seconds(30))
@@ -330,7 +415,9 @@ void World::StartNewWorld()
         RenderProfiler::Event("new_world archive_failed=create_directory");
         return;
     }
-    for (const auto& file : {primary, std::filesystem::path(primary.wstring() + L".bak")})
+    for (const auto& file : {primary,
+                             std::filesystem::path(primary.wstring() + L".bak"),
+                             primary.parent_path() / L"story_checkpoint.gse"})
     {
         const bool exists = std::filesystem::exists(file, error);
         if (error ||
@@ -357,6 +444,9 @@ void World::StartNewWorld()
     }
     m_Session.random.seed(m_Session.seed);
     m_Level = LevelOne{};
+    m_Story = StoryState{};
+    m_StoryCheckpointRequested = true;
+    m_ShowStory = false;
     m_Village = VillageState{};
     m_Coins = 20;
     m_ShowVillageLedger = false;

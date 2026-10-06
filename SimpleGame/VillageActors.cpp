@@ -8,7 +8,8 @@
 
 namespace
 {
-    const Position2D Sites[] = {{0, -1}, {10, 0}, {0, 5}, {0, -10}, {-2, 0}};
+    const Position2D Sites[] = {
+        {8, 2}, {20, 0}, {LevelOne::GardenX, LevelOne::GardenY}, {0, -20}, {-8, 4}};
     const wchar_t* SiteNames[] = {
         L"에르딘 시장", L"회색고개 사냥터", L"마을 텃밭", L"에델 숲 경계", L"에르딘 종탑"};
     const wchar_t* Names[] = {L"가렌 로우 / 사냥꾼",
@@ -89,14 +90,14 @@ bool CitizenActor::Travel(Position2D destination, float dt)
         std::map<Cell, Cell> previous;
         open.push(start);
         previous[start] = start;
-        while (!open.empty() && previous.count(goal) == 0 && previous.size() < 841)
+        while (!open.empty() && previous.count(goal) == 0 && previous.size() < 2401)
         {
             const Cell cell = open.front();
             open.pop();
             for (const Cell step : {Cell{1, 0}, Cell{-1, 0}, Cell{0, 1}, Cell{0, -1}})
             {
                 const Cell next{cell.first + step.first, cell.second + step.second};
-                if (std::abs(next.first) > 14 || std::abs(next.second) > 14 ||
+                if (std::abs(next.first) > 24 || std::abs(next.second) > 24 ||
                     previous.count(next) || !m_World.Walkable(next.first, next.second))
                 {
                     continue;
@@ -154,6 +155,10 @@ bool CitizenActor::Travel(Position2D destination, float dt)
 
 void CitizenActor::Update(float dt)
 {
+    if (state.slot == 0 && m_World.m_Story.quest >= 12)
+    {
+        return;
+    }
     auto& village = m_World.m_Village;
     const auto job = static_cast<Profession>(state.profession);
     if (state.health < 35 && state.action != static_cast<int>(CitizenAction::Rest))
@@ -311,9 +316,10 @@ void CitizenActor::RefreshDialogue()
                                  L"오늘 심은 것은 내일의 누군가가 거두겠지요.",
                                  L"전승은 같은 사람의 부활일까요? 기록은 그렇지 않다고 말합니다.",
                                  L"이전 삶의 흔적이 있어도, 오늘의 선택은 자신의 것이겠지요."};
-    line = std::wstring(thoughts[state.slot]) + L"\n목표: " + Goals[state.goal] + L" · " +
-           Actions[state.action] + L"\n체력 " + std::to_wstring(static_cast<int>(state.health)) +
-           L"/" + std::to_wstring(static_cast<int>(state.maxHealth)) + L" · 자산 " +
+    line = std::wstring(m_FirstMeeting ? L"처음 뵙겠습니다. " : L"다시 오셨군요. ") +
+           thoughts[state.slot] + L"\n목표: " + Goals[state.goal] + L" · " + Actions[state.action] +
+           L"\n체력 " + std::to_wstring(static_cast<int>(state.health)) + L"/" +
+           std::to_wstring(static_cast<int>(state.maxHealth)) + L" · 자산 " +
            std::to_wstring(state.coins) + L" · 물품 " + std::to_wstring(state.goods) +
            L" · 깨달음 " + std::to_wstring(state.insight);
     if (state.profession == static_cast<int>(Profession::Merchant))
@@ -324,6 +330,12 @@ void CitizenActor::RefreshDialogue()
 
 void CitizenActor::Interact()
 {
+    m_FirstMeeting = (m_World.m_Story.relationships & (1 << state.slot)) == 0;
+    m_World.m_Story.relationships |= 1 << state.slot;
+    if (m_World.m_Story.quest == 0)
+    {
+        m_World.m_Story.festivalTalkMask |= 1 << state.slot;
+    }
     RefreshDialogue();
     NPCActor::Interact();
 }
@@ -349,7 +361,7 @@ VillageSiteActor::VillageSiteActor(World& world, int value) : WorldActor(world),
 {
     SetLocalPosition(Sites[site].x, Sites[site].y);
     drawOrder = 1;
-    occludesPlayer = site == 0 || site == 4;
+    occludesPlayer = false;
 }
 
 void VillageSiteActor::Update(float)
@@ -363,13 +375,21 @@ std::wstring VillageSiteActor::InteractionLabel() const
 
 void VillageSiteActor::Interact()
 {
+    if (site == 4 && m_World.m_Story.quest >= 3)
+    {
+        m_World.m_ObjectTitle = L"에르딘 종탑의 남은 벽";
+        m_World.m_ObjectMessage = L"무너진 부분은 돌아오지 않습니다. 남겨진 벽 아래, 마을은 "
+                                  L"사람들의 이름과 그날의 일을 기록합니다.";
+        return;
+    }
     m_World.m_ObjectTitle = SiteNames[site];
     const wchar_t* descriptions[] = {
         L"등불 수확제를 준비하는 시장. 주민들이 사냥과 재배로 마련한 물품을 나눕니다.\n1 회복 35 "
         L"(5닢 / 약초 1) · 2 내 약초 판매 (3닢) · 3 축제 기부 (10닢, 1회)",
         L"가렌과 사냥꾼들이 먹거리를 구하는 회색고개. 사냥감은 시간이 지나면 돌아옵니다. "
         L"사냥꾼들은 다치면 에르딘으로 돌아가 쉽니다.",
-        L"이보가 마을의 약초를 재배합니다. 들판의 약초를 E로 채집해 시장에서 팔아보세요.",
+        L"이보가 밭고랑과 수로를 따라 마을의 약초와 채소를 재배합니다. 들판의 약초를 E로 채집해 "
+        L"시장에서 팔아보세요.",
         L"에델 숲 너머에는 아르카디온의 성역과 백은의 숲이 있다고 합니다. 루메아는 인간의 말로 "
         L"답하지 않습니다. 신의 행방과 드래곤의 마지막은 아직 알 수 없습니다.",
         L"에르딘의 종탑 아래, 사람들은 등불 수확제를 준비합니다. 하나의 죽음은 새 생명으로 "
@@ -381,46 +401,9 @@ void VillageSiteActor::Draw(Renderer& r) const
 {
     const Point p = m_World.Project(X(), Y());
     const float z = m_World.m_Zoom;
-    if (site == 0)
+    if (site == 0 || site == 2 || site == 4)
     {
-        r.Rect(p.x - 35 * z, p.y - 26 * z, 70 * z, 22 * z, {0.39f, 0.24f, 0.13f});
-        r.Polygon({{p.x - 42 * z, p.y - 44 * z},
-                   {p.x + 42 * z, p.y - 44 * z},
-                   {p.x + 34 * z, p.y - 29 * z},
-                   {p.x - 34 * z, p.y - 29 * z}},
-                  {0.66f, 0.31f, 0.23f});
-        for (int i = 0; i < 4; ++i)
-        {
-            r.Ellipse({p.x + (i * 14 - 21) * z, p.y - 17 * z}, 5 * z, 4 * z, {0.76f, 0.62f, 0.29f});
-        }
-    }
-    else if (site == 2)
-    {
-        m_World.Diamond(r, X(), Y(), 0.8f, {0.30f, 0.23f, 0.12f});
-        for (int i = 0; i < 5; ++i)
-        {
-            r.Line({p.x + (i * 10 - 20) * z, p.y},
-                   {p.x + (i * 10 - 20) * z, p.y - 12 * z},
-                   3 * z,
-                   {0.35f, 0.66f, 0.29f});
-        }
-    }
-    else if (site == 4)
-    {
-        r.Rect(p.x - 12 * z, p.y - 74 * z, 24 * z, 74 * z, {0.51f, 0.49f, 0.41f});
-        r.Polygon({{p.x - 22 * z, p.y - 74 * z}, {p.x, p.y - 94 * z}, {p.x + 22 * z, p.y - 74 * z}},
-                  {0.43f, 0.24f, 0.19f});
-        r.Ellipse({p.x, p.y - 61 * z}, 7 * z, 9 * z, {0.85f, 0.67f, 0.3f});
-        if (m_World.m_Village.festivalSupported)
-        {
-            for (int i = 0; i < 7; ++i)
-            {
-                r.Ellipse({p.x + (i * 12 - 36) * z, p.y - 23 * z},
-                          3 * z,
-                          5 * z,
-                          {1.0f, 0.65f, 0.25f, 1, 2});
-            }
-        }
+        // Facility geometry is split across depth-sorted child pieces.
     }
     else
     {

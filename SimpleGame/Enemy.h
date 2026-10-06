@@ -15,4 +15,5 @@ public:
     float hitFlash = 0.0f;
     bool boss = false;
     bool fast = false;
+    int species = 0; // wolf, boar, spine wolf, spider, wyvern, lizard, fire eater
 };

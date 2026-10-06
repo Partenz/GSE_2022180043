@@ -18,7 +18,7 @@ namespace
     static_assert(sizeof(int) == 4 && sizeof(float) == 4 && sizeof(double) == 8 &&
                       sizeof(wchar_t) == 2,
                   "Save format v1 targets Windows scalar widths");
-    constexpr std::uint32_t Version = 2; // v1 payload prefix retained for migration.
+    constexpr std::uint32_t Version = 3; // v1 payload prefix retained for migration.
     constexpr size_t MaxBytes = 64 * 1024 * 1024;
     constexpr std::uint32_t MaxItems = 100000;
 
@@ -239,7 +239,8 @@ namespace
         size_t bosses = 0;
         for (const auto& e : d.enemies)
         {
-            if (!Position(e.x, e.y) || e.maxHealth <= 0 || e.health > e.maxHealth || e.hitFlash < 0)
+            if (!Position(e.x, e.y) || e.species < 0 || e.species > 6 || e.maxHealth <= 0 ||
+                e.health > e.maxHealth || e.hitFlash < 0)
             {
                 return false;
             }
@@ -340,7 +341,7 @@ bool SaveGame::Read(const std::filesystem::path& path, SaveGameData& data, std::
         error = "invalid_header";
         return false;
     }
-    if (header[1] != 1 && header[1] != Version)
+    if (header[1] < 1 || header[1] > Version)
     {
         error = "unsupported_version";
         return false;
@@ -353,6 +354,7 @@ bool SaveGame::Read(const std::filesystem::path& path, SaveGameData& data, std::
         return false;
     }
     SaveGameData candidate;
+    candidate.formatVersion = header[1];
     Archive archive(bytes, true);
     candidate.Serialize(archive);
     if (header[1] >= 2)
@@ -368,7 +370,15 @@ bool SaveGame::Read(const std::filesystem::path& path, SaveGameData& data, std::
             return false;
         }
     }
-    if (!archive.Good() || !Validate(candidate))
+    if (header[1] >= 3)
+    {
+        for (auto& enemy : candidate.enemies)
+        {
+            archive(enemy.species);
+        }
+        archive(candidate.story);
+    }
+    if (!archive.Good() || !Validate(candidate) || !candidate.story.Valid())
     {
         error = "invalid_state";
         return false;
@@ -377,7 +387,10 @@ bool SaveGame::Read(const std::filesystem::path& path, SaveGameData& data, std::
     return true;
 }
 
-bool SaveGame::Write(SaveGameData& data, bool backupPrimary, std::string& error)
+bool SaveGame::Write(SaveGameData& data,
+                     bool backupPrimary,
+                     std::string& error,
+                     bool storyCheckpoint)
 {
     if (data.village.citizens.size() != 5)
     {
@@ -392,12 +405,17 @@ bool SaveGame::Write(SaveGameData& data, bool backupPrimary, std::string& error)
     {
         archive(npc.personalAge);
     }
-    if (!archive.Good() || !Validate(data))
+    for (auto& enemy : data.enemies)
+    {
+        archive(enemy.species);
+    }
+    archive(data.story);
+    if (!archive.Good() || !Validate(data) || !data.story.Valid())
     {
         error = "invalid_or_oversized_state";
         return false;
     }
-    const auto target = Path();
+    const auto target = storyCheckpoint ? Path().parent_path() / L"story_checkpoint.gse" : Path();
     const auto backup = std::filesystem::path(target.wstring() + L".bak");
     const auto temporary = std::filesystem::path(target.wstring() + L"." +
                                                  std::to_wstring(GetCurrentProcessId()) + L".tmp");

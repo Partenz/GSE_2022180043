@@ -18,6 +18,7 @@ public:
 
 private:
 
+    bool m_FirstMeeting = true;
     std::vector<Position2D> m_Route;
     Position2D m_Target{999, 999};
     float m_Repath = 0;
@@ -42,4 +43,28 @@ public:
     void Interact() override;
     std::wstring InteractionLabel() const override;
     int site;
+};
+
+enum class VillageFacilityKind
+{
+    Garden,
+    MarketSquare,
+    MarketStall,
+    BellTower,
+    TowerSquare
+};
+
+// Independent pieces retain scene depth sorting and cached primitive batching.
+class VillageFacilityActor : public WorldActor
+{
+public:
+
+    VillageFacilityActor(
+        World& world, VillageFacilityKind kind, double x, double y, int variant = 0);
+    void Draw(Renderer& renderer) const override;
+
+private:
+
+    VillageFacilityKind m_Kind;
+    int m_Variant;
 };

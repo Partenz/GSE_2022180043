@@ -58,11 +58,11 @@ void World::UpdateVillage(float dt)
 
 void World::VillageCommand(int command)
 {
-    if (m_Paused || m_Player->progress.dead)
+    if (m_Paused || m_Player->progress.dead || m_Story.failed)
     {
         return;
     }
-    if (std::hypot(m_Player->X(), m_Player->Y() + 1) > 2.6 || !CanReach(0, -1))
+    if (std::hypot(m_Player->X() - 8, m_Player->Y() - 2) > 2.6 || !CanReach(8, 2))
     {
         Notify(L"에르딘 시장 가까이에서 거래할 수 있습니다. N으로 주민 현황을 확인하세요.");
         return;

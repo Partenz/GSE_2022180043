@@ -72,7 +72,7 @@ double World::RoadDistance(double x, double y) const
     constexpr double spacing = 64.0;
     const double row = std::floor(y / spacing + 0.5);
     const double column = std::floor(x / spacing + 0.5);
-    double bend = std::clamp((std::hypot(x, y) - 9.0) / 27.0, 0.0, 1.0);
+    double bend = std::clamp((std::hypot(x, y) - 24.0) / 27.0, 0.0, 1.0);
     bend = bend * bend * (3.0 - 2.0 * bend);
 
     const double horizontal =
@@ -80,7 +80,17 @@ double World::RoadDistance(double x, double y) const
     const double vertical =
         column * spacing + (Noise(column * 17.9 + 31.6, y * 0.025 - 47.8) - 0.5) * 18.0 * bend;
 
-    return (std::min)(std::abs(y - horizontal), std::abs(x - vertical));
+    double distance = (std::min)(std::abs(y - horizontal), std::abs(x - vertical));
+    if (std::hypot(x, y) <= LevelOne::SafeRadius)
+    {
+        // Cross streets and a circular promenade connect every residential district.
+        distance = (std::min)(distance, std::abs(std::hypot(x, y) - 14.0) * 3.0);
+        if (std::abs(x) < LevelOne::SafeRadius)
+        {
+            distance = (std::min)(distance, std::abs(std::abs(y) - 6.0));
+        }
+    }
+    return distance;
 }
 
 Tile World::GenerateTerrain(Coord x, Coord y) const
@@ -89,19 +99,26 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
     const double distance = std::hypot(static_cast<double>(x), static_cast<double>(y));
     const double roadDistance = RoadDistance(static_cast<double>(x), static_cast<double>(y));
     const double roadWidth = 1.55 + Noise(x * 0.045 + 12.7, y * 0.045 - 9.1) * 0.35;
-    const bool arena = std::hypot(static_cast<double>(x) - 18.0, static_cast<double>(y)) < 6.0;
+    const bool arena =
+        std::hypot(static_cast<double>(x) - LevelOne::BossX, static_cast<double>(y)) < 6.0;
+    const bool workplace =
+        std::hypot(static_cast<double>(x) - 20.0, static_cast<double>(y)) < 3.0 ||
+        std::hypot(static_cast<double>(x), static_cast<double>(y) + 20.0) < 3.0 ||
+        std::hypot(static_cast<double>(x) - LevelOne::GardenX,
+                   static_cast<double>(y) - LevelOne::GardenY) < LevelOne::GardenClearRadius;
     Tile tile = {
         Ground::Grass, Prop::None, static_cast<float>(0.93 + Noise(x * 0.055, y * 0.055) * 0.12)};
     if (roadDistance < roadWidth || distance < 2.8)
     {
         tile.ground = Ground::Path;
     }
-    else if (arena)
+    else if (arena || workplace)
     {
         // Keep an open arena connected to the main road, independent of the seed.
         return tile;
     }
-    else if (distance > 11.0 && roadDistance > 2.8 && Noise(x * 0.045, y * 0.045) < 0.28)
+    else if (distance > LevelOne::SafeRadius + 2.0 && roadDistance > 2.8 &&
+             Noise(x * 0.045, y * 0.045) < 0.28)
     {
         tile.ground = Ground::Water;
     }
@@ -110,8 +127,8 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
         tile.ground = Ground::Flowers;
     }
 
-    if (tile.ground != Ground::Water && tile.ground != Ground::Path && distance > 7.5 &&
-        roadDistance > 2.8 && !arena)
+    if (tile.ground != Ground::Water && tile.ground != Ground::Path &&
+        distance > LevelOne::SafeRadius + 1.0 && roadDistance > 2.8 && !arena && !workplace)
     {
         const double forest = Noise(x * 0.09 + 43.0, y * 0.09 - 17.0);
         if (hash % 100 < (forest > 0.47 ? 28 : 6))
@@ -179,8 +196,13 @@ Tile World::Generate(Coord x, Coord y) const
     }
     else
     {
-        if (std::hypot(static_cast<double>(x), static_cast<double>(y)) < 9.0 ||
-            std::hypot(static_cast<double>(x) - 18.0, static_cast<double>(y)) < 6.0 ||
+        if (std::hypot(static_cast<double>(x), static_cast<double>(y)) <
+                LevelOne::SafeRadius + 1.0 ||
+            std::hypot(static_cast<double>(x) - LevelOne::BossX, static_cast<double>(y)) < 6.0 ||
+            std::hypot(static_cast<double>(x) - 20.0, static_cast<double>(y)) < 3.0 ||
+            std::hypot(static_cast<double>(x), static_cast<double>(y) + 20.0) < 3.0 ||
+            std::hypot(static_cast<double>(x) - LevelOne::GardenX,
+                       static_cast<double>(y) - LevelOne::GardenY) < LevelOne::GardenClearRadius ||
             tile.ground == Ground::Water || tile.ground == Ground::Path ||
             RoadDistance(static_cast<double>(x), static_cast<double>(y)) < 2.8 ||
             tile.prop != Prop::None)
@@ -381,12 +403,17 @@ bool World::Walkable(double x, double y)
 
 void World::Update(float dt, float screenX, float screenY, bool running)
 {
-    if (m_Paused)
+    if (m_Paused || m_Story.failed)
     {
         return;
     }
     m_Time += dt;
     UpdateVillage(dt);
+    UpdateStory(dt);
+    if (m_Story.failed)
+    {
+        return;
+    }
     if (m_Player->progress.dead)
     {
         return;
@@ -416,7 +443,7 @@ void World::Zoom(int direction)
 
 void World::ReturnHome()
 {
-    if (m_Player->progress.dead)
+    if (m_Player->progress.dead || m_Story.failed)
     {
         return;
     }
@@ -457,6 +484,23 @@ bool World::CanReach(double x, double y)
 
 ActorId World::FindInteraction()
 {
+    StoryActor* closest = nullptr;
+    double storyDistance = 1.8;
+    for (auto* marker : m_Scene.FindAll<StoryActor>())
+    {
+        const double distance =
+            std::hypot(marker->X() - m_Player->X(), marker->Y() - m_Player->Y());
+        if (marker->CanInteract() && distance < storyDistance && CanReach(marker->X(), marker->Y()))
+        {
+            closest = marker;
+            storyDistance = distance;
+        }
+    }
+    if (closest)
+    {
+        return closest->Id();
+    }
+
     ActorId nearest = 0;
     double distance = 1.8;
     for (Actor* actor : m_Scene.FindAll<Actor>())
@@ -561,7 +605,7 @@ void World::UseObject(Coord x, Coord y, Prop prop)
 
 void World::Interact()
 {
-    if (m_Paused || m_Player->progress.dead)
+    if (m_Paused || m_Player->progress.dead || m_Story.failed)
     {
         return;
     }
@@ -942,8 +986,11 @@ void World::DrawHUD(Renderer& r)
     r.Rect(20, 20, wide ? 302.0f : 280.0f, 138, {0.08f, 0.14f, 0.14f, 0.93f});
     r.Rect(20, 20, 3, 138, gold);
     r.Text(38, 44, L"삶과 세계 · 제" + std::to_wstring(m_Session.generation) + L"대 여정", gold);
-    const bool village = std::hypot(m_Player->X(), m_Player->Y()) < 6.5;
-    r.Text(38, 70, village ? L"에르딘 · 등불 수확제" : L"에르딘 외곽", ink, true);
+    const bool village = LevelOne::IsSafe(m_Player->X(), m_Player->Y());
+    const wchar_t* villageName = m_Story.quest == 0 || m_Story.quest >= 37 ? L"에르딘 · 등불 수확제"
+                                 : m_Story.quest <= 3 ? L"에르딘 · 붉은 날개"
+                                                      : L"에르딘 · 복구의 나날";
+    r.Text(38, 70, village ? villageName : L"에르딘 외곽", ink, true);
     r.Text(38, 94, L"소지금 " + std::to_wstring(m_Coins) + L"닢 · N 주민 현황", muted);
     r.Text(38,
            120,

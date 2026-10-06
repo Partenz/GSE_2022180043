@@ -1,0 +1,263 @@
+#include "stdafx.h"
+#include "World.h"
+
+VillageFacilityActor::VillageFacilityActor(
+    World& world, VillageFacilityKind kind, double x, double y, int variant)
+    : WorldActor(world), m_Kind(kind), m_Variant(variant)
+{
+    SetLocalPosition(x, y);
+    tickEnabled = false;
+    layer = kind == VillageFacilityKind::Garden || kind == VillageFacilityKind::MarketSquare ||
+                    kind == VillageFacilityKind::TowerSquare
+                ? RenderLayer::GroundEffects
+                : RenderLayer::World;
+    occludesPlayer =
+        kind == VillageFacilityKind::MarketStall || kind == VillageFacilityKind::BellTower;
+    if (kind == VillageFacilityKind::MarketStall)
+    {
+        SetCollisionBox(1.15, 0.65);
+        depthOffset = 0.65;
+    }
+    if (kind == VillageFacilityKind::BellTower)
+    {
+        SetCollisionBox(1.15, 1.15);
+        depthOffset = 1.15;
+    }
+}
+
+void VillageFacilityActor::Draw(Renderer& r) const
+{
+    const float z = m_World.m_Zoom;
+    auto at = [&](double x, double y, float h = 0)
+    {
+        return m_World.Project(X() + x, Y() + y, h);
+    };
+    auto ground = [&](double x, double y, double w, double d, Color color)
+    {
+        r.Polygon({at(x, y), at(x + w, y), at(x + w, y + d), at(x, y + d)}, color);
+    };
+    auto box = [&](double x, double y, double w, double d, float bottom, float top, Color color)
+    {
+        const Color dark{color.r * 0.63f, color.g * 0.63f, color.b * 0.63f, color.a};
+        const Color light{color.r * 1.12f, color.g * 1.12f, color.b * 1.12f, color.a};
+        r.GradientQuad({at(x + w, y, bottom),
+                        at(x + w, y + d, bottom),
+                        at(x + w, y + d, top),
+                        at(x + w, y, top)},
+                       {dark, dark, color, color});
+        r.GradientQuad({at(x, y + d, bottom),
+                        at(x + w, y + d, bottom),
+                        at(x + w, y + d, top),
+                        at(x, y + d, top)},
+                       {color, dark, light, light});
+        r.Polygon({at(x, y, top), at(x + w, y, top), at(x + w, y + d, top), at(x, y + d, top)},
+                  light);
+    };
+    const Color wood{0.42f, 0.27f, 0.15f};
+    const Color stone{0.55f, 0.55f, 0.49f};
+    if (m_Kind == VillageFacilityKind::Garden)
+    {
+        // 4.8 x 5.0 world units, divided into beds with walkable irrigation lanes.
+        ground(-2.4, -2.5, 4.8, 5.0, {0.42f, 0.34f, 0.23f});
+        for (int row = 0; row < 5; ++row)
+        {
+            const double y = -2.2 + row * 0.9;
+            for (int side = 0; side < 2; ++side)
+            {
+                const double x = side == 0 ? -2.1 : 0.35;
+                ground(x, y, 1.75, 0.65, {0.25f, 0.18f, 0.11f});
+                r.Line(at(x, y + 0.57), at(x + 1.75, y + 0.57), 2 * z, {0.53f, 0.37f, 0.21f});
+                for (int plant = 0; plant < 6; ++plant)
+                {
+                    const double px = x + 0.15 + plant * 0.28;
+                    const double py = y + 0.32;
+                    const float height = 8.0f + (plant + row) % 3 * 2.0f;
+                    r.Ellipse(at(px, py), 5 * z, 2 * z, {0.06f, 0.09f, 0.04f, 0.35f});
+                    r.Line(at(px, py), at(px, py, height), 1.6f * z, {0.27f, 0.43f, 0.13f});
+                    r.Line(at(px, py, height * 0.5f),
+                           at(px - 0.08, py, height),
+                           2.5f * z,
+                           {0.41f, 0.64f, 0.22f});
+                    r.Line(at(px, py, height * 0.55f),
+                           at(px + 0.09, py, height - 1),
+                           2.5f * z,
+                           {0.20f, 0.48f, 0.22f});
+                    if (row % 2 == 0)
+                    {
+                        r.Ellipse(at(px, py, height), 2.6f * z, 2 * z, {0.72f, 0.48f, 0.27f});
+                    }
+                }
+            }
+        }
+        ground(-0.17, -2.4, 0.34, 4.8, {0.16f, 0.33f, 0.35f});
+        r.Line(at(-0.09, -2.3), at(-0.09, 2.3), 1 * z, {0.56f, 0.74f, 0.67f, 0.65f});
+        for (int bridge = 0; bridge < 3; ++bridge)
+        {
+            ground(-0.25, -1.55 + bridge * 1.65, 0.5, 0.2, wood);
+        }
+        // Low boundary rails leave the central entrance open.
+        for (int side : {-1, 1})
+        {
+            r.Line(at(side * 2.35, -2.4, 12), at(side * 2.35, 2.4, 12), 2 * z, wood);
+            for (int post = 0; post < 6; ++post)
+            {
+                const double y = -2.4 + post * 0.96;
+                r.Line(at(side * 2.35, y), at(side * 2.35, y, 18), 3 * z, wood);
+            }
+        }
+        box(1.6, 2.0, 0.4, 0.35, 0, 12, wood);
+    }
+    else if (m_Kind == VillageFacilityKind::MarketSquare ||
+             m_Kind == VillageFacilityKind::TowerSquare)
+    {
+        const double w = m_Kind == VillageFacilityKind::MarketSquare ? 7.0 : 3.4;
+        const double d = m_Kind == VillageFacilityKind::MarketSquare ? 6.5 : 3.4;
+        ground(-w / 2, -d / 2, w, d, {0.44f, 0.43f, 0.37f});
+        for (int row = 0; row < static_cast<int>(d * 2); ++row)
+        {
+            for (int col = 0; col < static_cast<int>(w * 2); ++col)
+            {
+                const float tint = ((row * 7 + col * 3) % 5) * 0.018f;
+                ground(-w / 2 + col * 0.5 + 0.025,
+                       -d / 2 + row * 0.5 + 0.025,
+                       0.45,
+                       0.45,
+                       {0.52f + tint, 0.50f + tint, 0.43f + tint});
+            }
+        }
+        if (m_Kind == VillageFacilityKind::TowerSquare)
+        {
+            r.Ellipse(at(1.1, 1.7), 70 * z, 25 * z, {0.03f, 0.05f, 0.06f, 0.24f});
+        }
+    }
+    else if (m_Kind == VillageFacilityKind::MarketStall)
+    {
+        const Color fabrics[] = {{0.68f, 0.28f, 0.20f},
+                                 {0.30f, 0.46f, 0.42f},
+                                 {0.71f, 0.57f, 0.29f},
+                                 {0.36f, 0.36f, 0.55f}};
+        const Color cloth = fabrics[m_Variant % 4];
+        box(-1.15, -0.65, 2.3, 1.3, 0, 26, wood);
+        for (int plank = 0; plank < 6; ++plank)
+        {
+            const double x = -1.1 + plank * 0.4;
+            r.Line(at(x, 0.66, 2), at(x, 0.66, 24), 1 * z, {0.23f, 0.15f, 0.09f});
+        }
+        for (int side : {-1, 1})
+        {
+            r.Line(at(side * 1.1, 0.6), at(side * 1.1, 0.6, 69), 4 * z, wood);
+        }
+        for (int stripe = 0; stripe < 8; ++stripe)
+        {
+            const double x = -1.35 + stripe * 0.3375;
+            const Color color = stripe % 2 ? Color{0.88f, 0.80f, 0.62f} : cloth;
+            r.Polygon({at(x, -0.85, 77),
+                       at(x + 0.3375, -0.85, 77),
+                       at(x + 0.3375, 0.95, 60),
+                       at(x, 0.95, 60)},
+                      color);
+            r.Line(at(x, 0.95, 60), at(x + 0.3375, 0.95, 60), 5 * z, color);
+        }
+        for (int basket = 0; basket < 3; ++basket)
+        {
+            const double x = -0.85 + basket * 0.65;
+            box(x, -0.15, 0.48, 0.5, 26, 33, {0.57f, 0.39f, 0.20f});
+            for (int item = 0; item < 4; ++item)
+            {
+                const Color goods = m_Variant == 0   ? Color{0.76f, 0.35f, 0.22f}
+                                    : m_Variant == 1 ? Color{0.34f, 0.62f, 0.25f}
+                                    : m_Variant == 2 ? Color{0.86f, 0.69f, 0.38f}
+                                                     : Color{0.66f, 0.70f, 0.71f};
+                r.Ellipse(at(x + 0.10 + item % 2 * 0.21, -0.06 + item / 2 * 0.2, 36),
+                          5 * z,
+                          3.5f * z,
+                          goods);
+            }
+        }
+        const Point lamp = at(1.1, 0.6, 49);
+        r.Rect(lamp.x - 4 * z, lamp.y - 6 * z, 8 * z, 12 * z, {0.18f, 0.15f, 0.10f});
+        r.Ellipse(lamp, 2.5f * z, 4 * z, {1.0f, 0.68f, 0.28f, 1, 1.7f});
+    }
+    else if (m_Kind == VillageFacilityKind::BellTower)
+    {
+        const bool ruined = m_World.m_Story.quest >= 3;
+        box(-1.45, -1.45, 2.9, 2.9, 0, 9, stone);
+        box(-1.3, -1.3, 2.6, 2.6, 9, 18, stone);
+        const float height = ruined ? 76.0f : 216.0f;
+        box(-1.1, -1.1, 2.2, 2.2, 18, height, stone);
+        // Mortar courses and staggered joints follow both visible stone faces.
+        for (float h = 27; h < height; h += 12)
+        {
+            r.Line(at(-1.1, 1.105, h), at(1.1, 1.105, h), 1 * z, {0.30f, 0.32f, 0.29f, 0.6f});
+            r.Line(at(1.105, -1.1, h), at(1.105, 1.1, h), 1 * z, {0.24f, 0.26f, 0.25f, 0.6f});
+            const double offset = static_cast<int>(h) % 24 == 3 ? -0.55 : 0;
+            r.Line(
+                at(offset, 1.11, h), at(offset, 1.11, h + 11), 1 * z, {0.30f, 0.32f, 0.29f, 0.6f});
+        }
+        for (int side : {-1, 1})
+        {
+            box(side < 0 ? -1.4 : 1.05,
+                0.8,
+                0.35,
+                0.6,
+                18,
+                ruined ? 65 : 144,
+                {0.62f, 0.60f, 0.51f});
+        }
+        // Recessed entry and narrow window on the front wall.
+        r.Polygon({at(-0.35, 1.12, 18),
+                   at(0.35, 1.12, 18),
+                   at(0.35, 1.12, 49),
+                   at(0, 1.12, 58),
+                   at(-0.35, 1.12, 49)},
+                  {0.15f, 0.17f, 0.15f});
+        if (!ruined)
+        {
+            r.Polygon({at(-0.18, 1.12, 96),
+                       at(0.18, 1.12, 96),
+                       at(0.18, 1.12, 121),
+                       at(0, 1.12, 128),
+                       at(-0.18, 1.12, 121)},
+                      {0.17f, 0.21f, 0.21f});
+            r.Line(at(-0.25, 1.13, 95), at(0.25, 1.13, 95), 3 * z, {0.71f, 0.67f, 0.55f});
+            box(-1.22, -1.22, 2.44, 2.44, 149, 158, {0.67f, 0.64f, 0.54f});
+            r.Polygon({at(-0.65, 1.13, 166),
+                       at(0.65, 1.13, 166),
+                       at(0.65, 1.13, 197),
+                       at(0, 1.13, 207),
+                       at(-0.65, 1.13, 197)},
+                      {0.13f, 0.17f, 0.18f});
+            const Point bell = at(0, 1.14, 182);
+            r.Ellipse(bell, 12 * z, 17 * z, {0.71f, 0.50f, 0.22f});
+            r.Ellipse({bell.x, bell.y + 12 * z}, 17 * z, 5 * z, {0.90f, 0.69f, 0.32f});
+            r.Line(at(0, 1.14, 203), at(0, 1.14, 188), 2 * z, wood);
+            box(-1.3, -1.3, 2.6, 2.6, 216, 225, stone);
+            const Point peak = at(0, 0, 276);
+            r.Polygon({at(-1.5, 1.5, 225), at(1.5, 1.5, 225), peak}, {0.48f, 0.27f, 0.20f});
+            r.Polygon({at(1.5, 1.5, 225), at(1.5, -1.5, 225), peak}, {0.29f, 0.18f, 0.17f});
+            for (int tile = 0; tile < 4; ++tile)
+            {
+                const float h = 233 + tile * 9.0f;
+                const double width = 1.25 - tile * 0.24;
+                r.Line(at(-width, width, h), at(width, width, h), 1 * z, {0.65f, 0.38f, 0.25f});
+            }
+            r.Line(peak, at(0, 0, 291), 2 * z, {0.73f, 0.66f, 0.44f});
+        }
+        else
+        {
+            for (int rock = 0; rock < 7; ++rock)
+            {
+                const double x = -1.4 + rock * 0.45;
+                box(x, 1.2 + rock % 2 * 0.22, 0.35, 0.38, 0, 9 + rock % 3 * 6, stone);
+            }
+            r.Line(at(-0.7, 1.13, 72), at(-0.15, 1.13, 51), 2 * z, {0.20f, 0.23f, 0.22f});
+        }
+        if (m_World.m_Village.festivalSupported)
+        {
+            for (int lamp = 0; lamp < 5; ++lamp)
+            {
+                r.Ellipse(at(-1.0 + lamp * 0.5, 1.5, 28), 3 * z, 5 * z, {1.0f, 0.65f, 0.25f, 1, 2});
+            }
+        }
+    }
+}

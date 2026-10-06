@@ -2,6 +2,7 @@
 #include "PlayerProgress.h"
 #include "LevelOne.h"
 #include "VillageState.h"
+#include "Story.h"
 #include <cstdint>
 #include <filesystem>
 #include <string>
@@ -20,6 +21,7 @@ struct SavedEnemy
     float hitFlash = 0;
     bool boss = false;
     bool fast = false;
+    int species = 0; // v3 extension; original enemy payload remains unchanged.
 
     template <class A> void Serialize(A& a)
     {
@@ -104,6 +106,8 @@ struct SaveGameData
     std::vector<SavedProjectile> projectiles;
     std::vector<SavedLegacy> legacies;
     VillageState village;
+    StoryState story;
+    std::uint32_t formatVersion = 3; // Read metadata, not serialized in the payload.
     int coins = 20;
 
     template <class A> void Serialize(A& a)
@@ -141,5 +145,8 @@ namespace SaveGame
 {
     std::filesystem::path Path();
     bool Read(const std::filesystem::path& path, SaveGameData& data, std::string& error);
-    bool Write(SaveGameData& data, bool backupPrimary, std::string& error);
+    bool Write(SaveGameData& data,
+               bool backupPrimary,
+               std::string& error,
+               bool storyCheckpoint = false);
 } // namespace SaveGame

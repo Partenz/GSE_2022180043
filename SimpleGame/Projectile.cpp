@@ -31,13 +31,18 @@ void Projectile::Update(float dt)
             break;
         }
 
+        if (m_World.HitStoryDragon(shot.X(), shot.Y(), shot.damage))
+        {
+            shot.remaining = 0;
+            break;
+        }
         for (auto* actor : m_World.m_Scene.FindAll<Enemy>())
         {
             auto& enemy = *actor;
             if (enemy.health > 0.0f &&
                 std::hypot(shot.X() - enemy.X(), shot.Y() - enemy.Y()) < (enemy.boss ? 0.85 : 0.48))
             {
-                enemy.health -= shot.damage;
+                enemy.health -= shot.damage * (enemy.species == 5 ? 0.55f : 1.0f);
                 enemy.hitFlash = 0.12f;
                 shot.remaining = 0.0f;
                 ++m_World.m_Player->progress.life.hits;

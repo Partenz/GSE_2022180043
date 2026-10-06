@@ -91,6 +91,14 @@ namespace
         case 'e':
             world.Interact();
             break;
+        case 'j':
+            world.ToggleStoryJournal();
+            break;
+        case '4':
+        case '5':
+        case '6':
+            world.StoryCommand(key - '3');
+            break;
         case 'n':
             world.ToggleVillageLedger();
             break;

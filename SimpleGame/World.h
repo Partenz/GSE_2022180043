@@ -6,6 +6,7 @@
 #include "WorldSession.h"
 #include "NavigationField.h"
 #include "VillageActors.h"
+#include "Story.h"
 #include <array>
 #include <cstdint>
 #include <map>
@@ -26,11 +27,17 @@ public:
     void Interact();
     void StartNextLife();
     void ToggleAttackRange();
-    bool LoadGame();
+    bool LoadGame(bool storyCheckpoint = false);
     bool SaveGame(const char* reason = "manual");
     void AutoSave();
     void StartNewWorld();
     void VillageCommand(int command);
+    void StoryCommand(int choice);
+
+    void ToggleStoryJournal()
+    {
+        m_ShowStory = !m_ShowStory;
+    }
 
     void ToggleVillageLedger()
     {
@@ -80,6 +87,21 @@ private:
     bool m_Moving = false;
     ActorId m_Dialog = 0;
     LevelOne m_Level;
+    StoryState m_Story;
+    bool m_ShowStory = false;
+    bool m_StoryCheckpointRequested = true;
+    int m_StorySyncedQuest = -1;
+    int m_StorySyncedMask = -1;
+    std::chrono::steady_clock::time_point m_StoryRetryAfter{};
+
+    void UpdateStory(float dt);
+    void SyncStoryActors();
+    void StoryInteract(int marker);
+    void AdvanceStory();
+    void FailStory(const std::wstring& reason);
+    void DrawStoryHUD(Renderer& r);
+    bool HitStoryDragon(double x, double y, float damage);
+    friend class StoryActor;
     VillageState m_Village;
     int m_Coins = 20;
     bool m_ShowVillageLedger = false;
@@ -151,6 +173,7 @@ private:
     friend class Projectile;
     friend class Loot;
     friend class NPCActor;
+    friend class VillageFacilityActor;
     friend class LegacyNPC;
     friend class HouseActor;
     friend class HearthActor;

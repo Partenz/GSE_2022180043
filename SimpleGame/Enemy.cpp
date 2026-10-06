@@ -17,8 +17,7 @@ void Enemy::Update(float dt)
         return;
     }
     auto& enemy = *this;
-    const bool safe =
-        std::hypot(m_World.m_Player->X(), m_World.m_Player->Y()) < LevelOne::SafeRadius;
+    const bool safe = LevelOne::IsSafe(m_World.m_Player->X(), m_World.m_Player->Y());
     if (m_World.m_Level.cleared ||
         (!boss && (std::hypot(X() - m_World.m_Player->X(), Y() - m_World.m_Player->Y()) > 22.0 ||
                    !m_World.HasNavigationPath(X(), Y()))))
@@ -29,6 +28,11 @@ void Enemy::Update(float dt)
     if (enemy.health <= 0.0f)
     {
         ++m_World.m_Player->progress.life.kills;
+        const auto& quest = MainQuest(m_World.m_Story.quest);
+        if (quest.task == StoryTask::Combat && std::hypot(X() - quest.x, Y() - quest.y) < 12)
+        {
+            m_World.m_Story.combatKills = (std::min)(100000, m_World.m_Story.combatKills + 1);
+        }
         m_World.GainExperience(enemy.boss ? 40 : 3);
         m_World.SpawnLoot(enemy.X(), enemy.Y(), DropKind::Soul, enemy.boss ? 40 : 8);
         if (enemy.boss || m_World.m_Player->progress.life.kills % 4 == 0)
@@ -83,12 +87,16 @@ void Enemy::Update(float dt)
     else
     {
         const Point direction = m_World.FlowDirection(enemy.X(), enemy.Y());
-        const float speed = enemy.boss ? 1.25f : enemy.fast ? 2.0f : 1.45f;
+        const float speed = enemy.boss                                                     ? 1.25f
+                            : enemy.species == 1 && distance < 5 && enemy.attackTimer <= 0 ? 3.8f
+                            : enemy.species == 2                                           ? 2.8f
+                            : enemy.fast                                                   ? 2.0f
+                                                                                           : 1.45f;
         if (distance > (enemy.boss ? 1.6 : 0.65))
         {
             const double nx = enemy.X() + direction.x * speed * dt;
             const double ny = enemy.Y() + direction.y * speed * dt;
-            if (std::hypot(nx, ny) >= LevelOne::SafeRadius)
+            if (!LevelOne::IsSafe(nx, ny))
             {
                 m_World.MoveUnit(enemy, direction.x * speed * dt, direction.y * speed * dt);
             }
@@ -96,7 +104,11 @@ void Enemy::Update(float dt)
         if (!enemy.boss && distance < 0.85 && enemy.attackTimer <= 0.0f &&
             m_World.ClearShot(enemy.X(), enemy.Y(), m_World.m_Player->X(), m_World.m_Player->Y()))
         {
-            m_World.DamagePlayer(enemy.fast ? 12.0f : 9.0f);
+            m_World.DamagePlayer(enemy.species == 6 ? 18.0f : enemy.fast ? 12.0f : 9.0f);
+            if (enemy.species == 3)
+            {
+                m_World.m_Story.slowSeconds = 3;
+            }
             enemy.attackTimer = 1.0f;
         }
     }
@@ -121,10 +133,9 @@ void Enemy::Draw(Renderer& r) const
         m_World.m_Time * (enemy.fast ? 11.0f : 6.0f) + static_cast<float>(enemy.Id() % 97) * 0.37f;
     const double distance =
         std::hypot(enemy.X() - m_World.m_Player->X(), enemy.Y() - m_World.m_Player->Y());
-    const bool chasing =
-        distance > (enemy.boss ? 1.6 : 0.65) && distance < 22.0 &&
-        std::hypot(m_World.m_Player->X(), m_World.m_Player->Y()) >= LevelOne::SafeRadius &&
-        enemy.windup <= 0.0f;
+    const bool chasing = distance > (enemy.boss ? 1.6 : 0.65) && distance < 22.0 &&
+                         !LevelOne::IsSafe(m_World.m_Player->X(), m_World.m_Player->Y()) &&
+                         enemy.windup <= 0.0f;
     const float stride = chasing ? std::sin(phase) * 2.0f : 0.0f;
     const float breathing = std::sin(phase * 0.5f) * 0.6f;
     const float raised = enemy.windup > 0.0f ? (1.0f - enemy.windup) * 15.0f : 0.0f;
@@ -159,6 +170,30 @@ void Enemy::Draw(Renderer& r) const
         return color;
     };
 
+    if (!boss && distance < 5)
+    {
+        const wchar_t* names[] = {L"회색늑대",
+                                  L"바위멧돼지",
+                                  L"가시등 늑대",
+                                  L"덩굴거미",
+                                  L"암벽 와이번",
+                                  L"붉은비늘 도마뱀",
+                                  L"화염 포식자"};
+        r.Text(p.x - 36, p.y - 58, names[species], {0.9f, 0.7f, 0.5f});
+    }
+    if (species == 4)
+    {
+        triangle({0, -28}, {-42, -48}, {-26, -8}, {0.38f, 0.24f, 0.29f});
+        triangle({0, -28}, {42, -48}, {26, -8}, {0.38f, 0.24f, 0.29f});
+    }
+    if (species == 3)
+    {
+        for (int i = 0; i < 4; ++i)
+        {
+            line({-8, -18}, {-32.0f + i * 4, -12.0f + i * 5}, 2, {0.3f, 0.4f, 0.19f});
+            line({8, -18}, {32.0f - i * 4, -12.0f + i * 5}, 2, {0.3f, 0.4f, 0.19f});
+        }
+    }
     const Color outline = flesh({0.12f, 0.13f, 0.12f});
     const Color bone = flesh({0.78f, 0.72f, 0.53f});
     const Color mouth = {0.13f, 0.045f, 0.035f};

@@ -28,7 +28,8 @@ void PlayerActor::Update(float dt)
     m_World.m_Moving = length > 0.0;
     if (m_World.m_Moving)
     {
-        const double step = (m_Running ? 6.0 : 3.5) * dt / length;
+        const double step =
+            (m_Running ? 6.0 : 3.5) * (m_World.m_Story.slowSeconds > 0 ? 0.5 : 1.0) * dt / length;
         m_World.MoveUnit(*this, dx * step, dy * step);
         m_World.m_Walk += dt * (m_Running ? 15.0f : 10.0f);
     }

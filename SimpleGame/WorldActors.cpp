@@ -149,4 +149,5 @@ void HUDActor::Draw(Renderer& renderer) const
 {
     m_World.DrawHUD(renderer);
     m_World.DrawCombatHUD(renderer);
+    m_World.DrawStoryHUD(renderer);
 }
