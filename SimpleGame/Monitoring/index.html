@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GSE · 월드 모니터</title>
+<style>
+:root{color-scheme:dark;--bg:#0c131a;--panel:#141f29;--line:#2b3b49;--ink:#e3edf4;--muted:#94a9b8;--green:#71d5b4;--gold:#e6bd79;--red:#ef928c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,"Malgun Gothic",sans-serif}main{max-width:1500px;margin:auto;padding:32px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:25px}h1{font-size:28px;margin:0}h2{font-size:19px;margin:0 0 16px}h3{margin:0;font-size:18px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green)}.muted,small{color:var(--muted)}.status{border:1px solid var(--line);border-radius:22px;padding:8px 16px;color:var(--gold)}.status.online{color:var(--green)}.status.offline{color:var(--red)}.meta{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;margin-bottom:22px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}.stat,.village,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat{padding:20px}.stat strong{display:block;font-size:34px;font-weight:600;line-height:1.3;margin:8px 0}.stat span{color:var(--muted);font-size:13px}.villages{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-bottom:28px}.village{padding:22px}.village .head{display:flex;justify-content:space-between;gap:12px;margin-bottom:16px}.pill{border:1px solid var(--line);padding:2px 9px;border-radius:20px;font-size:12px;color:var(--gold)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.metrics label{display:block;font-size:12px;color:var(--muted)}.metrics strong{font-size:20px}.bar{height:7px;background:#293944;border-radius:8px;overflow:hidden;margin:14px 0 6px}.bar i{display:block;height:100%;background:var(--green)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.panel{padding:20px;min-width:0}.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:15px}input,select,button{font:inherit;color:var(--ink);background:#0f1922;border:1px solid var(--line);border-radius:6px;padding:7px 10px}input[type=search]{min-width:200px;flex:1}button{cursor:pointer}button:hover{border-color:var(--green)}button:disabled{opacity:.4;cursor:default}.filters label{font-size:12px;color:var(--muted)}.scroll{overflow:auto;max-height:620px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:13px}th{text-align:left;color:var(--muted);font-weight:500;background:var(--panel);position:sticky;top:0}th,td{padding:12px 9px;border-bottom:1px solid var(--line)}tbody tr{cursor:pointer}tbody tr:hover,tbody tr.selected{background:#20333d}tbody tr.hidden{opacity:.55}td:first-child{font-weight:600}dl{margin:0}dt{color:var(--muted);font-size:12px;margin-top:14px}dd{margin:3px 0;overflow-wrap:anywhere}.notice{border-left:3px solid var(--gold);padding:12px 15px;background:#20272b;margin-bottom:22px;display:none}.footer{font-size:12px;color:var(--muted);margin:18px 0}.raw{margin-top:24px}summary{cursor:pointer;color:var(--muted)}pre{background:#080f15;border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;max-height:330px;font-size:12px}a{color:var(--green)}.empty{padding:25px;text-align:center;color:var(--muted)}@media(max-width:1050px){.workspace{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){main{padding:18px}header{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:28px}.villages{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="eyebrow">GSE · LOCAL OBSERVATORY</div><h1>월드 모니터</h1><div class="muted">살아가는 주민과 마을의 흐름</div></div><div id="connection" class="status" role="status" aria-live="polite">연결 중</div></header>
+<div id="notice" class="notice"></div>
+<div class="meta"><span id="world">세계 —</span><span id="clock">시뮬레이션 —</span><span id="mode">상태 —</span><span id="received">마지막 수신 —</span><span id="sequence">메시지 —</span></div>
+<section class="stats" aria-label="전체 개체 수">
+<div class="stat"><span>살아 있는 몹</span><strong id="mobs">—</strong><small id="bosses">보스 —</small></div>
+<div class="stat"><span>전체 NPC</span><strong id="npcCount">—</strong><small id="visible">표시 중 —</small></div>
+<div class="stat"><span>주요 주민 / 주변 주민</span><strong id="residents">—</strong><small>경제 시뮬레이션 / 일터 주변 이동</small></div>
+<div class="stat"><span>전승 NPC</span><strong id="legacies">—</strong><small id="chunks">로드된 청크 —</small></div>
+</section>
+<h2>마을별 전체 상태</h2><section id="villages" class="villages"><div class="village muted">게임의 첫 상태 메시지를 기다리고 있습니다.</div></section>
+<div class="workspace"><section class="panel"><h2>NPC 상태</h2><div class="filters">
+<input id="search" type="search" aria-label="NPC 검색" placeholder="이름 · 직업 · 목표 검색">
+<select id="villageFilter" aria-label="마을 선택"><option value="all">모든 마을</option></select>
+<select id="typeFilter" aria-label="NPC 종류"><option value="all">모든 종류</option><option value="citizen">주요 주민</option><option value="ambient">주변 주민</option><option value="legacy">전승 NPC</option></select>
+<label><input id="showHidden" type="checkbox" checked> 숨겨진 NPC 포함</label>
+</div><div class="scroll"><table><thead><tr><th>이름 / 종류</th><th>활동</th><th>목표</th><th>체력</th><th>소지금</th><th>물품</th><th>깨달음</th><th>좌표</th></tr></thead><tbody id="npcs"></tbody></table><div id="empty" class="empty">아직 받은 상태가 없습니다.</div></div>
+<div class="footer">행을 선택하면 상세 상태를 볼 수 있습니다. ‘—’는 해당 NPC가 시뮬레이션하지 않는 값입니다.</div></section>
+<aside class="panel"><h2>선택한 NPC</h2><div id="detail" class="muted">목록에서 주민을 선택하세요.</div></aside></div>
+<div class="footer">0.5초 간격 JSON 수신 · 에르딘과 발테른 성도를 표시합니다. 성도 주민의 독립 경제는 아직 시뮬레이션하지 않습니다. 몹은 현재 활성화된 살아 있는 적과 스토리 드래곤을 합산합니다. 사냥감과 연출용 군대는 제외합니다.</div>
+<details class="raw"><summary>수신 JSON 메시지 확인</summary><button id="download" disabled>현재 JSON 저장</button><pre id="json">메시지 대기 중</pre></details>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const typeNames = {citizen:'주요 주민',ambient:'주변 주민',legacy:'전승 NPC'};
+let snapshot = null;
+let selectedId = null;
+let lastSequence = null;
+let lastChanged = 0;
+let lastReceived = 0;
+let online = false;
+let villageKey = '';
+const value = x => x == null ? '—' : x;
+const number = x => x == null ? '—' : new Intl.NumberFormat('ko-KR',{maximumFractionDigits:1}).format(x);
+function node(tag,text,className){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(className)el.className=className;return el;}
+function metric(label,v){const el=node('div');el.append(node('label',label),node('strong',number(v)));return el;}
+function status(text,kind){$('connection').textContent=text;$('connection').className='status '+kind;}
+function renderVillages(){
+ $('villages').replaceChildren();
+ for(const village of snapshot.villages){
+  const card=node('article',null,'village');const head=node('div',null,'head');
+  head.append(node('h3',village.name),node('span',village.economySimulated===false?'성도 · 성채':village.food===0?'식량 부족':village.herbs===0?'약초 부족':'생활 유지','pill'));
+  const metrics=node('div',null,'metrics');
+  metrics.append(metric('소속 NPC',village.npcs),metric('시장 자금',village.treasury),metric('누적 거래',village.trades),metric('식량',village.food),metric('약초',village.herbs),metric('사냥감',village.prey));
+  const bar=node('div',null,'bar');const fill=node('i');fill.style.width=Math.max(0,Math.min(100,village.citizenHealthPercent??0))+'%';bar.append(fill);
+  card.append(head,metrics,bar,node('small','주요 주민 체력 '+number(village.citizenHealthPercent)+'% · 표시 중 '+village.healthSampleCount+'명 기준'),node('div','주민 자산 '+number(village.citizenCoins)+'닢 · 깨달음 합계 '+number(village.citizenInsight),'muted'),node('div','축제 지원 '+(village.festivalSupported==null?'해당 없음':village.festivalSupported?'완료':'대기')+' · 복구 '+(village.restoration==null?'해당 없음':village.restoration+'/3'),'muted'),node('small','현재 이야기: '+village.questName));
+  $('villages').append(card);
+ }
+ const key=snapshot.villages.map(v=>v.id+':'+v.name).join('|');
+ if(key!==villageKey){const prior=$('villageFilter').value;$('villageFilter').replaceChildren(new Option('모든 마을','all'),...snapshot.villages.map(v=>new Option(v.name,v.id)),new Option('소속 없는 NPC','none'));if([...$('villageFilter').options].some(o=>o.value===prior))$('villageFilter').value=prior;villageKey=key;}
+}
+function renderDetail(){
+ const npc=snapshot?.npcs.find(n=>n.id===selectedId);$('detail').replaceChildren();
+ if(!npc){$('detail').textContent=selectedId?'현재 세계에 해당 NPC가 없습니다.':'목록에서 주민을 선택하세요.';return;}
+ $('detail').append(node('h3',npc.name));const dl=node('dl');
+ const village=snapshot.villages.find(v=>v.id===npc.villageId);
+ const fields=[['종류',typeNames[npc.type]],['소속',village?.name??'없음'],['표시 상태',npc.visible?'화면 표시 가능':'스토리상 숨김'],['직업',npc.profession],['목표',npc.goal],['활동',npc.activity],['체력',npc.health==null?'—':number(npc.health)+' / '+number(npc.maxHealth)],['소지금',number(npc.coins)],['물품',number(npc.goods)],['깨달음',number(npc.insight)],['작업 진행',number(npc.work)],['좌표',number(npc.x)+', '+number(npc.y)]];
+ if(npc.type==='legacy')fields.push(['세대',npc.generation],['이전 삶의 레벨',npc.level],['새 삶의 시간',number(npc.ageSeconds)+'초'],['성격',npc.personality],['행동 패턴',npc.pattern],['감정',npc.emotion]);
+ for(const [label,v] of fields)dl.append(node('dt',label),node('dd',value(v)));
+ $('detail').append(dl);
+}
+function renderNpcs(){
+ if(!snapshot)return;const term=$('search').value.trim().toLocaleLowerCase();const village=$('villageFilter').value;const type=$('typeFilter').value;
+ const rows=snapshot.npcs.filter(n=>(type==='all'||n.type===type)&&(village==='all'||(village==='none'?n.villageId==null:n.villageId===village))&&($('showHidden').checked||n.visible)&&[n.name,n.profession,n.goal,n.activity].join(' ').toLocaleLowerCase().includes(term));
+ $('npcs').replaceChildren();$('empty').style.display=rows.length?'none':'block';$('empty').textContent='조건에 맞는 NPC가 없습니다.';
+ for(const npc of rows){const row=node('tr');row.className=(npc.visible?'':'hidden ')+(npc.id===selectedId?'selected':'');row.tabIndex=0;row.setAttribute('aria-label',npc.name+' 상세 보기');
+ const name=node('td');name.append(node('div',npc.name),node('small',typeNames[npc.type]+(npc.visible?'':' · 숨김')));row.append(name);
+ for(const text of [npc.activity,npc.goal,npc.health==null?'—':number(npc.health)+' / '+number(npc.maxHealth),number(npc.coins),number(npc.goods),number(npc.insight),number(npc.x)+', '+number(npc.y)])row.append(node('td',value(text)));
+ const select=()=>{selectedId=npc.id;renderNpcs();};row.addEventListener('click',select);row.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select();}});$('npcs').append(row);}
+ renderDetail();
+}
+function render(data){snapshot=data;$('mobs').textContent=number(data.counts.mobs);$('bosses').textContent='보스 '+number(data.counts.bosses);$('npcCount').textContent=number(data.counts.npcs);$('visible').textContent='표시 중 '+number(data.counts.visibleNpcs);$('residents').textContent=number(data.counts.citizens)+' / '+number(data.counts.ambient);$('legacies').textContent=number(data.counts.legacies);$('chunks').textContent='로드된 청크 '+number(data.counts.loadedChunks);$('world').textContent='세계 '+data.worldId;$('clock').textContent='시뮬레이션 '+number(data.simulationSeconds)+'초';$('mode').textContent='상태 '+(data.paused?'일시정지':data.storyFailed?'스토리 실패':data.playerDead?'플레이어 사망':data.dialogueOpen?'대화 중':'진행 중');$('sequence').textContent='메시지 #'+data.sequence;$('json').textContent=JSON.stringify(data,null,2);$('download').disabled=false;renderVillages();renderNpcs();}
+async function poll(){const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),2500);try{const response=await fetch('/api/state',{cache:'no-store',signal:controller.signal});if(!response.ok)throw Error('HTTP '+response.status);const data=await response.json();if(data.type==='world.waiting'){status('첫 상태 대기','');}else{if(data.schemaVersion!==1||data.type!=='world.snapshot'||!Array.isArray(data.npcs)||!Array.isArray(data.villages))throw Error('지원하지 않는 JSON 형식');if(data.sequence!==lastSequence){lastSequence=data.sequence;lastChanged=Date.now();}lastReceived=Date.now();online=true;render(data);status('연결됨 · JSON 수신 중','online');}}catch(error){online=false;status('연결 끊김 · 재시도 중','offline');$('received').textContent='마지막 수신 '+(lastReceived?new Date(lastReceived).toLocaleTimeString('ko-KR'):'없음');}finally{clearTimeout(timer);setTimeout(poll,500);}}
+for(const id of ['search','villageFilter','typeFilter','showHidden'])$(id).addEventListener(id==='search'?'input':'change',renderNpcs);
+$('download').addEventListener('click',()=>{if(!snapshot)return;const url=URL.createObjectURL(new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json;charset=utf-8'}));const link=node('a');link.href=url;link.download='gse-world-'+snapshot.sequence+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+setInterval(()=>{if(lastReceived)$('received').textContent='마지막 수신 '+Math.floor((Date.now()-lastReceived)/1000)+'초 전';if(online&&lastChanged&&Date.now()-lastChanged>3000)status('상태 갱신 지연','');},500);
+if(location.protocol==='file:'){$('notice').style.display='block';$('notice').append(node('span','게임을 실행하고 다음 주소에서 대시보드를 열어 주세요: '));const link=node('a','http://127.0.0.1:18765/');link.href='http://127.0.0.1:18765/';$('notice').append(link);status('로컬 서버 주소로 열기','');}else{poll();}
+</script>
+</body>
+</html>

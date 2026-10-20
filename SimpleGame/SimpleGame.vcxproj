@@ -234,6 +234,17 @@
     <None Include="..\tools\Analyze-RenderProfile.ps1" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="CopyArcadionObj" AfterTargets="Build">
+    <ItemGroup>
+      <ArcadionModel Include="$(ProjectDir)Models\Arcadion\Arcadion.obj;$(ProjectDir)Models\Arcadion\Arcadion.mtl;$(ProjectDir)Models\Arcadion\export_manifest.json" />
+    </ItemGroup>
+    <MakeDir Directories="$(TargetDir)Models\Arcadion" />
+    <Copy SourceFiles="@(ArcadionModel)" DestinationFolder="$(TargetDir)Models\Arcadion" SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyMonitoringDashboard" AfterTargets="Build">
+    <MakeDir Directories="$(TargetDir)Monitoring" />
+    <Copy SourceFiles="$(ProjectDir)Monitoring\index.html" DestinationFolder="$(TargetDir)Monitoring" SkipUnchangedFiles="true" />
+  </Target>
   <Target Name="CopyPrototypeShaders" AfterTargets="Build">
     <ItemGroup>
       <PrototypeShader Include="$(ProjectDir)Shaders\*.vs;$(ProjectDir)Shaders\*.fs" />
@@ -249,13 +260,30 @@
     <ClCompile Include="VillageActors.cpp" />
     <ClCompile Include="VillageFacilities.cpp" />
     <ClCompile Include="WorldVillage.cpp" />
+    <ClCompile Include="MonitoringServer.cpp" />
+    <ClCompile Include="WorldMonitoring.cpp" />
+    <ClInclude Include="MonitoringServer.h" />
+    <None Include="Monitoring\index.html" />
     <Text Include="..\OPEN_WORLD_PROTOTYPE.md" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Story.h" />
     <ClCompile Include="Story.cpp" />
     <ClCompile Include="StoryActor.cpp" />
+    <ClCompile Include="DragonVisual.cpp" />
+    <ClCompile Include="ObjModel.cpp" />
+    <ClInclude Include="ObjModel.h" />
+    <None Include="Shaders\ObjModel.vs" />
+    <None Include="Shaders\ObjModel.fs" />
+    <None Include="Models\Arcadion\Arcadion.obj" />
+    <None Include="Models\Arcadion\Arcadion.mtl" />
+    <None Include="Models\Arcadion\export_manifest.json" />
+    <ClInclude Include="DragonVisual.h" />
     <ClCompile Include="WorldStory.cpp" />
+    <ClCompile Include="WorldQuestNavigation.cpp" />
+    <ClCompile Include="WorldMiniMap.cpp" />
+    <ClCompile Include="CityActors.cpp" />
+    <ClInclude Include="CityActors.h" />
     <Text Include="..\STORY_IMPLEMENTATION.md" />
   </ItemGroup>
 </Project>

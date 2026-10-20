@@ -29,7 +29,9 @@ void Enemy::Update(float dt)
     {
         ++m_World.m_Player->progress.life.kills;
         const auto& quest = MainQuest(m_World.m_Story.quest);
-        if (quest.task == StoryTask::Combat && std::hypot(X() - quest.x, Y() - quest.y) < 12)
+        if (quest.task == StoryTask::Combat &&
+            (m_World.m_Story.quest == 6 ? LevelOne::OnInvitationRoute(X(), Y())
+                                        : std::hypot(X() - quest.x, Y() - quest.y) < 12))
         {
             m_World.m_Story.combatKills = (std::min)(100000, m_World.m_Story.combatKills + 1);
         }
@@ -186,21 +188,156 @@ void Enemy::Draw(Renderer& r) const
         triangle({0, -28}, {-42, -48}, {-26, -8}, {0.38f, 0.24f, 0.29f});
         triangle({0, -28}, {42, -48}, {26, -8}, {0.38f, 0.24f, 0.29f});
     }
-    if (species == 3)
-    {
-        for (int i = 0; i < 4; ++i)
-        {
-            line({-8, -18}, {-32.0f + i * 4, -12.0f + i * 5}, 2, {0.3f, 0.4f, 0.19f});
-            line({8, -18}, {32.0f - i * 4, -12.0f + i * 5}, 2, {0.3f, 0.4f, 0.19f});
-        }
-    }
     const Color outline = flesh({0.12f, 0.13f, 0.12f});
     const Color bone = flesh({0.78f, 0.72f, 0.53f});
     const Color mouth = {0.13f, 0.045f, 0.035f};
     const Color eye = {1.0f, 0.46f, 0.16f, 1.0f, enemy.windup > 0.0f ? 5.0f : 3.6f};
-    r.Ellipse(p, (enemy.fast ? 24.0f : 18.0f) * scale, 6 * scale, {0.035f, 0.06f, 0.045f, 0.40f});
+    const bool spider = species == 3 && !enemy.boss;
+    const bool boar = species == 1 && !enemy.boss;
+    r.Ellipse(p,
+              (spider       ? 34.0f
+               : boar       ? 29.0f
+               : enemy.fast ? 24.0f
+                            : 18.0f) *
+                  scale,
+              6 * scale,
+              {0.035f, 0.06f, 0.045f, 0.40f});
 
-    if (enemy.fast && !enemy.boss)
+    if (spider)
+    {
+        const Color shell = flesh({0.20f, 0.25f, 0.16f});
+        const Color highlight = flesh({0.35f, 0.42f, 0.22f});
+        const Color jointColor = flesh({0.30f, 0.25f, 0.16f});
+        auto leg = [&](int index, bool near)
+        {
+            const float anchors[] = {-12, -4, 4, 11};
+            const float knees[] = {-27, -15, 15, 29};
+            const float feet[] = {-39, -25, 28, 41};
+            const float farY[] = {-29, -38, -36, -26};
+            const float nearY[] = {-2, 5, 7, 1};
+            const float step =
+                chasing ? std::sin(phase + index * 1.7f + (near ? 0 : 3.14159f)) * 2.6f : 0;
+            const float lift = chasing ? (std::max)(0.0f, step) : 0;
+            const Point root{anchors[index], (near ? -12.0f : -20.0f) + breathing};
+            const Point knee{knees[index] + step * 0.5f, near ? nearY[index] : farY[index]};
+            const Point ankle{feet[index] + step,
+                              (near ? 10.0f + index * 1.4f : -18.0f + index * 2) - lift};
+            const Point toe{ankle.x + (index < 2 ? -3.0f : 3.0f), ankle.y + 3};
+            line(root, knee, near ? 4.0f : 3.0f, shell);
+            line(knee, ankle, 2.7f, near ? jointColor : outline);
+            line(ankle, toe, 1.4f, outline);
+            r.Ellipse(at(knee), 2.1f * scale, 2.1f * scale, jointColor);
+        };
+        for (int index = 0; index < 4; ++index)
+        {
+            leg(index, false);
+        }
+        r.Ellipse(at({-9, -21 + breathing}), 18 * scale, 12 * scale, outline);
+        r.Ellipse(at({-10, -23 + breathing}), 16 * scale, 10 * scale, shell);
+        r.Ellipse(at({-13, -25 + breathing}), 10 * scale, 6 * scale, highlight);
+        for (int stripe = 0; stripe < 4; ++stripe)
+        {
+            const float x = -21 + stripe * 6.0f;
+            line({x, -28 + breathing}, {x + 5, -20 + breathing}, 1.5f, shell);
+        }
+        r.Ellipse(at({10, -17}), 12 * scale, 9 * scale, outline);
+        r.Ellipse(at({11, -18}), 10 * scale, 7 * scale, shell);
+        for (int index = 0; index < 4; ++index)
+        {
+            leg(index, true);
+        }
+        r.Ellipse(at({21, -16}), 7 * scale, 5 * scale, shell);
+        for (int index = 0; index < 4; ++index)
+        {
+            r.Ellipse(
+                at({19 + index * 2.0f, -18 + (index % 2) * 1.8f}), 1.0f * scale, 1.1f * scale, eye);
+        }
+        // Paired chelicerae project from the head, without a human jaw or arms.
+        quad({23, -13}, {27, -14}, {30, -9}, {26, -8}, jointColor);
+        triangle({26, -8}, {30, -9}, {27, -3}, bone);
+        quad({21, -12}, {24, -11}, {25, -6}, {21, -7}, jointColor);
+        triangle({21, -7}, {25, -6}, {21, -2}, bone);
+    }
+    else if (boar)
+    {
+        const Color hide = flesh({0.38f + variation, 0.28f, 0.20f});
+        const Color dark = flesh({0.22f, 0.18f, 0.14f});
+        const Color flank = flesh({0.52f, 0.38f, 0.26f});
+        const Color rock = flesh({0.44f + variation, 0.45f, 0.39f});
+        const Color rockShade = flesh({0.30f, 0.32f, 0.28f});
+        auto leg = [&](bool front, bool near)
+        {
+            const float hip = front ? 14.0f : -18.0f;
+            const float depth = near ? 2.0f : -3.0f;
+            // Opposite diagonal pairs advance together, with a short lifted hoof.
+            const float step = stride * (front == near ? 1.0f : -1.0f);
+            const float lift = chasing ? (std::max)(0.0f, step) * 0.9f : 0.0f;
+            const Color coat = near ? hide : dark;
+            quad({hip - 4, -17 + depth},
+                 {hip + 4, -17 + depth},
+                 {hip + 3 + step, -7 + depth - lift},
+                 {hip - 3 + step, -7 + depth - lift},
+                 coat);
+            quad({hip - 3 + step, -8 + depth - lift},
+                 {hip + 3 + step, -8 + depth - lift},
+                 {hip + 3 - step, depth - lift},
+                 {hip - 3 - step, depth - lift},
+                 coat);
+            quad({hip - 4 - step, -2 + depth - lift},
+                 {hip + 4 - step, -2 + depth - lift},
+                 {hip + 5 - step, 2 + depth - lift},
+                 {hip - 4 - step, 2 + depth - lift},
+                 outline);
+            line({hip - step, -1 + depth - lift}, {hip - step, 2 + depth - lift}, 1, rockShade);
+        };
+        // Far legs, tail and belly sit behind the broad horizontal torso.
+        leg(false, false);
+        leg(true, false);
+        line({-25, -20}, {-35, -22}, 3, dark);
+        line({-35, -22}, {-39, -17}, 2.5f, hide);
+        line({-39, -17}, {-35, -14}, 2, hide);
+        line({-35, -14}, {-32, -17}, 1.5f, dark);
+        quad({-27, -25 + breathing},
+             {-12, -32 + breathing},
+             {14, -33 + breathing},
+             {24, -20},
+             outline);
+        quad({-27, -24 + breathing}, {20, -23 + breathing}, {19, -10}, {-22, -10}, dark);
+        quad(
+            {-25, -23 + breathing}, {-12, -29 + breathing}, {16, -29 + breathing}, {23, -15}, hide);
+        quad({-23, -22}, {8, -25}, {18, -15}, {-18, -12}, flank);
+        leg(false, true);
+        leg(true, true);
+        // A bristled ridge and fitted stone plates preserve the rock-boar identity.
+        for (int plate = 0; plate < 5; ++plate)
+        {
+            const float x = -22 + plate * 7.0f;
+            const float top = -28 - (plate > 1 ? 3.0f : 0.0f) + breathing;
+            quad({x - 2, top + 3}, {x, top - 4}, {x + 7, top - 2}, {x + 8, top + 6}, rock);
+            triangle({x, top - 4}, {x + 4, top - 8}, {x + 7, top - 2}, rockShade);
+            line({x + 1, top + 1}, {x + 6, top + 3}, 1, rockShade);
+        }
+        // The wedge-shaped head projects forward from the shoulders, never upright.
+        quad({12, -29}, {24, -27}, {32, -17}, {20, -10}, dark);
+        quad({16, -26}, {26, -24}, {35, -16}, {22, -12}, hide);
+        triangle({15, -28}, {15, -36}, {24, -29}, dark);
+        triangle({20, -27}, {23, -34}, {29, -24}, hide);
+        quad({26, -21}, {39, -19}, {42, -10}, {29, -9}, hide);
+        quad({37, -19}, {43, -17}, {43, -11}, {38, -10}, dark);
+        r.Ellipse(at({40, -15}), 1.3f * scale, 1.7f * scale, mouth);
+        r.Ellipse(at({42, -14}), 0.8f * scale, 1.2f * scale, mouth);
+        line({28, -11}, {39, -10}, 1.2f, mouth);
+        // Both ivory tusks grow from the lower jaw and curve upward.
+        quad({33, -12}, {36, -13}, {39, -20}, {36, -18}, bone);
+        triangle({36, -18}, {39, -20}, {38, -24}, bone);
+        quad({27, -11}, {30, -12}, {33, -20}, {29, -18}, bone);
+        triangle({29, -18}, {33, -20}, {31, -25}, bone);
+        r.Ellipse(at({24, -23}), 3.0f * scale, 2.2f * scale, outline);
+        r.Ellipse(at({25, -23}), 1.8f * scale, 1.4f * scale, eye);
+        r.Ellipse(at({25.5f, -23}), 0.65f * scale, 1.2f * scale, mouth);
+        line({21, -26}, {28, -25}, 2, dark);
+    }
+    else if (enemy.fast && !enemy.boss)
     {
         const Color hide = flesh({0.43f + variation, 0.24f, 0.18f});
         const Color mane = flesh({0.23f, 0.16f, 0.14f});
@@ -346,8 +483,17 @@ void Enemy::Draw(Renderer& r) const
         }
     }
 
-    const float width = (enemy.boss ? 54.0f : enemy.fast ? 46.0f : 36.0f) * scale;
-    const float top = p.y - (enemy.boss ? 69.0f : enemy.fast ? 44.0f : 55.0f) * scale;
+    const float width = (enemy.boss   ? 54.0f
+                         : spider     ? 78.0f
+                         : boar       ? 66.0f
+                         : enemy.fast ? 46.0f
+                                      : 36.0f) *
+                        scale;
+    const float top = p.y - (enemy.boss   ? 69.0f
+                             : boar       ? 47.0f
+                             : enemy.fast ? 44.0f
+                                          : 55.0f) *
+                                scale;
     r.Rect(p.x - width / 2, top, width, 4 * z, {0.13f, 0.16f, 0.15f});
     r.Rect(p.x - width / 2,
            top,

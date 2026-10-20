@@ -4,9 +4,117 @@
 #include <algorithm>
 #include <cmath>
 #include <tuple>
+#include <queue>
 
 namespace
 {
+    void SortGroundFootprints(std::vector<Actor*>& actors)
+    {
+        struct Bounds
+        {
+            double minX;
+            double maxX;
+            double minY;
+            double maxY;
+        };
+
+        std::vector<Bounds> bounds;
+        std::vector<size_t> structures;
+        for (size_t i = 0; i < actors.size(); ++i)
+        {
+            const Position2D p = actors[i]->WorldPosition();
+            const Position2D half = actors[i]->drawHalfSize;
+            bounds.push_back({p.x - half.x, p.x + half.x, p.y - half.y, p.y + half.y});
+            if (half.x > 0 || half.y > 0)
+            {
+                structures.push_back(i);
+            }
+        }
+        if (structures.empty())
+        {
+            return;
+        }
+
+        std::vector<std::vector<size_t>> successors(actors.size());
+        std::vector<size_t> predecessors(actors.size(), 0);
+        for (size_t i : structures)
+        {
+            for (size_t j = 0; j < actors.size(); ++j)
+            {
+                // Only compare pairs involving a footprint; process structure pairs once.
+                if (i == j ||
+                    (j < i && (actors[j]->drawHalfSize.x > 0 || actors[j]->drawHalfSize.y > 0)))
+                {
+                    continue;
+                }
+                const Bounds& a = bounds[i];
+                const Bounds& b = bounds[j];
+                // Screen X is proportional to world X-Y. Disjoint silhouettes cannot overlap.
+                constexpr double epsilon = 0.00001;
+                if (a.maxX - a.minY <= b.minX - b.maxY + epsilon ||
+                    b.maxX - b.minY <= a.minX - a.maxY + epsilon)
+                {
+                    continue;
+                }
+                const bool aBehind = a.maxX <= b.minX + epsilon || a.maxY <= b.minY + epsilon;
+                const bool bBehind = b.maxX <= a.minX + epsilon || b.maxY <= a.minY + epsilon;
+                if (aBehind == bBehind)
+                {
+                    // Intersecting footprints retain the original painter priority.
+                    continue;
+                }
+                const size_t back = aBehind ? i : j;
+                const size_t front = aBehind ? j : i;
+                successors[back].push_back(front);
+                ++predecessors[front];
+            }
+        }
+
+        // Topological ordering cannot be expressed as a stable_sort comparator:
+        // footprint separation is a partial order, not a strict weak order.
+        std::priority_queue<size_t, std::vector<size_t>, std::greater<size_t>> ready;
+        std::vector<bool> emitted(actors.size(), false);
+        for (size_t i = 0; i < actors.size(); ++i)
+        {
+            if (predecessors[i] == 0)
+            {
+                ready.push(i);
+            }
+        }
+        std::vector<Actor*> ordered;
+        ordered.reserve(actors.size());
+        while (ordered.size() < actors.size())
+        {
+            if (ready.empty())
+            {
+                // Interlocking shapes can form a cycle. Break it deterministically at
+                // the original painter priority; never drop an actor from rendering.
+                size_t next = 0;
+                while (emitted[next])
+                {
+                    ++next;
+                }
+                ready.push(next);
+            }
+            const size_t index = ready.top();
+            ready.pop();
+            if (emitted[index])
+            {
+                continue;
+            }
+            emitted[index] = true;
+            ordered.push_back(actors[index]);
+            for (size_t front : successors[index])
+            {
+                if (--predecessors[front] == 0 && !emitted[front])
+                {
+                    ready.push(front);
+                }
+            }
+        }
+        actors.swap(ordered);
+    }
+
     class TraversalScope
     {
     public:
@@ -232,6 +340,10 @@ void SceneGraph::Draw(Renderer& renderer,
             return std::make_tuple(a->X() + a->Y() + a->depthOffset, a->drawOrder, a->Id()) <
                    std::make_tuple(b->X() + b->Y() + b->depthOffset, b->drawOrder, b->Id());
         });
+    if (layer == RenderLayer::World)
+    {
+        SortGroundFootprints(queue);
+    }
     {
         TraversalScope traversal(m_Traversing);
         for (Actor* actor : queue)

@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "Renderer.h"
 #include "RenderProfiler.h"
+#include "RuntimePaths.h"
 #include "Dependencies/freeglut.h"
 #include <Windows.h>
 #include <algorithm>
@@ -48,6 +49,11 @@ Renderer::Renderer(int width, int height) : m_Width(width), m_Height(height)
 
 Renderer::~Renderer()
 {
+    m_ArcadionModel.reset();
+    if (m_ModelDepth)
+    {
+        glDeleteRenderbuffers(1, &m_ModelDepth);
+    }
     for (const auto& entry : m_Glyphs)
     {
         if (entry.second.list)
@@ -524,4 +530,106 @@ void Renderer::Text(
             }
         }
     }
+}
+
+bool Renderer::DrawObjModel(Point origin,
+                            float zoom,
+                            float time,
+                            int quest,
+                            bool weakSpot,
+                            Point playerFeet,
+                            bool fadePlayer)
+{
+    Flush();
+    if (!m_ObjAttempted)
+    {
+        m_ObjAttempted = true;
+        m_ObjProgram = m_Shaders.GetProgram("ObjModel.vs", "ObjModel.fs");
+        auto model = std::make_unique<ObjModel>();
+        const std::filesystem::path paths[] = {RuntimeDirectory() / L"Models/Arcadion/Arcadion.obj",
+                                               L"Models/Arcadion/Arcadion.obj",
+                                               L"SimpleGame/Models/Arcadion/Arcadion.obj"};
+        if (m_ObjProgram)
+        {
+            for (const auto& path : paths)
+            {
+                if (std::filesystem::exists(path))
+                {
+                    if (model->Load(path))
+                    {
+                        m_ArcadionModel = std::move(model);
+                    }
+                    break;
+                }
+            }
+        }
+        if (!m_ArcadionModel)
+        {
+            std::cerr << "[Model] Arcadion OBJ/MTL or shaders unavailable. Copy Models and Shaders "
+                         "beside executable.\n";
+            RenderProfiler::Event("obj model=Arcadion unavailable=1 procedural_fallback=disabled");
+        }
+    }
+    if (!m_ArcadionModel)
+    {
+        return false;
+    }
+    GLint framebuffer = 0;
+    glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &framebuffer);
+    if (framebuffer != 0)
+    {
+        if (!m_ModelDepth)
+        {
+            glGenRenderbuffers(1, &m_ModelDepth);
+        }
+        if (!m_ModelDepth)
+        {
+            return false;
+        }
+        GLint previous = 0;
+        glGetIntegerv(GL_RENDERBUFFER_BINDING, &previous);
+        glBindRenderbuffer(GL_RENDERBUFFER, m_ModelDepth);
+        if (m_ModelDepthWidth != m_Width || m_ModelDepthHeight != m_Height)
+        {
+            glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH_COMPONENT24, m_Width, m_Height);
+            m_ModelDepthWidth = m_Width;
+            m_ModelDepthHeight = m_Height;
+        }
+        glFramebufferRenderbuffer(
+            GL_DRAW_FRAMEBUFFER, GL_DEPTH_ATTACHMENT, GL_RENDERBUFFER, m_ModelDepth);
+        glBindRenderbuffer(GL_RENDERBUFFER, previous);
+        if (glCheckFramebufferStatus(GL_DRAW_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE)
+        {
+            return false;
+        }
+    }
+    const GLboolean depthEnabled = glIsEnabled(GL_DEPTH_TEST);
+    GLboolean oldDepthMask = GL_TRUE;
+    GLint oldDepthFunc = GL_LESS;
+    glGetBooleanv(GL_DEPTH_WRITEMASK, &oldDepthMask);
+    glGetIntegerv(GL_DEPTH_FUNC, &oldDepthFunc);
+    glEnable(GL_DEPTH_TEST);
+    glDepthMask(GL_TRUE);
+    glDepthFunc(GL_LESS);
+    glClearDepth(1.0);
+    glClear(GL_DEPTH_BUFFER_BIT);
+    m_ArcadionModel->Draw(m_ObjProgram,
+                          origin,
+                          zoom,
+                          time,
+                          quest,
+                          weakSpot,
+                          m_Width,
+                          m_Height,
+                          m_Post.Capturing(),
+                          playerFeet,
+                          fadePlayer);
+    glDepthMask(oldDepthMask);
+    glDepthFunc(oldDepthFunc);
+    if (!depthEnabled)
+    {
+        glDisable(GL_DEPTH_TEST);
+    }
+    glUseProgram(0);
+    return true;
 }

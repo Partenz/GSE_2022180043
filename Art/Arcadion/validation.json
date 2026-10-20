@@ -1,0 +1,131 @@
+{
+  "saved_blend_reopened": true,
+  "character_mesh_objects": 211,
+  "character_vertices": 677016,
+  "character_polygons": 675156,
+  "character_triangles": 1317304,
+  "character_bounds_m": {
+    "min": [
+      -27.5,
+      -13.05706787109375,
+      0.2030489295721054
+    ],
+    "max": [
+      27.5,
+      24.722265243530273,
+      17.610137939453125
+    ],
+    "size": [
+      55.0,
+      37.77933311462402,
+      17.40708900988102
+    ]
+  },
+  "cranial_horn_objects": 4,
+  "all_vertices_finite": true,
+  "missing_external_images": [],
+  "body_only": true,
+  "mouth_crease_removed": true,
+  "spine_attachments": [
+    {
+      "name": "Dorsal osteoderm 00",
+      "signed_distance_m": -0.23975980859540869
+    },
+    {
+      "name": "Dorsal osteoderm 01",
+      "signed_distance_m": -0.23977111635031179
+    },
+    {
+      "name": "Dorsal osteoderm 02",
+      "signed_distance_m": -0.2399419594603387
+    },
+    {
+      "name": "Dorsal osteoderm 03",
+      "signed_distance_m": -0.23997311592756887
+    },
+    {
+      "name": "Dorsal osteoderm 04",
+      "signed_distance_m": -0.23996140089002438
+    },
+    {
+      "name": "Dorsal osteoderm 05",
+      "signed_distance_m": -0.23994251475960482
+    },
+    {
+      "name": "Dorsal osteoderm 06",
+      "signed_distance_m": -0.23994701669653296
+    },
+    {
+      "name": "Dorsal osteoderm 07",
+      "signed_distance_m": -0.23996787258874974
+    },
+    {
+      "name": "Dorsal osteoderm 08",
+      "signed_distance_m": -0.23993376754879137
+    },
+    {
+      "name": "Dorsal osteoderm 09",
+      "signed_distance_m": -0.2399254452175228
+    },
+    {
+      "name": "Dorsal osteoderm 10",
+      "signed_distance_m": -0.23991449948880472
+    },
+    {
+      "name": "Dorsal osteoderm 11",
+      "signed_distance_m": -0.23995494818518637
+    },
+    {
+      "name": "Dorsal osteoderm 12",
+      "signed_distance_m": -0.23999686956085498
+    },
+    {
+      "name": "Dorsal osteoderm 13",
+      "signed_distance_m": -0.24000035327708247
+    },
+    {
+      "name": "Dorsal osteoderm 14",
+      "signed_distance_m": -0.239975644974038
+    },
+    {
+      "name": "Dorsal osteoderm 15",
+      "signed_distance_m": -0.23991027032025158
+    },
+    {
+      "name": "Dorsal osteoderm 16",
+      "signed_distance_m": -0.23988408036530018
+    },
+    {
+      "name": "Dorsal osteoderm 17",
+      "signed_distance_m": -0.2398644583299756
+    },
+    {
+      "name": "Dorsal osteoderm 18",
+      "signed_distance_m": -0.23943116795271635
+    },
+    {
+      "name": "Dorsal osteoderm 19",
+      "signed_distance_m": -0.23980989772826433
+    },
+    {
+      "name": "Dorsal osteoderm 20",
+      "signed_distance_m": -0.23989746859297156
+    },
+    {
+      "name": "Dorsal osteoderm 21",
+      "signed_distance_m": -0.23955873446539044
+    },
+    {
+      "name": "Dorsal osteoderm 22",
+      "signed_distance_m": -0.23909604336949997
+    },
+    {
+      "name": "Dorsal osteoderm 23",
+      "signed_distance_m": -0.23999715619720519
+    },
+    {
+      "name": "Dorsal osteoderm 24",
+      "signed_distance_m": -0.14693454606458545
+    }
+  ]
+}

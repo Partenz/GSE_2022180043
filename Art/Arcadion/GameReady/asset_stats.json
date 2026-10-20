@@ -1,0 +1,301 @@
+{
+  "original_character_triangles": 1317304,
+  "feet": [
+    {
+      "foot": "ForeLeft",
+      "front_digits": 3,
+      "medial_digit": 1,
+      "claws": 4,
+      "fitted_scales": 156,
+      "old_foot_cut_height_m": 2.15,
+      "ankle_relax_iterations": 18
+    },
+    {
+      "foot": "HindLeft",
+      "front_digits": 3,
+      "medial_digit": 1,
+      "claws": 4,
+      "fitted_scales": 143,
+      "old_foot_cut_height_m": 2.15,
+      "ankle_relax_iterations": 18
+    },
+    {
+      "foot": "ForeRight",
+      "front_digits": 3,
+      "medial_digit": 1,
+      "claws": 4,
+      "fitted_scales": 156,
+      "old_foot_cut_height_m": 2.15,
+      "ankle_relax_iterations": 18
+    },
+    {
+      "foot": "HindRight",
+      "front_digits": 3,
+      "medial_digit": 1,
+      "claws": 4,
+      "fitted_scales": 142,
+      "old_foot_cut_height_m": 2.15,
+      "ankle_relax_iterations": 18
+    }
+  ],
+  "coordinate_system": "Right-handed Y-up, front +Z, metre units",
+  "removed_degenerate_faces": {
+    "Arcadion_LOD0": 0,
+    "Arcadion_LOD1": 0
+  },
+  "repairs": {
+    "spine_attachments": [
+      {
+        "name": "Dorsal osteoderm 00",
+        "root_world": [
+          0.005187858361750841,
+          -6.503087043762207,
+          11.940576553344727
+        ],
+        "signed_distance_to_skin_m": -0.23630632691492792
+      },
+      {
+        "name": "Dorsal osteoderm 01",
+        "root_world": [
+          -0.0050730714574456215,
+          -5.365800380706787,
+          11.113018035888672
+        ],
+        "signed_distance_to_skin_m": -0.23831373546272516
+      },
+      {
+        "name": "Dorsal osteoderm 02",
+        "root_world": [
+          -0.002654623705893755,
+          -3.9560015201568604,
+          9.704068183898926
+        ],
+        "signed_distance_to_skin_m": -0.23400797629074077
+      },
+      {
+        "name": "Dorsal osteoderm 03",
+        "root_world": [
+          0.0017475567292422056,
+          -2.7371110916137695,
+          10.126906394958496
+        ],
+        "signed_distance_to_skin_m": -0.23883598553948104
+      },
+      {
+        "name": "Dorsal osteoderm 04",
+        "root_world": [
+          -0.0019478725735098124,
+          -1.6338735818862915,
+          10.026415824890137
+        ],
+        "signed_distance_to_skin_m": -0.23734429269370594
+      },
+      {
+        "name": "Dorsal osteoderm 05",
+        "root_world": [
+          -0.0025542923249304295,
+          -0.330994188785553,
+          9.672066688537598
+        ],
+        "signed_distance_to_skin_m": -0.23827829316724092
+      },
+      {
+        "name": "Dorsal osteoderm 06",
+        "root_world": [
+          0.0024152500554919243,
+          0.8536207675933838,
+          9.748336791992188
+        ],
+        "signed_distance_to_skin_m": -0.239251762679487
+      },
+      {
+        "name": "Dorsal osteoderm 07",
+        "root_world": [
+          -0.0018985270289704204,
+          2.038469076156616,
+          9.70370101928711
+        ],
+        "signed_distance_to_skin_m": -0.23660574785390054
+      },
+      {
+        "name": "Dorsal osteoderm 08",
+        "root_world": [
+          -0.002686586230993271,
+          3.2177441120147705,
+          9.525845527648926
+        ],
+        "signed_distance_to_skin_m": -0.23910338239511475
+      },
+      {
+        "name": "Dorsal osteoderm 09",
+        "root_world": [
+          -0.00283263367600739,
+          4.395084381103516,
+          9.195846557617188
+        ],
+        "signed_distance_to_skin_m": -0.23753005755133927
+      },
+      {
+        "name": "Dorsal osteoderm 10",
+        "root_world": [
+          -0.003150811418890953,
+          5.55980110168457,
+          8.649014472961426
+        ],
+        "signed_distance_to_skin_m": -0.2375760088179959
+      },
+      {
+        "name": "Dorsal osteoderm 11",
+        "root_world": [
+          -0.0022742473520338535,
+          6.765017032623291,
+          7.910048484802246
+        ],
+        "signed_distance_to_skin_m": -0.23427667633995952
+      },
+      {
+        "name": "Dorsal osteoderm 12",
+        "root_world": [
+          -0.07810481637716293,
+          8.036554336547852,
+          7.316410541534424
+        ],
+        "signed_distance_to_skin_m": -0.23836902959737927
+      },
+      {
+        "name": "Dorsal osteoderm 13",
+        "root_world": [
+          -0.07508659362792969,
+          9.24185848236084,
+          6.973235607147217
+        ],
+        "signed_distance_to_skin_m": -0.23853440048969787
+      },
+      {
+        "name": "Dorsal osteoderm 14",
+        "root_world": [
+          0.08958925306797028,
+          10.430581092834473,
+          6.554915428161621
+        ],
+        "signed_distance_to_skin_m": -0.2371497335843742
+      },
+      {
+        "name": "Dorsal osteoderm 15",
+        "root_world": [
+          0.4148503243923187,
+          11.629846572875977,
+          6.018173694610596
+        ],
+        "signed_distance_to_skin_m": -0.23628785414621234
+      },
+      {
+        "name": "Dorsal osteoderm 16",
+        "root_world": [
+          0.8286071419715881,
+          12.837175369262695,
+          5.418599605560303
+        ],
+        "signed_distance_to_skin_m": -0.24009908409789205
+      },
+      {
+        "name": "Dorsal osteoderm 17",
+        "root_world": [
+          1.2920441627502441,
+          14.046385765075684,
+          4.7963547706604
+        ],
+        "signed_distance_to_skin_m": -0.2387609649449587
+      },
+      {
+        "name": "Dorsal osteoderm 18",
+        "root_world": [
+          1.8660839796066284,
+          15.250913619995117,
+          4.165935039520264
+        ],
+        "signed_distance_to_skin_m": -0.23926799464970827
+      },
+      {
+        "name": "Dorsal osteoderm 19",
+        "root_world": [
+          2.4886953830718994,
+          16.467565536499023,
+          3.5072901248931885
+        ],
+        "signed_distance_to_skin_m": -0.2404224993661046
+      },
+      {
+        "name": "Dorsal osteoderm 20",
+        "root_world": [
+          3.0182602405548096,
+          17.682235717773438,
+          2.9015438556671143
+        ],
+        "signed_distance_to_skin_m": -0.23650433821603656
+      },
+      {
+        "name": "Dorsal osteoderm 21",
+        "root_world": [
+          3.3797316551208496,
+          18.894187927246094,
+          2.4201011657714844
+        ],
+        "signed_distance_to_skin_m": -0.24286016885889694
+      },
+      {
+        "name": "Dorsal osteoderm 22",
+        "root_world": [
+          3.5943264961242676,
+          20.131088256835938,
+          2.0308969020843506
+        ],
+        "signed_distance_to_skin_m": -0.23741367581533268
+      },
+      {
+        "name": "Dorsal osteoderm 23",
+        "root_world": [
+          3.724111557006836,
+          21.352319717407227,
+          1.7264500856399536
+        ],
+        "signed_distance_to_skin_m": -0.23419920960441232
+      },
+      {
+        "name": "Dorsal osteoderm 24",
+        "root_world": [
+          3.614060401916504,
+          22.598962783813477,
+          1.587211012840271
+        ],
+        "signed_distance_to_skin_m": -0.14604718470945954
+      }
+    ],
+    "mouth_crease_removed": true,
+    "saved_scene_body_only": true
+  },
+  "lods": {
+    "Arcadion_LOD0": {
+      "triangles": 77955,
+      "gpu_vertices_with_normal_material_splits": 72658,
+      "indices": 233865,
+      "binary_bytes": 4713700,
+      "reduction_percent": 94.08,
+      "degenerate_triangles": 0,
+      "minimum_triangle_area_m2": 2.0510067591091126e-05,
+      "binary_readback_valid": true,
+      "material_count": 14
+    },
+    "Arcadion_LOD1": {
+      "triangles": 27932,
+      "gpu_vertices_with_normal_material_splits": 40835,
+      "indices": 83796,
+      "binary_bytes": 2458628,
+      "reduction_percent": 97.88,
+      "degenerate_triangles": 0,
+      "minimum_triangle_area_m2": 0.001005070578647943,
+      "binary_readback_valid": true,
+      "material_count": 14
+    }
+  }
+}

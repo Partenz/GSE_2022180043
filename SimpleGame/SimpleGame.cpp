@@ -41,6 +41,7 @@ namespace
             return;
         }
         closing = true;
+        world.StopMonitoring();
         world.SaveGame("exit");
         RenderProfiler::Shutdown();
         // Free GPU objects while the FreeGLUT window's context still exists.
@@ -229,6 +230,7 @@ namespace
                                            (keys['w'] || special[GLUT_KEY_UP]));
         const auto updateStart = std::chrono::steady_clock::now();
         world.Update(dt, x, y, (GetAsyncKeyState(VK_SHIFT) & 0x8000) != 0);
+        world.UpdateMonitoring();
         RenderProfiler::RecordUpdate(std::chrono::duration<double, std::milli>(
                                          std::chrono::steady_clock::now() - updateStart)
                                          .count());
@@ -244,7 +246,7 @@ int main(int argc, char** argv)
     // Bitmap HUD text uses legacy raster functions alongside the shader renderer.
     glutInitContextVersion(3, 3);
     glutInitContextProfile(GLUT_COMPATIBILITY_PROFILE);
-    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA);
+    glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | GLUT_DEPTH);
     glutInitWindowSize(1280, 800);
     glutInitWindowPosition(80, 60);
     const int window = glutCreateWindow("GSE | Life & World - Level 1");

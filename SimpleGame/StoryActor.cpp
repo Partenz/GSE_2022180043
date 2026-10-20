@@ -1,11 +1,13 @@
 #include "stdafx.h"
 #include "World.h"
+#include "DragonVisual.h"
 #include <cmath>
 #include <algorithm>
 
 StoryActor::StoryActor(World& world, int index) : WorldActor(world), marker(index)
 {
     drawOrder = index == 7 ? 6 : 3;
+    occludesPlayer = index == 7;
     SetVisible(false);
 }
 
@@ -14,11 +16,6 @@ bool StoryActor::CanInteract() const
     if (!IsVisible() || marker == 7 || m_World.m_Story.failed)
     {
         return false;
-    }
-    if (m_World.m_Story.quest == 0)
-    {
-        return StoryBits(m_World.m_Story.festivalTalkMask) >= 3 &&
-               m_World.m_Village.festivalSupported;
     }
     return true;
 }
@@ -72,40 +69,14 @@ void StoryActor::Draw(Renderer& r) const
     if (marker == 7)
     {
         const bool remains = quest >= 38;
-        const bool dead = quest >= 33;
-        const float heat = quest == 32 ? 3.0f : 0.6f;
-        const Color scales = remains ? Color{0.77f, 0.74f, 0.64f} : Color{0.32f, 0.09f, 0.07f};
-        const float wing =
-            quest == 30 || quest < 4 ? 45.0f + 12.0f * std::sin(m_World.m_Time * 2) : 12.0f;
-        r.Ellipse({p.x, p.y - 25 * z}, 65 * z, 26 * z, scales);
-        r.Polygon({{p.x - 18 * z, p.y - 34 * z},
-                   {p.x - 125 * z, p.y - (35 + wing) * z},
-                   {p.x - 76 * z, p.y - 6 * z}},
-                  scales);
-        r.Polygon({{p.x + 18 * z, p.y - 34 * z},
-                   {p.x + 125 * z, p.y - (35 + wing) * z},
-                   {p.x + 76 * z, p.y - 6 * z}},
-                  scales);
-        r.Line({p.x - 52 * z, p.y - 19 * z}, {p.x - 96 * z, p.y + 18 * z}, 12 * z, scales);
-        r.Ellipse({p.x + 53 * z, p.y - 43 * z}, 27 * z, 17 * z, scales);
-        for (int i = 0; i < 4; ++i)
-        {
-            r.Polygon({{p.x + (38 + i * 11) * z, p.y - 51 * z},
-                       {p.x + (43 + i * 11) * z, p.y - 76 * z},
-                       {p.x + (48 + i * 11) * z, p.y - 51 * z}},
-                      {0.64f, 0.53f, 0.37f});
-        }
-        if (!dead)
-        {
-            r.Ellipse({p.x + 65 * z, p.y - 46 * z}, 4 * z, 3 * z, {1, 0.6f, 0.1f, 1, heat});
-            if (m_World.m_Story.WeakSpotOpen())
-            {
-                r.Line({p.x + 20 * z, p.y - 23 * z},
-                       {p.x + 46 * z, p.y - 37 * z},
-                       6 * z,
-                       {1, 0.7f, 0.35f, 1, heat + 1});
-            }
-        }
+        DragonVisual::Draw(r,
+                           p,
+                           z,
+                           m_World.m_Time,
+                           quest,
+                           m_World.m_Story.WeakSpotOpen(),
+                           m_World.Project(m_World.m_Player->X(), m_World.m_Player->Y()),
+                           m_World.m_Player->X() + m_World.m_Player->Y() <= X() + Y());
         r.Text(p.x - 55 * z,
                p.y + 35 * z,
                remains ? L"아르카디온의 유해" : L"아르카디온",

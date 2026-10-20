@@ -3,6 +3,8 @@
 #include <cstddef>
 #include <initializer_list>
 #include <map>
+#include <memory>
+#include "ObjModel.h"
 #include <string>
 #include <utility>
 #include <vector>
@@ -54,6 +56,13 @@ public:
 
     void Flush();
     void ToggleBatching();
+    bool DrawObjModel(Point origin,
+                      float zoom,
+                      float time,
+                      int quest,
+                      bool weakSpot,
+                      Point playerFeet,
+                      bool fadePlayer);
     void Polygon(std::initializer_list<Point> points, Color color);
     // Corner RGBA is interpolated; the whole quad shares colors[0].emission.
     void GradientQuad(const std::array<Point, 4>& corners, const std::array<Color, 4>& colors);
@@ -113,6 +122,12 @@ private:
     // Owners precede their borrowers so cached GL resources outlive post-processing.
     ShaderLibrary m_Shaders;
     MeshCache m_MeshCache;
+    std::unique_ptr<ObjModel> m_ArcadionModel;
+    bool m_ObjAttempted = false;
+    GLuint m_ObjProgram = 0;
+    GLuint m_ModelDepth = 0;
+    int m_ModelDepthWidth = 0;
+    int m_ModelDepthHeight = 0;
     PostProcessing m_Post;
     std::vector<Instance> m_Instances;
     size_t m_InstanceCapacity = 0;

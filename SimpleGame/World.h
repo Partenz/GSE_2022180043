@@ -7,6 +7,8 @@
 #include "NavigationField.h"
 #include "VillageActors.h"
 #include "Story.h"
+#include "CityActors.h"
+#include "MonitoringServer.h"
 #include <array>
 #include <cstdint>
 #include <map>
@@ -30,6 +32,8 @@ public:
     bool LoadGame(bool storyCheckpoint = false);
     bool SaveGame(const char* reason = "manual");
     void AutoSave();
+    void UpdateMonitoring();
+    void StopMonitoring();
     void StartNewWorld();
     void VillageCommand(int command);
     void StoryCommand(int choice);
@@ -59,15 +63,26 @@ private:
     using Coord = std::int64_t;
     static const int ChunkSize = TerrainChunkSize;
     using Chunk = TerrainChunkActor;
+    MonitoringServer m_Monitor;
+    bool m_MonitorAttempted = false;
+    bool m_MonitorReady = false;
+    std::uint64_t m_MonitorSequence = 0;
+    std::chrono::steady_clock::time_point m_NextMonitorUpdate{};
     SceneGraph m_Scene;
     ActorId m_TerrainRoot = 0;
     ActorId m_VillageRoot = 0;
+    ActorId m_CityRoot = 0;
     ActorId m_EnemyRoot = 0;
     ActorId m_ProjectileRoot = 0;
     ActorId m_LootRoot = 0;
     ActorId m_LegacyRoot = 0;
     PlayerActor* m_Player = nullptr;
     std::map<std::pair<Coord, Coord>, ActorId> m_Chunks;
+    std::array<Tile, 31 * 31> m_MiniMapTiles{};
+    bool m_MiniMapReady = false;
+    Coord m_MiniMapX = 0;
+    Coord m_MiniMapY = 0;
+    std::uint32_t m_MiniMapSeed = 0;
     WorldSession m_Session;
     bool m_ProfilingSceneLogged = false;
     bool m_SaveAllowed = false;
@@ -100,6 +115,9 @@ private:
     void AdvanceStory();
     void FailStory(const std::wstring& reason);
     void DrawStoryHUD(Renderer& r);
+    void DrawQuestDirection(Renderer& r);
+    bool QuestNavigationTarget(Position2D& target, std::wstring& label);
+    void DrawMiniMap(Renderer& r);
     bool HitStoryDragon(double x, double y, float damage);
     friend class StoryActor;
     VillageState m_Village;
@@ -163,6 +181,7 @@ private:
     void DrawCombatHUD(Renderer& r);
     std::wstring TutorialGoal() const;
     void InitializeScene();
+    void InitializeCapital();
     void SpawnStarterLoot();
     void SpawnLoot(double x, double y, DropKind kind, int amount);
     bool HasNavigationPath(double x, double y) const;
@@ -176,6 +195,7 @@ private:
     friend class VillageFacilityActor;
     friend class LegacyNPC;
     friend class HouseActor;
+    friend class CityStructureActor;
     friend class HearthActor;
     friend class PropActor;
     friend class TerrainChunkActor;

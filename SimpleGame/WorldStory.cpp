@@ -3,6 +3,7 @@
 #include "RenderProfiler.h"
 #include <algorithm>
 #include <cmath>
+#include <vector>
 
 namespace
 {
@@ -52,7 +53,15 @@ void World::SyncStoryActors()
     const auto& q = MainQuest(m_Story.quest);
     const Position2D rescue[] = {{-4, 0}, {-2, 2}, {0, 4}, {2, 0}, {4, 0}, {0, -4}};
     const Position2D offsets[] = {{2, 0}, {-2, 0}, {0, 2}, {0, -2}, {3, 0}, {-3, 0}};
-    for (auto* actor : m_Scene.FindAll<StoryActor>())
+    auto storyActors = m_Scene.FindAll<StoryActor>();
+    std::sort(storyActors.begin(),
+              storyActors.end(),
+              [](const StoryActor* a, const StoryActor* b)
+              {
+                  return a->marker < b->marker;
+              });
+    std::vector<Position2D> occupiedMarkers;
+    for (auto* actor : storyActors)
     {
         bool visible = actor->marker == 0;
         Position2D pos{q.x, q.y};
@@ -77,7 +86,7 @@ void World::SyncStoryActors()
             }
             else if (m_Story.quest == 6)
             {
-                pos = {6, 0};
+                pos = {LevelOne::InvitationWaypointX, LevelOne::CapitalY};
             }
             else
             {
@@ -89,22 +98,58 @@ void World::SyncStoryActors()
             visible = (m_Story.rescuedMask & (1 << (actor->marker - 1))) != 0;
             pos = rescue[actor->marker - 1];
         }
-        // Positions are authored on roads/open clearings; offsets may meet seed-specific props.
-        if (visible && actor->marker != 7 && !Walkable(pos.x, pos.y))
+        // Reserve the main objective first. Relocated secondary markers must not
+        // cover its geometry or another marker, even when their authored tiles are open.
+        if (visible && actor->marker != 7)
         {
-            for (int d = 1; d <= 3; ++d)
+            auto available = [&](Position2D candidate)
             {
-                if (Walkable(pos.x, pos.y + d))
+                for (const auto& occupied : occupiedMarkers)
                 {
-                    pos.y += d;
-                    break;
+                    if (std::hypot(candidate.x - occupied.x, candidate.y - occupied.y) < 1.5)
+                    {
+                        return false;
+                    }
+                    const Point candidateScreen = Project(candidate.x, candidate.y);
+                    const Point occupiedScreen = Project(occupied.x, occupied.y);
+                    if (std::abs(candidateScreen.x - occupiedScreen.x) < 44 * m_Zoom &&
+                        std::abs(candidateScreen.y - occupiedScreen.y) < 56 * m_Zoom)
+                    {
+                        return false;
+                    }
                 }
-                if (Walkable(pos.x + d, pos.y))
+                return Walkable(candidate.x, candidate.y);
+            };
+            if (!available(pos))
+            {
+                const Position2D authored = pos;
+                bool found = false;
+                for (int radius = 1; radius <= 8 && !found; ++radius)
                 {
-                    pos.x += d;
-                    break;
+                    for (int dy = -radius; dy <= radius && !found; ++dy)
+                    {
+                        for (int dx = -radius; dx <= radius; ++dx)
+                        {
+                            if (std::abs(dx) != radius && std::abs(dy) != radius)
+                            {
+                                continue;
+                            }
+                            const Position2D candidate{authored.x + dx, authored.y + dy};
+                            if (available(candidate))
+                            {
+                                pos = candidate;
+                                found = true;
+                                break;
+                            }
+                        }
+                    }
                 }
+                RenderProfiler::Event(
+                    "story marker_placement quest=" + std::to_string(m_Story.quest) + " marker=" +
+                    std::to_string(actor->marker) + " resolved=" + std::to_string(found) +
+                    " x=" + std::to_string(pos.x) + " y=" + std::to_string(pos.y));
             }
+            occupiedMarkers.push_back(pos);
         }
         actor->SetWorldPosition(pos.x, pos.y);
         actor->SetVisible(visible);
@@ -297,7 +342,9 @@ void World::StoryInteract(int marker)
     else if (q.task == StoryTask::Combat)
     {
         ready = m_Story.combatKills >= (m_Story.quest == 28 ? 3 : 2) &&
-                (m_Story.quest != 6 || (m_Story.objectiveMask & 1));
+                (m_Story.quest != 6 || ((m_Story.objectiveMask & 1) &&
+                                        std::hypot(m_Player->X() - LevelOne::CastleCourtX,
+                                                   m_Player->Y() - LevelOne::CastleCourtY) < 4.0));
     }
     else if (q.task == StoryTask::Choice)
     {
@@ -327,7 +374,38 @@ void World::StoryInteract(int marker)
     }
     if (!ready)
     {
-        Notify(q.objective);
+        m_ObjectTitle = std::wstring(q.name) + L" · 목표 미달성";
+        m_ObjectMessage = L"아직 퀘스트 목표를 달성하지 못했습니다.\n" + std::wstring(q.objective);
+        if (q.task == StoryTask::Festival)
+        {
+            const int conversations = StoryBits(m_Story.festivalTalkMask);
+            m_ObjectMessage += L"\n\n주요 주민 대화: " + std::to_wstring(conversations) +
+                               L"/3명\n축제 기부: " +
+                               (m_Village.festivalSupported ? L"완료" : L"미완료");
+            if (conversations < 3)
+            {
+                m_ObjectMessage += L"\n가렌·마라·이보·엘리안·네리 중 서로 다른 3명과 "
+                                   L"대화하세요. 주변 주민은 집계되지 않습니다.";
+            }
+            if (!m_Village.festivalSupported)
+            {
+                m_ObjectMessage += L"\n동쪽 시장에서 3키로 10닢을 기부하세요.";
+            }
+        }
+        if (m_Story.quest == 6)
+        {
+            m_ObjectMessage += L"\n\n성도 길의 적 처치: " + std::to_wstring(m_Story.combatKills) +
+                               L"/2체\n레벤하임 경유: " +
+                               ((m_Story.objectiveMask & 1) ? L"완료" : L"미완료") +
+                               L"\n발테른 성도 안 성채 광장에서 도착을 알려 주세요.";
+        }
+        m_ObjectMessage += L"\n\nE로 안내를 닫고, 조건을 달성한 뒤 다시 찾아오세요.";
+        Notify(L"아직 퀘스트 목표를 달성하지 못했습니다.");
+        RenderProfiler::Event(
+            "story blocked quest=" + std::to_string(m_Story.quest) +
+            " objective_mask=" + std::to_string(m_Story.objectiveMask) +
+            " festival_talks=" + std::to_string(StoryBits(m_Story.festivalTalkMask)) +
+            " festival_supported=" + std::to_string(m_Village.festivalSupported));
         return;
     }
     AdvanceStory();

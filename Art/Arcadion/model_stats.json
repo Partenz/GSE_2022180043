@@ -1,0 +1,9 @@
+{
+  "blender": "5.2.1 LTS",
+  "objects": 211,
+  "mesh_vertices": 677016,
+  "mesh_polygons": 675156,
+  "cranial_horns": 4,
+  "wingspan_m": 55,
+  "triangles": 1317304
+}

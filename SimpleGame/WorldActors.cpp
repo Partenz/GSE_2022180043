@@ -57,6 +57,7 @@ HouseActor::HouseActor(World& world, double x, double y, Color actorRoof)
     SetLocalPosition(x, y);
     drawOrder = 1;
     depthOffset = 1.8;
+    drawHalfSize = {1.15, 0.95};
     SetCollisionBox(1.35, 1.15);
     occludesPlayer = true;
 }

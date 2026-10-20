@@ -117,6 +117,8 @@ public:
     int updateOrder = 0;
     int drawOrder = 0;
     double depthOffset = 0.0;
+    // Ground footprint for isometric occlusion; independent of collision and sprite height.
+    Position2D drawHalfSize;
 
 private:
 

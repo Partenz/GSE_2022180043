@@ -8,8 +8,11 @@
 
 namespace
 {
-    const Position2D Sites[] = {
-        {8, 2}, {20, 0}, {LevelOne::GardenX, LevelOne::GardenY}, {0, -20}, {-8, 4}};
+    const Position2D Sites[] = {{8, 2},
+                                {20, 0},
+                                {LevelOne::GardenX, LevelOne::GardenY},
+                                {LevelOne::ForestBoundaryX, LevelOne::ForestBoundaryY},
+                                {-8, 4}};
     const wchar_t* SiteNames[] = {
         L"에르딘 시장", L"회색고개 사냥터", L"마을 텃밭", L"에델 숲 경계", L"에르딘 종탑"};
     const wchar_t* Names[] = {L"가렌 로우 / 사냥꾼",

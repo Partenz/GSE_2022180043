@@ -67,4 +67,5 @@ private:
 
     VillageFacilityKind m_Kind;
     int m_Variant;
+    friend class World;
 };

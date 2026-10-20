@@ -1,0 +1,15 @@
+{
+  "Arcadion_LOD0": {
+    "saved_triangles": 77955,
+    "mesh_valid": true,
+    "hidden_in_render": false
+  },
+  "scene": {
+    "objects": 1,
+    "mesh_objects": 1,
+    "camera_objects": 0,
+    "light_objects": 0,
+    "hidden_duplicate_bodies": 0,
+    "body_only": true
+  }
+}

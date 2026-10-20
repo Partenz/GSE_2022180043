@@ -1,0 +1,10 @@
+{
+  "vertices": 72274,
+  "normals": 233865,
+  "triangles": 77955,
+  "used_materials": 14,
+  "source_sha256": "5362454a3a677a5b20746ef975bcd273a639aa28ec0c33c7f1b543ae967267f8",
+  "structural_checks_passed": true,
+  "game_build_performed": false,
+  "render_validation_performed": false
+}

@@ -1,0 +1,52 @@
+{
+  "Arcadion_LOD0": {
+    "triangles": 77955,
+    "runtime_vertices": 72658,
+    "cpp_loader": "72658 vertices, 77955 triangles",
+    "glb_triangles": 77955,
+    "glb_normals_checked": 72658,
+    "obj_faces": 77955,
+    "invalid_format_rejected": true,
+    "body_only": true,
+    "wing_topology": [
+      {
+        "vertices": 1221,
+        "triangles": 2340,
+        "boundary_edges": 100,
+        "continuous_disk": true
+      },
+      {
+        "vertices": 1221,
+        "triangles": 2340,
+        "boundary_edges": 100,
+        "continuous_disk": true
+      }
+    ],
+    "all_checks_passed": true
+  },
+  "Arcadion_LOD1": {
+    "triangles": 27932,
+    "runtime_vertices": 40835,
+    "cpp_loader": "40835 vertices, 27932 triangles",
+    "glb_triangles": 27932,
+    "glb_normals_checked": 40835,
+    "obj_faces": 27932,
+    "invalid_format_rejected": true,
+    "body_only": true,
+    "wing_topology": [
+      {
+        "vertices": 1221,
+        "triangles": 2340,
+        "boundary_edges": 100,
+        "continuous_disk": true
+      },
+      {
+        "vertices": 1221,
+        "triangles": 2340,
+        "boundary_edges": 100,
+        "continuous_disk": true
+      }
+    ],
+    "all_checks_passed": true
+  }
+}

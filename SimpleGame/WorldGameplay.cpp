@@ -574,7 +574,7 @@ void World::DrawCombatHUD(Renderer& r)
     r.Text(34, 338, goal, gold, false, 272);
     r.Text(34,
            footer,
-           LevelOne::IsSafe(m_Player->X(), m_Player->Y()) ? L"안전 마을 · 회복 중 · 공격 중지"
+           LevelOne::IsSafe(m_Player->X(), m_Player->Y()) ? L"안전 구역 · 회복 중 · 공격 중지"
                                                           : L"야외 · 자동 조준 / 자동 발사",
            ink);
 

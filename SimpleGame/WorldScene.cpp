@@ -122,6 +122,7 @@ void World::InitializeScene()
                                 resident % 3);
     }
     m_Scene.Spawn<HearthActor>(m_VillageRoot, *this);
+    InitializeCapital();
     m_Scene.Spawn<WorldEffectsActor>(m_Scene.Root(), *this);
     m_Scene.Spawn<HUDActor>(m_Scene.Root(), *this);
 }
@@ -160,6 +161,12 @@ void World::Draw(Renderer& r)
             " garden_beds=10 crops=60 market_stalls=4 tower_height_px=291 tower_ruined=" +
             std::to_string(m_Story.quest >= 3));
         m_ProfilingSceneLogged = true;
+        RenderProfiler::Event(
+            "capital center_x=" + std::to_string(LevelOne::CapitalX) +
+            " center_y=" + std::to_string(LevelOne::CapitalY) +
+            " structures=" + std::to_string(m_Scene.Count<CityStructureActor>()) +
+            " wall_layout=grounded_spans_v2 occlusion=ground_footprint_dependencies" +
+            " invitation_waypoint_x=" + std::to_string(LevelOne::InvitationWaypointX));
     }
     m_Width = static_cast<float>(r.Width());
     m_Height = static_cast<float>(r.Height());
@@ -178,8 +185,8 @@ void World::Draw(Renderer& r)
         [&](const Actor& actor)
         {
             const Point point = Project(actor.X(), actor.Y());
-            return point.x >= -220 * m_Zoom && point.x <= m_Width + 220 * m_Zoom &&
-                   point.y >= -150 * m_Zoom && point.y <= m_Height + 360 * m_Zoom;
+            return point.x >= -450 * m_Zoom && point.x <= m_Width + 450 * m_Zoom &&
+                   point.y >= -150 * m_Zoom && point.y <= m_Height + 520 * m_Zoom;
         },
         [&](const Actor& actor, size_t mark)
         {
@@ -193,6 +200,7 @@ void World::Draw(Renderer& r)
             }
         });
     r.FinishWorld();
+    DrawQuestDirection(r);
     m_Scene.Draw(r, RenderLayer::UI);
     r.Flush();
 }

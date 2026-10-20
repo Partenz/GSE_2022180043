@@ -81,6 +81,18 @@ double World::RoadDistance(double x, double y) const
         column * spacing + (Noise(column * 17.9 + 31.6, y * 0.025 - 47.8) - 0.5) * 18.0 * bend;
 
     double distance = (std::min)(std::abs(y - horizontal), std::abs(x - vertical));
+    if (x >= 0 && x <= LevelOne::CapitalX + LevelOne::CapitalExtent)
+    {
+        distance = (std::min)(distance, std::abs(y - LevelOne::CapitalY));
+    }
+    if (LevelOne::InCapital(x, y, 1.5))
+    {
+        const double localX = x - LevelOne::CapitalX;
+        const double localY = y - LevelOne::CapitalY;
+        distance = (std::min)(distance, std::abs(localX));
+        distance = (std::min)(distance, std::abs(std::abs(localX) - 8.0));
+        distance = (std::min)(distance, std::abs(std::abs(localY) - 6.0));
+    }
     if (std::hypot(x, y) <= LevelOne::SafeRadius)
     {
         // Cross streets and a circular promenade connect every residential district.
@@ -112,7 +124,7 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
     {
         tile.ground = Ground::Path;
     }
-    else if (arena || workplace)
+    else if (arena || workplace || LevelOne::InCapital(x, y, 2.0))
     {
         // Keep an open arena connected to the main road, independent of the seed.
         return tile;
@@ -128,7 +140,8 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
     }
 
     if (tile.ground != Ground::Water && tile.ground != Ground::Path &&
-        distance > LevelOne::SafeRadius + 1.0 && roadDistance > 2.8 && !arena && !workplace)
+        distance > LevelOne::SafeRadius + 1.0 && roadDistance > 2.8 && !arena && !workplace &&
+        !LevelOne::InCapital(x, y, 2.0))
     {
         const double forest = Noise(x * 0.09 + 43.0, y * 0.09 - 17.0);
         if (hash % 100 < (forest > 0.47 ? 28 : 6))
@@ -203,7 +216,8 @@ Tile World::Generate(Coord x, Coord y) const
             std::hypot(static_cast<double>(x), static_cast<double>(y) + 20.0) < 3.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::GardenX,
                        static_cast<double>(y) - LevelOne::GardenY) < LevelOne::GardenClearRadius ||
-            tile.ground == Ground::Water || tile.ground == Ground::Path ||
+            LevelOne::InCapital(x, y, 2.0) || tile.ground == Ground::Water ||
+            tile.ground == Ground::Path ||
             RoadDistance(static_cast<double>(x), static_cast<double>(y)) < 2.8 ||
             tile.prop != Prop::None)
         {
@@ -990,7 +1004,13 @@ void World::DrawHUD(Renderer& r)
     const wchar_t* villageName = m_Story.quest == 0 || m_Story.quest >= 37 ? L"에르딘 · 등불 수확제"
                                  : m_Story.quest <= 3 ? L"에르딘 · 붉은 날개"
                                                       : L"에르딘 · 복구의 나날";
-    r.Text(38, 70, village ? villageName : L"에르딘 외곽", ink, true);
+    r.Text(38,
+           70,
+           LevelOne::InCapital(m_Player->X(), m_Player->Y()) ? L"발테른 성도 · 백작령"
+           : village                                         ? villageName
+                                                             : L"영지의 길 · 야외",
+           ink,
+           true);
     r.Text(38, 94, L"소지금 " + std::to_wstring(m_Coins) + L"닢 · N 주민 현황", muted);
     r.Text(38,
            120,
@@ -1004,67 +1024,7 @@ void World::DrawHUD(Renderer& r)
 
     if (wide)
     {
-        const float mx = m_Width - 160;
-        const float my = 38;
-        r.Rect(mx - 12, my - 18, 140, 168, {0.08f, 0.14f, 0.14f, 0.93f});
-        const Coord px = static_cast<Coord>(std::floor(m_Player->X() + 0.5));
-        const Coord py = static_cast<Coord>(std::floor(m_Player->Y() + 0.5));
-        for (int y = -10; y <= 10; ++y)
-        {
-            for (int x = -10; x <= 10; ++x)
-            {
-                const Tile& tile = GetTile(px + x, py + y);
-                Color c = {0.29f, 0.37f, 0.25f};
-                if (tile.ground == Ground::Water)
-                {
-                    c = {0.21f, 0.39f, 0.43f};
-                }
-                else if (tile.ground == Ground::Path)
-                {
-                    c = {0.63f, 0.57f, 0.39f};
-                }
-                else if (tile.prop == Prop::Tree)
-                {
-                    c = {0.15f, 0.27f, 0.22f};
-                }
-                if (IsInteractable(tile.prop))
-                {
-                    c = ObjectUsed(px + x, py + y) ? Color{0.42f, 0.48f, 0.43f} : gold;
-                }
-                r.Rect(mx + (x + 10) * 5.0f, my + (y + 10) * 5.0f, 5, 5, c);
-            }
-        }
-        auto marker = [&](double x, double y, Color color, float size)
-        {
-            if (std::abs(x - px) <= 10 && std::abs(y - py) <= 10)
-            {
-                r.Ellipse({mx + static_cast<float>(x - px + 10) * 5 + 2.5f,
-                           my + static_cast<float>(y - py + 10) * 5 + 2.5f},
-                          size,
-                          size,
-                          color);
-            }
-        };
-        for (auto* actor : m_Scene.FindAll<Enemy>())
-        {
-            const auto& enemy = *actor;
-            if (enemy.health > 0.0f)
-            {
-                marker(enemy.X(), enemy.Y(), {0.95f, 0.32f, 0.30f}, enemy.boss ? 4.0f : 2.0f);
-            }
-        }
-        for (auto* actor : m_Scene.FindAll<LegacyNPC>())
-        {
-            const auto& legacy = *actor;
-            marker(legacy.X(), legacy.Y(), {0.55f, 0.82f, 1.0f}, 3);
-        }
-        for (const auto* citizen : m_Scene.FindAll<CitizenActor>())
-        {
-            marker(citizen->X(), citizen->Y(), {0.45f, 0.85f, 0.52f}, 2.5f);
-        }
-        r.Ellipse({mx + 52.5f, my + 52.5f}, 3, 3, gold);
-        r.Text(mx, my + 124, "LOCAL MAP / X-Y", muted);
-        r.Text(mx - 5, my + 140, "SEED " + std::to_string(m_Session.seed), gold);
+        DrawMiniMap(r);
     }
 
     const Actor* target = m_Scene.Get(FindInteraction());
