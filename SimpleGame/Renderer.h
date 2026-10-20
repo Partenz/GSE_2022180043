@@ -5,6 +5,7 @@
 #include <map>
 #include <memory>
 #include "ObjModel.h"
+#include "ArtLibrary.h"
 #include <string>
 #include <utility>
 #include <vector>
@@ -55,7 +56,21 @@ public:
     }
 
     void Flush();
+    void SetTopDownView(bool enabled);
+
+    bool TopDownView() const
+    {
+        return m_TopDownView;
+    }
+
+    void SetPrimitiveHeight(float height)
+    {
+        m_PrimitiveHeight = height;
+    }
+
     void ToggleBatching();
+    bool DrawArtAsset(const ArtDrawRequest& request);
+    void ReloadArtAssets();
     bool DrawObjModel(Point origin,
                       float zoom,
                       float time,
@@ -89,6 +104,7 @@ public:
 private:
 
     using MeshKind = MeshCache::Kind;
+    bool EnsureModelDepth();
 
     struct Instance
     {
@@ -110,6 +126,7 @@ private:
     void BindInstances(size_t firstInstance);
     static Point TransformPoint(const Instance& instance, Point local);
     void Triangle(Point a, Point b, Point c, Color color);
+    void QueueInstance(Instance instance);
     int m_Width;
     int m_Height;
     GLuint m_Program = 0;
@@ -118,11 +135,15 @@ private:
     GLint m_LinearOutput = -1;
     GLint m_ViewportSize = -1;
     GLint m_MeshVertices = -1;
+    GLint m_TopDownUniform = -1;
+    bool m_TopDownView = false;
+    float m_PrimitiveHeight = 0;
     bool m_Batching = true;
     // Owners precede their borrowers so cached GL resources outlive post-processing.
     ShaderLibrary m_Shaders;
     MeshCache m_MeshCache;
     std::unique_ptr<ObjModel> m_ArcadionModel;
+    std::unique_ptr<ArtLibrary> m_ArtLibrary;
     bool m_ObjAttempted = false;
     GLuint m_ObjProgram = 0;
     GLuint m_ModelDepth = 0;

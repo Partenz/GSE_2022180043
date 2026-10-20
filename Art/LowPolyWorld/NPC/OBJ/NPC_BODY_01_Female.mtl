@@ -1,0 +1,35 @@
+newmtl LP_skin
+Kd 0.650000 0.390000 0.230000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_eye
+Kd 0.022000 0.029000 0.035000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_ivory
+Kd 0.890000 0.830000 0.650000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_hair
+Kd 0.130000 0.055000 0.027000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_leather
+Kd 0.200000 0.095000 0.045000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

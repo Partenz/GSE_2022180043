@@ -1,0 +1,14 @@
+newmtl LP_wood_light
+Kd 0.430000 0.250000 0.110000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_steel
+Kd 0.300000 0.390000 0.440000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

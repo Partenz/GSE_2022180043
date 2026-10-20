@@ -1,0 +1,469 @@
+{
+  "assets": [
+    {
+      "asset_id": "NPC_Common",
+      "species_index": null,
+      "gait": "biped",
+      "blend": "NPC/NPC_RiggedParts.blend",
+      "glb": "NPC/NPC_CommonRig.glb",
+      "rig": "RIG_Humanoid_Common",
+      "mesh_names": [
+        "NPC_BODY_00_Male",
+        "NPC_BODY_01_Female",
+        "NPC_HAIR_00_ShortCrop",
+        "NPC_HAIR_01_SidePart",
+        "NPC_HAIR_02_LongStraight",
+        "NPC_HAIR_03_Ponytail",
+        "NPC_HAIR_04_Braided",
+        "NPC_HAIR_05_Bob",
+        "NPC_HAIR_06_Bun",
+        "NPC_HAIR_07_WavyLong",
+        "NPC_UPPER_00_ClothTunic",
+        "NPC_UPPER_01_WorkApron",
+        "NPC_UPPER_02_HunterLeather",
+        "NPC_UPPER_03_ScholarRobe",
+        "NPC_UPPER_04_GuardArmor",
+        "NPC_UPPER_05_NobleCoat",
+        "NPC_UPPER_06_HealerVest",
+        "NPC_LOWER_00_TrousersBoots",
+        "NPC_LOWER_01_SkirtBoots",
+        "NPC_LOWER_02_PlateGreaves",
+        "NPC_LOWER_03_TravelLeggings",
+        "NPC_HEADGEAR_00_IronHelmet",
+        "NPC_HEADGEAR_01_ClothHood",
+        "NPC_HEADGEAR_02_StrawHat",
+        "NPC_HEADGEAR_03_SoftCap",
+        "NPC_HEADGEAR_04_Circlet",
+        "NPC_HEADGEAR_05_BakerCap",
+        "NPC_ACCESSORY_00_Satchel",
+        "NPC_ACCESSORY_01_ToolBelt",
+        "NPC_ACCESSORY_02_HerbPouch",
+        "NPC_ACCESSORY_03_ScrollCase",
+        "NPC_ACCESSORY_04_Quiver",
+        "NPC_ACCESSORY_05_ShortCape",
+        "NPC_ACCESSORY_06_NobleMantle",
+        "NPC_ACCESSORY_07_GuardShield",
+        "NPC_ACCESSORY_08_NeckScarf",
+        "NPC_ACCESSORY_09_Beard",
+        "NPC_ACCESSORY_10_LongBeard",
+        "NPC_ACCESSORY_11_Hammer"
+      ],
+      "triangles": 17728,
+      "bone_count": 20,
+      "animations": [
+        {
+          "action": "Humanoid__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_s": 1.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.48387096774193544,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            21
+          ],
+          "duration_s": 0.6666666666666666,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 1.6973684210526319,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Humanoid__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "display_name_ko": "NPC 공용 리그"
+    },
+    {
+      "asset_id": "Hero_Adventurer",
+      "species_index": null,
+      "gait": "biped",
+      "blend": "Hero/Hero_Adventurer.blend",
+      "glb": "Hero/Hero_Adventurer.glb",
+      "rig": "RIG_Hero_Adventurer",
+      "mesh_names": [
+        "HERO_NPC_BODY_00_Male",
+        "HERO_NPC_HAIR_01_SidePart",
+        "HERO_NPC_UPPER_02_HunterLeather",
+        "HERO_NPC_LOWER_03_TravelLeggings",
+        "HERO_NPC_ACCESSORY_05_ShortCape",
+        "HERO_TravelGear"
+      ],
+      "triangles": 3156,
+      "bone_count": 20,
+      "animations": [
+        {
+          "action": "Hero__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_s": 1.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.48387096774193544,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            21
+          ],
+          "duration_s": 0.6666666666666666,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 1.6973684210526319,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Hero__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "display_name_ko": "남성 모험가"
+    }
+  ]
+}

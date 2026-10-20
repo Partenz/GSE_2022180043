@@ -1,0 +1,27 @@
+{
+  "Arcadion_LowPoly": {
+    "triangles": 14968,
+    "runtime_vertices": 14012,
+    "cpp_loader": "14012 vertices, 14968 triangles",
+    "glb_triangles": 14968,
+    "glb_normals_checked": 14012,
+    "obj_faces": 14968,
+    "invalid_format_rejected": true,
+    "body_only": true,
+    "wing_topology": [
+      {
+        "vertices": 307,
+        "triangles": 549,
+        "boundary_edges": 63,
+        "continuous_disk": true
+      },
+      {
+        "vertices": 308,
+        "triangles": 551,
+        "boundary_edges": 63,
+        "continuous_disk": true
+      }
+    ],
+    "all_checks_passed": true
+  }
+}

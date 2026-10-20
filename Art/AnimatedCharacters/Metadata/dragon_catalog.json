@@ -1,0 +1,263 @@
+{
+  "assets": [
+    {
+      "asset_id": "Arcadion",
+      "display_name": "아르카디온",
+      "species_index": null,
+      "gait": "quadruped_gallop_and_flight",
+      "blend": "Monsters/Arcadion_Rigged.blend",
+      "glb": "Monsters/Arcadion_Rigged.glb",
+      "rig": "RIG_Arcadion",
+      "mesh_names": [
+        "Arcadion_Skinned_LOD0"
+      ],
+      "triangles": 77955,
+      "bone_count": 39,
+      "animations": [
+        {
+          "action": "Arcadion__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 4.086021505376344,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_s": 0.8,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 17.105263157894736,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.1920928955078125e-07
+        },
+        {
+          "action": "Arcadion__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.1920928955078125e-07
+        },
+        {
+          "action": "Arcadion__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.1920928955078125e-07
+        },
+        {
+          "action": "Arcadion__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Fly_Idle",
+          "clip": "Fly_Idle",
+          "frames": [
+            1,
+            41
+          ],
+          "duration_s": 1.3333333333333333,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Takeoff",
+          "clip": "Takeoff",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "Arcadion__Land",
+          "clip": "Land",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "source": "Art/Arcadion/GameReady/Arcadion_GameReady.blend",
+      "hindleg_anatomy": "forward knee / rear hock / separate metatarsus",
+      "display_name_ko": "아르카디온"
+    }
+  ]
+}

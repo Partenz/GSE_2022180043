@@ -1,0 +1,1321 @@
+{
+  "assets": [
+    {
+      "asset_id": "GreyWolf",
+      "species_index": 0,
+      "gait": "quadruped_gallop",
+      "blend": "Monsters/GreyWolf.blend",
+      "glb": "Monsters/GreyWolf.glb",
+      "rig": "RIG_GreyWolf",
+      "mesh_names": [
+        "GreyWolf_Mesh"
+      ],
+      "triangles": 2314,
+      "bone_count": 25,
+      "animations": [
+        {
+          "action": "GreyWolf__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.510752688172043,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_s": 0.8,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 2.138157894736842,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "GreyWolf__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "GreyWolf__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "hindleg_anatomy": "forward knee / rear hock / separate metatarsus",
+      "display_name_ko": "회색늑대"
+    },
+    {
+      "asset_id": "RockBoar",
+      "species_index": 1,
+      "gait": "quadruped_trot",
+      "blend": "Monsters/RockBoar.blend",
+      "glb": "Monsters/RockBoar.glb",
+      "rig": "RIG_RockBoar",
+      "mesh_names": [
+        "RockBoar_Mesh"
+      ],
+      "triangles": 2326,
+      "bone_count": 25,
+      "animations": [
+        {
+          "action": "RockBoar__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RockBoar__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.4823775388291517,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RockBoar__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_s": 0.8,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 2.0193713450292394,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RockBoar__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 7.450580596923828e-09
+        },
+        {
+          "action": "RockBoar__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 7.450580596923828e-09
+        },
+        {
+          "action": "RockBoar__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 7.450580596923828e-09
+        },
+        {
+          "action": "RockBoar__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 7.450580596923828e-09
+        },
+        {
+          "action": "RockBoar__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RockBoar__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RockBoar__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RockBoar__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RockBoar__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RockBoar__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "hindleg_anatomy": "forward knee / rear hock / separate metatarsus",
+      "display_name_ko": "바위멧돼지"
+    },
+    {
+      "asset_id": "SpineWolf",
+      "species_index": 2,
+      "gait": "quadruped_gallop",
+      "blend": "Monsters/SpineWolf.blend",
+      "glb": "Monsters/SpineWolf.glb",
+      "rig": "RIG_SpineWolf",
+      "mesh_names": [
+        "SpineWolf_Mesh"
+      ],
+      "triangles": 2442,
+      "bone_count": 25,
+      "animations": [
+        {
+          "action": "SpineWolf__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.5675029868578255,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_s": 0.8,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 2.375730994152047,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SpineWolf__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "hindleg_anatomy": "forward knee / rear hock / separate metatarsus",
+      "display_name_ko": "가시등 늑대"
+    },
+    {
+      "asset_id": "CliffWyvern",
+      "species_index": 4,
+      "gait": "wyvern_biped",
+      "blend": "Monsters/CliffWyvern.blend",
+      "glb": "Monsters/CliffWyvern.glb",
+      "rig": "RIG_CliffWyvern",
+      "mesh_names": [
+        "CliffWyvern_Mesh"
+      ],
+      "triangles": 2378,
+      "bone_count": 31,
+      "animations": [
+        {
+          "action": "CliffWyvern__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.5958781362007168,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_s": 0.8,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 2.494517543859649,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Fly_Idle",
+          "clip": "Fly_Idle",
+          "frames": [
+            1,
+            41
+          ],
+          "duration_s": 1.3333333333333333,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Takeoff",
+          "clip": "Takeoff",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CliffWyvern__Land",
+          "clip": "Land",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "hindleg_anatomy": "forward knee / rear hock / separate metatarsus",
+      "display_name_ko": "암벽 와이번"
+    },
+    {
+      "asset_id": "RedScaleLizard",
+      "species_index": 5,
+      "gait": "quadruped_trot",
+      "blend": "Monsters/RedScaleLizard.blend",
+      "glb": "Monsters/RedScaleLizard.glb",
+      "rig": "RIG_RedScaleLizard",
+      "mesh_names": [
+        "RedScaleLizard_Mesh"
+      ],
+      "triangles": 2634,
+      "bone_count": 25,
+      "animations": [
+        {
+          "action": "RedScaleLizard__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.3121266427718041,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_s": 0.8,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 1.3066520467836256,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 7.450580596923828e-09
+        },
+        {
+          "action": "RedScaleLizard__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 7.450580596923828e-09
+        },
+        {
+          "action": "RedScaleLizard__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 7.450580596923828e-09
+        },
+        {
+          "action": "RedScaleLizard__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "RedScaleLizard__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "hindleg_anatomy": "forward knee / rear hock / separate metatarsus",
+      "display_name_ko": "붉은비늘 도마뱀"
+    },
+    {
+      "asset_id": "CrystalStag",
+      "species_index": null,
+      "gait": "quadruped_gallop",
+      "blend": "Monsters/CrystalStag.blend",
+      "glb": "Monsters/CrystalStag.glb",
+      "rig": "RIG_CrystalStag",
+      "mesh_names": [
+        "CrystalStag_Mesh"
+      ],
+      "triangles": 2114,
+      "bone_count": 25,
+      "animations": [
+        {
+          "action": "CrystalStag__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.709378733572282,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_s": 0.8,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 2.969663742690058,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "CrystalStag__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "CrystalStag__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "hindleg_anatomy": "forward knee / rear hock / separate metatarsus",
+      "display_name_ko": "수정뿔 사슴"
+    }
+  ]
+}

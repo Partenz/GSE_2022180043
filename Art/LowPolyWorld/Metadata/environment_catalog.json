@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "mesh": "ENV_ERD_House_Timber_A",
+      "region": "Erdin",
+      "kind": "building",
+      "triangles": 428,
+      "obj": "Environment/OBJ/ENV_ERD_House_Timber_A.obj",
+      "glb": "Environment/GLB/ENV_ERD_House_Timber_A.glb"
+    },
+    {
+      "mesh": "ENV_ERD_House_Timber_B",
+      "region": "Erdin",
+      "kind": "building",
+      "triangles": 428,
+      "obj": "Environment/OBJ/ENV_ERD_House_Timber_B.obj",
+      "glb": "Environment/GLB/ENV_ERD_House_Timber_B.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Inn_Lantern",
+      "region": "Erdin",
+      "kind": "building",
+      "triangles": 524,
+      "obj": "Environment/OBJ/ENV_ERD_Inn_Lantern.obj",
+      "glb": "Environment/GLB/ENV_ERD_Inn_Lantern.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Smithy",
+      "region": "Erdin",
+      "kind": "building",
+      "triangles": 464,
+      "obj": "Environment/OBJ/ENV_ERD_Smithy.obj",
+      "glb": "Environment/GLB/ENV_ERD_Smithy.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Herbalist",
+      "region": "Erdin",
+      "kind": "building",
+      "triangles": 548,
+      "obj": "Environment/OBJ/ENV_ERD_Herbalist.obj",
+      "glb": "Environment/GLB/ENV_ERD_Herbalist.glb"
+    },
+    {
+      "mesh": "ENV_VAL_Townhouse",
+      "region": "Valtern",
+      "kind": "building",
+      "triangles": 428,
+      "obj": "Environment/OBJ/ENV_VAL_Townhouse.obj",
+      "glb": "Environment/GLB/ENV_VAL_Townhouse.glb"
+    },
+    {
+      "mesh": "ENV_ERD_BellTower_Intact",
+      "region": "Erdin",
+      "kind": "landmark",
+      "triangles": 260,
+      "obj": "Environment/OBJ/ENV_ERD_BellTower_Intact.obj",
+      "glb": "Environment/GLB/ENV_ERD_BellTower_Intact.glb"
+    },
+    {
+      "mesh": "ENV_ERD_BellTower_Ruined",
+      "region": "Erdin",
+      "kind": "landmark",
+      "triangles": 220,
+      "obj": "Environment/OBJ/ENV_ERD_BellTower_Ruined.obj",
+      "glb": "Environment/GLB/ENV_ERD_BellTower_Ruined.glb"
+    },
+    {
+      "mesh": "ENV_VAL_Wall_4m",
+      "region": "Valtern",
+      "kind": "module",
+      "triangles": 264,
+      "obj": "Environment/OBJ/ENV_VAL_Wall_4m.obj",
+      "glb": "Environment/GLB/ENV_VAL_Wall_4m.glb"
+    },
+    {
+      "mesh": "ENV_VAL_Tower_Square",
+      "region": "Valtern",
+      "kind": "module",
+      "triangles": 192,
+      "obj": "Environment/OBJ/ENV_VAL_Tower_Square.obj",
+      "glb": "Environment/GLB/ENV_VAL_Tower_Square.glb"
+    },
+    {
+      "mesh": "ENV_VAL_Gate_Open",
+      "region": "Valtern",
+      "kind": "module",
+      "triangles": 168,
+      "obj": "Environment/OBJ/ENV_VAL_Gate_Open.obj",
+      "glb": "Environment/GLB/ENV_VAL_Gate_Open.glb"
+    },
+    {
+      "mesh": "ENV_VAL_Keep_Hall",
+      "region": "Valtern",
+      "kind": "building",
+      "triangles": 500,
+      "obj": "Environment/OBJ/ENV_VAL_Keep_Hall.obj",
+      "glb": "Environment/GLB/ENV_VAL_Keep_Hall.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Tree_Oak_A",
+      "region": "Edel",
+      "kind": "tree",
+      "triangles": 440,
+      "obj": "Environment/OBJ/ENV_EDL_Tree_Oak_A.obj",
+      "glb": "Environment/GLB/ENV_EDL_Tree_Oak_A.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Tree_Pine_A",
+      "region": "Edel",
+      "kind": "tree",
+      "triangles": 160,
+      "obj": "Environment/OBJ/ENV_EDL_Tree_Pine_A.obj",
+      "glb": "Environment/GLB/ENV_EDL_Tree_Pine_A.glb"
+    },
+    {
+      "mesh": "ENV_SIL_Tree_Silver_A",
+      "region": "Silverwood",
+      "kind": "tree",
+      "triangles": 440,
+      "obj": "Environment/OBJ/ENV_SIL_Tree_Silver_A.obj",
+      "glb": "Environment/GLB/ENV_SIL_Tree_Silver_A.glb"
+    },
+    {
+      "mesh": "ENV_CRA_Tree_Charred",
+      "region": "Crater",
+      "kind": "tree",
+      "triangles": 72,
+      "obj": "Environment/OBJ/ENV_CRA_Tree_Charred.obj",
+      "glb": "Environment/GLB/ENV_CRA_Tree_Charred.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Bush_Green",
+      "region": "Edel",
+      "kind": "bush",
+      "triangles": 126,
+      "obj": "Environment/OBJ/ENV_EDL_Bush_Green.obj",
+      "glb": "Environment/GLB/ENV_EDL_Bush_Green.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Bush_Harvest",
+      "region": "Edel",
+      "kind": "bush",
+      "triangles": 126,
+      "obj": "Environment/OBJ/ENV_EDL_Bush_Harvest.obj",
+      "glb": "Environment/GLB/ENV_EDL_Bush_Harvest.glb"
+    },
+    {
+      "mesh": "ENV_SIL_Bush_Silver",
+      "region": "Silverwood",
+      "kind": "bush",
+      "triangles": 126,
+      "obj": "Environment/OBJ/ENV_SIL_Bush_Silver.obj",
+      "glb": "Environment/GLB/ENV_SIL_Bush_Silver.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Grass_Clump",
+      "region": "Edel",
+      "kind": "ground_cover",
+      "triangles": 32,
+      "obj": "Environment/OBJ/ENV_EDL_Grass_Clump.obj",
+      "glb": "Environment/GLB/ENV_EDL_Grass_Clump.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Flower_Clump",
+      "region": "Edel",
+      "kind": "ground_cover",
+      "triangles": 140,
+      "obj": "Environment/OBJ/ENV_EDL_Flower_Clump.obj",
+      "glb": "Environment/GLB/ENV_EDL_Flower_Clump.glb"
+    },
+    {
+      "mesh": "ENV_SIL_Grass_Clump",
+      "region": "Silverwood",
+      "kind": "ground_cover",
+      "triangles": 32,
+      "obj": "Environment/OBJ/ENV_SIL_Grass_Clump.obj",
+      "glb": "Environment/GLB/ENV_SIL_Grass_Clump.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Rock_00",
+      "region": "GreyPass",
+      "kind": "rock",
+      "triangles": 42,
+      "obj": "Environment/OBJ/ENV_EDL_Rock_00.obj",
+      "glb": "Environment/GLB/ENV_EDL_Rock_00.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Rock_01",
+      "region": "GreyPass",
+      "kind": "rock",
+      "triangles": 48,
+      "obj": "Environment/OBJ/ENV_EDL_Rock_01.obj",
+      "glb": "Environment/GLB/ENV_EDL_Rock_01.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Rock_02",
+      "region": "GreyPass",
+      "kind": "rock",
+      "triangles": 42,
+      "obj": "Environment/OBJ/ENV_EDL_Rock_02.obj",
+      "glb": "Environment/GLB/ENV_EDL_Rock_02.glb"
+    },
+    {
+      "mesh": "ENV_CRA_Rock_03",
+      "region": "Crater",
+      "kind": "rock",
+      "triangles": 48,
+      "obj": "Environment/OBJ/ENV_CRA_Rock_03.obj",
+      "glb": "Environment/GLB/ENV_CRA_Rock_03.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Log_Fallen",
+      "region": "Edel",
+      "kind": "prop",
+      "triangles": 64,
+      "obj": "Environment/OBJ/ENV_EDL_Log_Fallen.obj",
+      "glb": "Environment/GLB/ENV_EDL_Log_Fallen.glb"
+    },
+    {
+      "mesh": "ENV_EDL_Stump",
+      "region": "Edel",
+      "kind": "prop",
+      "triangles": 64,
+      "obj": "Environment/OBJ/ENV_EDL_Stump.obj",
+      "glb": "Environment/GLB/ENV_EDL_Stump.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Market_Stall",
+      "region": "Erdin",
+      "kind": "prop",
+      "triangles": 384,
+      "obj": "Environment/OBJ/ENV_ERD_Market_Stall.obj",
+      "glb": "Environment/GLB/ENV_ERD_Market_Stall.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Lantern_Post",
+      "region": "Erdin",
+      "kind": "prop",
+      "triangles": 108,
+      "obj": "Environment/OBJ/ENV_ERD_Lantern_Post.obj",
+      "glb": "Environment/GLB/ENV_ERD_Lantern_Post.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Festival_Lantern",
+      "region": "Erdin",
+      "kind": "prop",
+      "triangles": 136,
+      "obj": "Environment/OBJ/ENV_ERD_Festival_Lantern.obj",
+      "glb": "Environment/GLB/ENV_ERD_Festival_Lantern.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Crate",
+      "region": "Erdin",
+      "kind": "prop",
+      "triangles": 48,
+      "obj": "Environment/OBJ/ENV_ERD_Crate.obj",
+      "glb": "Environment/GLB/ENV_ERD_Crate.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Barrel",
+      "region": "Erdin",
+      "kind": "prop",
+      "triangles": 144,
+      "obj": "Environment/OBJ/ENV_ERD_Barrel.obj",
+      "glb": "Environment/GLB/ENV_ERD_Barrel.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Fence_2m",
+      "region": "Erdin",
+      "kind": "module",
+      "triangles": 48,
+      "obj": "Environment/OBJ/ENV_ERD_Fence_2m.obj",
+      "glb": "Environment/GLB/ENV_ERD_Fence_2m.glb"
+    },
+    {
+      "mesh": "ENV_ROAD_Signpost",
+      "region": "Road",
+      "kind": "prop",
+      "triangles": 36,
+      "obj": "Environment/OBJ/ENV_ROAD_Signpost.obj",
+      "glb": "Environment/GLB/ENV_ROAD_Signpost.glb"
+    },
+    {
+      "mesh": "ENV_ERD_Campfire_Unlit",
+      "region": "Erdin",
+      "kind": "prop",
+      "triangles": 300,
+      "obj": "Environment/OBJ/ENV_ERD_Campfire_Unlit.obj",
+      "glb": "Environment/GLB/ENV_ERD_Campfire_Unlit.glb"
+    },
+    {
+      "mesh": "ENV_VAL_Paving_2m",
+      "region": "Valtern",
+      "kind": "module",
+      "triangles": 60,
+      "obj": "Environment/OBJ/ENV_VAL_Paving_2m.obj",
+      "glb": "Environment/GLB/ENV_VAL_Paving_2m.glb"
+    },
+    {
+      "mesh": "ENV_VAL_Banner_Standard",
+      "region": "Valtern",
+      "kind": "prop",
+      "triangles": 60,
+      "obj": "Environment/OBJ/ENV_VAL_Banner_Standard.obj",
+      "glb": "Environment/GLB/ENV_VAL_Banner_Standard.glb"
+    },
+    {
+      "mesh": "ENV_SIL_Primal_Altar",
+      "region": "Sanctuary",
+      "kind": "landmark",
+      "triangles": 180,
+      "obj": "Environment/OBJ/ENV_SIL_Primal_Altar.obj",
+      "glb": "Environment/GLB/ENV_SIL_Primal_Altar.glb"
+    },
+    {
+      "mesh": "ENV_SIL_Spring_Basin",
+      "region": "Silverwood",
+      "kind": "landmark",
+      "triangles": 348,
+      "obj": "Environment/OBJ/ENV_SIL_Spring_Basin.obj",
+      "glb": "Environment/GLB/ENV_SIL_Spring_Basin.glb"
+    },
+    {
+      "mesh": "ENV_SIL_Ruined_Pillar",
+      "region": "Sanctuary",
+      "kind": "module",
+      "triangles": 56,
+      "obj": "Environment/OBJ/ENV_SIL_Ruined_Pillar.obj",
+      "glb": "Environment/GLB/ENV_SIL_Ruined_Pillar.glb"
+    },
+    {
+      "mesh": "ENV_CRA_DragonSpine_Ridge",
+      "region": "Crater",
+      "kind": "rock",
+      "triangles": 120,
+      "obj": "Environment/OBJ/ENV_CRA_DragonSpine_Ridge.obj",
+      "glb": "Environment/GLB/ENV_CRA_DragonSpine_Ridge.glb"
+    }
+  ]
+}

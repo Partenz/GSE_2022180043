@@ -18,10 +18,21 @@ public:
         Count
     };
 
+    struct Vertex
+    {
+        float x;
+        float y;
+
+        operator Point() const
+        {
+            return {x, y};
+        }
+    };
+
     struct Mesh
     {
         // CPU vertices are retained for occlusion queries; GPU vertices never change.
-        std::vector<Point> vertices;
+        std::vector<Vertex> vertices;
         GLint first = 0;
         GLsizei count = 0;
     };

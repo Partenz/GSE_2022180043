@@ -227,4 +227,19 @@
     <ClInclude Include="CityActors.h" />
     <Text Include="..\STORY_IMPLEMENTATION.md" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="ArtAsset.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="NpcLife.h"><Filter>헤더 파일</Filter></ClInclude>
+    <Text Include="..\NPC_DAILY_LIFE.md" />
+    <ClCompile Include="NpcLife.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClInclude Include="ArtLibrary.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClInclude Include="Dependencies\cgltf.h"><Filter>헤더 파일</Filter></ClInclude>
+    <ClCompile Include="ArtAsset.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="ArtAnimation.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <ClCompile Include="ArtLibrary.cpp"><Filter>소스 파일</Filter></ClCompile>
+    <None Include="Shaders\ArtModel.vs"><Filter>소스 파일\Shaders</Filter></None>
+    <None Include="Shaders\ArtModel.fs"><Filter>소스 파일\Shaders</Filter></None>
+    <None Include="..\tools\Prepare-ArtAssets.ps1" />
+    <Text Include="..\ART_ASSET_PIPELINE.md" />
+  </ItemGroup>
 </Project>

@@ -1,0 +1,611 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-20",
+  "package": "AnimatedCharacters",
+  "rig_sets": 13,
+  "npc_skinned_parts": 39,
+  "npc_recipes": 60,
+  "animation_clips": 175,
+  "files": [
+    {
+      "path": "Hero/Hero_Adventurer.blend",
+      "bytes": 628134,
+      "sha256": "25fbf1a72cc8ea0921e886b8616f9618e00cf28c80a73e012ec1b8a7ccba9d2d"
+    },
+    {
+      "path": "Hero/Hero_Adventurer.glb",
+      "bytes": 480672,
+      "sha256": "6539ab0896f32d1d79323896a7fb719f9b570006f37dcc1d23616e47b8ca3497"
+    },
+    {
+      "path": "Metadata/Arcadion_rig.json",
+      "bytes": 45667,
+      "sha256": "91250534d65b6223a7af98268fa91417bdd49a7b8d8245355707702bac6a84eb"
+    },
+    {
+      "path": "Metadata/AshGuardian_rig.json",
+      "bytes": 21331,
+      "sha256": "4fdc32b23ac19a8dfe2724d4405d19fd853c8b38003d2604649ce03573b740b8"
+    },
+    {
+      "path": "Metadata/asset_catalog.json",
+      "bytes": 79080,
+      "sha256": "8366ba9631f1ac2ec3e128a91d2060e8b0e42b58d6d6f83a783042ad40d3e923"
+    },
+    {
+      "path": "Metadata/CliffWyvern_rig.json",
+      "bytes": 31318,
+      "sha256": "c6703e3f13264c4702f2be2f3d69aaa170c3d6cb5acee172d55515ac97cfe176"
+    },
+    {
+      "path": "Metadata/CrystalStag_rig.json",
+      "bytes": 32618,
+      "sha256": "42898dfa37b5a2cbd1dacfd43cb26fae52bb720e9b02affe3d78291c0a825d89"
+    },
+    {
+      "path": "Metadata/dragon_catalog.json",
+      "bytes": 7143,
+      "sha256": "845c58b97d15f5ec8959ce3afebfa0fd93d8df9e20eddc8c390b50236f0325c6"
+    },
+    {
+      "path": "Metadata/FireEater_rig.json",
+      "bytes": 21385,
+      "sha256": "63124f16178e21e936c5b34303337213110f9d9b1d0f6dbc750f389ba2d952b4"
+    },
+    {
+      "path": "Metadata/GreyWolf_rig.json",
+      "bytes": 32789,
+      "sha256": "0f6177ef78e30b4c166ea7addeaa826356d5d52fbd0cf7726cae73348e818003"
+    },
+    {
+      "path": "Metadata/Hero_Adventurer_rig.json",
+      "bytes": 21513,
+      "sha256": "0f4cec4d5bc5983632df043f0bda5654793687a779a3d7c17edfc3d72d42a005"
+    },
+    {
+      "path": "Metadata/humans_catalog.json",
+      "bytes": 12897,
+      "sha256": "88d6a68eb50ab03b6d76582e2f6169e8bc537445ede172d01aa525810024d8ee"
+    },
+    {
+      "path": "Metadata/NPC_Common_rig.json",
+      "bytes": 22667,
+      "sha256": "dfd01b30aa15b79ab26333a06732a16bc04dfb66a329d510ba99324444ddeed1"
+    },
+    {
+      "path": "Metadata/npc_recipes.json",
+      "bytes": 24195,
+      "sha256": "446e5e2574b73a65682b29c50cd923763fe9216683995bd197b6c79a70408e04"
+    },
+    {
+      "path": "Metadata/npc_rigged_part_catalog.json",
+      "bytes": 9618,
+      "sha256": "213c87d5ac73e1e77a179c7766d7fcdbe79f90869026a03b99d7bdb3a7881469"
+    },
+    {
+      "path": "Metadata/other_monsters_catalog.json",
+      "bytes": 22978,
+      "sha256": "0d1661bf6c147bba8f76ec3a7831b7bbf0a00e12f7c38e4e9060c885a17748a6"
+    },
+    {
+      "path": "Metadata/palettes.json",
+      "bytes": 2022,
+      "sha256": "8f53ce8ed65fbbe2e5f511a958fb8391dea63066ce6bd0acaf91f24fd4bbc23f"
+    },
+    {
+      "path": "Metadata/preview_catalog.json",
+      "bytes": 853,
+      "sha256": "f45f54f4f5d03b406efae19008dc8ac32efc5fab3783624ed245bffbabb0957b"
+    },
+    {
+      "path": "Metadata/quadrupeds_catalog.json",
+      "bytes": 35950,
+      "sha256": "5129173b4e940d5977ca4190e7ce92e284d019cf7973a40ae38b0e202de378e1"
+    },
+    {
+      "path": "Metadata/RedScaleLizard_rig.json",
+      "bytes": 32983,
+      "sha256": "5fd3e0c86e4fabd71ec8f37c80b95c81a5ddc44610b45f4f502f62a5fb88ccc3"
+    },
+    {
+      "path": "Metadata/RockBoar_rig.json",
+      "bytes": 32910,
+      "sha256": "54517af45ec0383fb9e8429681faf32772ffc7e11f513117bf8d1861fe515e76"
+    },
+    {
+      "path": "Metadata/SilverEnt_rig.json",
+      "bytes": 21361,
+      "sha256": "2e0cef688b46186ba9e85d6308661f8f83351466cb1a03c6b7b7382ee3255de1"
+    },
+    {
+      "path": "Metadata/SpineWolf_rig.json",
+      "bytes": 32616,
+      "sha256": "c2d9c56243a1d97c1ee83154508cacbc62fb6552bbd8ac35eb0121a3e86af18a"
+    },
+    {
+      "path": "Metadata/validation.json",
+      "bytes": 16694,
+      "sha256": "6d6ac825d7e82c74ed7eded0ff6d9120ec7a3a1c081e5296f5768c4731634ada"
+    },
+    {
+      "path": "Metadata/VineSpider_rig.json",
+      "bytes": 52863,
+      "sha256": "794a9a9129b4acae2d50ff5703e6a9b4ec48a8a199086f1c4cba366b6d68e4db"
+    },
+    {
+      "path": "Monsters/Arcadion_Rigged.blend",
+      "bytes": 5009123,
+      "sha256": "3d5714ff5dffa2073a87af4e45f3ebe90e42568f201cba1dba517fc6cf687abd"
+    },
+    {
+      "path": "Monsters/Arcadion_Rigged.glb",
+      "bytes": 4800376,
+      "sha256": "18029087c75f3c9cd42c1b3f5da6ecc8740b093f8a95827f0cd52f815caa343d"
+    },
+    {
+      "path": "Monsters/AshGuardian.blend",
+      "bytes": 562559,
+      "sha256": "2aedc12d456d752e65e6d3237b25c4d969f66760b4a312b07a348c6fae1090e8"
+    },
+    {
+      "path": "Monsters/AshGuardian.glb",
+      "bytes": 424448,
+      "sha256": "13b8f5ad9478feb8c903c1a7350ef918da12bc0234a51c99e094d66650d78a44"
+    },
+    {
+      "path": "Monsters/CliffWyvern.blend",
+      "bytes": 1098188,
+      "sha256": "b5be6090231b535abc45eb467b87ff3fcb72ac5ce55dc5b7546f3879991e38db"
+    },
+    {
+      "path": "Monsters/CliffWyvern.glb",
+      "bytes": 644732,
+      "sha256": "b377e5653eff855c41df21c945442f94e27b2ccbcdc06379f109fdf484c5d3c9"
+    },
+    {
+      "path": "Monsters/CrystalStag.blend",
+      "bytes": 848283,
+      "sha256": "cbba272fc97de7b8970beb1dfe310cc914ef664d7b006b4d8bfa21ed9fc32f30"
+    },
+    {
+      "path": "Monsters/CrystalStag.glb",
+      "bytes": 547252,
+      "sha256": "bf4d8d1b550449030ac4827d2d811df4aa3fc1501046c784a5bc9dcd91a932d7"
+    },
+    {
+      "path": "Monsters/FireEater.blend",
+      "bytes": 566057,
+      "sha256": "ccadf72f1fd3b0402a46450a6af2ba20cc4d75028577eb13eb2fa430994c6216"
+    },
+    {
+      "path": "Monsters/FireEater.glb",
+      "bytes": 428104,
+      "sha256": "f4e9dc9d94eca50ccad84412df3f738a34c648f266ffeee2875e0abc78b439cf"
+    },
+    {
+      "path": "Monsters/GreyWolf.blend",
+      "bytes": 854755,
+      "sha256": "3bcdfbc02522d34905417abacf347c890dc7f5bd2bae630187c51e85a2e45588"
+    },
+    {
+      "path": "Monsters/GreyWolf.glb",
+      "bytes": 566556,
+      "sha256": "26746e2f37d093790355a931764839e71ef90c3875ed75edd939c4c6bc13ae54"
+    },
+    {
+      "path": "Monsters/RedScaleLizard.blend",
+      "bytes": 896349,
+      "sha256": "6e85a217b846c88e7960459518f6a7d745e6c594dcf82997bb232081e5832b68"
+    },
+    {
+      "path": "Monsters/RedScaleLizard.glb",
+      "bytes": 604584,
+      "sha256": "7a94d185e8e959ba357d769b15e9fdee8d8cd3b09833f68b153c735a58e9dfd3"
+    },
+    {
+      "path": "Monsters/RockBoar.blend",
+      "bytes": 854076,
+      "sha256": "ddd3ed651e79fc0589b217ed916f1d13e8dd757b02382347905fa9b3f6da505b"
+    },
+    {
+      "path": "Monsters/RockBoar.glb",
+      "bytes": 573460,
+      "sha256": "4b052b326b1d90661a48c7a9f63925eb1774f812c6528f159487a091b5341f95"
+    },
+    {
+      "path": "Monsters/SilverEnt.blend",
+      "bytes": 561969,
+      "sha256": "f41c3d4192b23c4a7601f0d7a7e14dd7b21c1cf59b919c1eca89a355c8590b9f"
+    },
+    {
+      "path": "Monsters/SilverEnt.glb",
+      "bytes": 425804,
+      "sha256": "143d383a32b1e955ee09676539462710c816b8b9635c738189fa57bfa1d6e851"
+    },
+    {
+      "path": "Monsters/SpineWolf.blend",
+      "bytes": 873318,
+      "sha256": "6f64bea0b5d945015fbb1f7711bdb32ae92ec42184724ce5ae1b8982731feaa1"
+    },
+    {
+      "path": "Monsters/SpineWolf.glb",
+      "bytes": 579740,
+      "sha256": "f080337ecdb74e83b39f754047e8e78bac3703a5fafeccaad9b4d327f170bf7f"
+    },
+    {
+      "path": "Monsters/VineSpider.blend",
+      "bytes": 975130,
+      "sha256": "00d335d47974fd17f63797f3e75438fbd062f9103100aeec309fb0309f3c4009"
+    },
+    {
+      "path": "Monsters/VineSpider.glb",
+      "bytes": 576748,
+      "sha256": "9fb55904f77285c2a1860dd7403c3b547c3f2ff0df1f5944c374c7c44564e041"
+    },
+    {
+      "path": "NPC/NPC_CommonRig.glb",
+      "bytes": 424400,
+      "sha256": "2775bba34ca2c3ed49f06c8059d6a4bcacb32e0d2293f3155b1b881ef651d46d"
+    },
+    {
+      "path": "NPC/NPC_RiggedParts.blend",
+      "bytes": 838191,
+      "sha256": "48b9950bd3e16fb83563b6e033e3a8802ac7e7bd7be950ef32e4673755afface"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_00_Satchel.glb",
+      "bytes": 11320,
+      "sha256": "972855355474b57feb9b889d4fa66b71cbdef5a097a9db66d9d90c6c8169be1d"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_01_ToolBelt.glb",
+      "bytes": 14436,
+      "sha256": "160b602b92a34275ef4abbc465fa45b545fb1a56062321ba9433d845ff005e22"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_02_HerbPouch.glb",
+      "bytes": 17432,
+      "sha256": "8c7450fbd76157c5ba4c8f96b923c884e62a1d0c5462b8ebf4836e07a6c95e88"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_03_ScrollCase.glb",
+      "bytes": 12508,
+      "sha256": "fa79b64138525ba790a164324792960669d8304a549c919435b6fe9217f2f311"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_04_Quiver.glb",
+      "bytes": 25168,
+      "sha256": "c77df9f75bac77d2a116e04721dd4351dac4059cd7010612cd2e92734ea8e8e2"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_05_ShortCape.glb",
+      "bytes": 7992,
+      "sha256": "bdc55659d7103cbec40b1ac610cc7842dd3f1571463f70b38c4eb503abe63a52"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_06_NobleMantle.glb",
+      "bytes": 14652,
+      "sha256": "0c67e1ce9ec2c300a1e9040408fd41183731dc82f1957e88944e35c33ebcec57"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_07_GuardShield.glb",
+      "bytes": 11620,
+      "sha256": "f30dba55ef0ab4a1af7df4cc745448716c3885cea1fbbe58d9cbe94c324508dd"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_08_NeckScarf.glb",
+      "bytes": 10856,
+      "sha256": "bb1460174fad35513015b4791633d160aa974dad62600c66d17e4a0688567a5c"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_09_Beard.glb",
+      "bytes": 7560,
+      "sha256": "4ce6c465228b5dc548c2aee9edf87a3adaaaf3770435c258dea2c0000d492f63"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_10_LongBeard.glb",
+      "bytes": 7572,
+      "sha256": "f1aff41e18b3f1f75d5502950ab20fadcebd9bab853330d4225eabae095aac1f"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_ACCESSORY_11_Hammer.glb",
+      "bytes": 9968,
+      "sha256": "56750394926f6520e8b77e2cbe3c6b22136d395b616f11509a0e61691fface36"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_BODY_00_Male.glb",
+      "bytes": 56300,
+      "sha256": "ccd4426c7aa285b0b3de51e960bfd17f3d38c8b78aae58064c970c10eb9e15f9"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_BODY_01_Female.glb",
+      "bytes": 56128,
+      "sha256": "1ec6e79f013e52248bcaffac98a1edb311f89ceb3a617b70b6dc0f5a0b44e091"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HAIR_00_ShortCrop.glb",
+      "bytes": 24324,
+      "sha256": "edc54f1e36efb4d457a69c83743e20194c6eb9151382e1d010d463bf22d43119"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HAIR_01_SidePart.glb",
+      "bytes": 24320,
+      "sha256": "bd78f2f1c09078aaf922af0ded7fb9efbd0d03795d7ecbb7a695b566ac04f37f"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HAIR_02_LongStraight.glb",
+      "bytes": 64112,
+      "sha256": "519e2a409346818c19bd315744e4857d4296923365d644df6d82b9c6e60194f3"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HAIR_03_Ponytail.glb",
+      "bytes": 27540,
+      "sha256": "8e92f13ffc349e01b4cb348f8f37178616b0e60d0c496cafa8a2e44eff212f30"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HAIR_04_Braided.glb",
+      "bytes": 86440,
+      "sha256": "c91b570282cd17185318fb4cf43e1826f3f58fa0988d748cb459011d95ed6082"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HAIR_05_Bob.glb",
+      "bytes": 64084,
+      "sha256": "a43266fd10d06ecbc74e42dc1b4d3f94bbf98c9ae1fffe49b5d0171d3d4774e1"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HAIR_06_Bun.glb",
+      "bytes": 20392,
+      "sha256": "eef6e2930ab9a53bf9847463977c543071dcae126c5b05ccfb80fa031fe0075f"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HAIR_07_WavyLong.glb",
+      "bytes": 64100,
+      "sha256": "3163830d3185875d6e252482306befd5b21f59b4cf73bae145264865c2473903"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HEADGEAR_00_IronHelmet.glb",
+      "bytes": 17820,
+      "sha256": "d571873235299dea2854af14daa57f0d2b81baf3305881ef45c45cd10b384344"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HEADGEAR_01_ClothHood.glb",
+      "bytes": 18128,
+      "sha256": "2075c56f210b8352f349a14d671733e5ae58d7e5988419a23f9319c3ec9e2234"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HEADGEAR_02_StrawHat.glb",
+      "bytes": 17052,
+      "sha256": "02a215873b33340dd45f9ce427b2d6e728a54d9d133ac0f0dc742c163f8e1a48"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HEADGEAR_03_SoftCap.glb",
+      "bytes": 15840,
+      "sha256": "e99e0f610bd81944bbcb6c152a2c497ee0689fce6947746f9f833fd524171fe2"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HEADGEAR_04_Circlet.glb",
+      "bytes": 14148,
+      "sha256": "e0cd01ac5e1174c72d499a1b1669fd96a99e95e72df0bae79686a85baff3abe0"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_HEADGEAR_05_BakerCap.glb",
+      "bytes": 30612,
+      "sha256": "e0e807541620d241697f159f588edb32d15a84be8ae407865d5cb8cb054c61b8"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_LOWER_00_TrousersBoots.glb",
+      "bytes": 51364,
+      "sha256": "4f6a85e7de2f9ee2db8ab04021bf51ebd5c02f6dc0d9fc26e705dc73832a4f5f"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_LOWER_01_SkirtBoots.glb",
+      "bytes": 63060,
+      "sha256": "451ef9b9689dfd0649bd8863623061938dfdd16fcdfbea048fa599aa60c27813"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_LOWER_02_PlateGreaves.glb",
+      "bytes": 58868,
+      "sha256": "3614b837f3bf18d2af5a4521c56d62f954a07b53a87bb0689bdd983b6e00f1fd"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_LOWER_03_TravelLeggings.glb",
+      "bytes": 59504,
+      "sha256": "b45b6c0aa9e71923a357dd756260c11d3ca17ab3912333f6d78d41727978f226"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_UPPER_00_ClothTunic.glb",
+      "bytes": 68900,
+      "sha256": "f520e963cb3c79d71d05778bac7af3463ca2142247d7b0608e1dd1162bc8ef54"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_UPPER_01_WorkApron.glb",
+      "bytes": 78348,
+      "sha256": "e2fc6f5f1ddbbfe8cb77b1e1e1b656f50dd5877f1e16a794477a21616d24f2cc"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_UPPER_02_HunterLeather.glb",
+      "bytes": 75688,
+      "sha256": "cd21b7242e0e8832f608bbeaacea11fd8e668d09dcb5ef18eccc0c73859a4459"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_UPPER_03_ScholarRobe.glb",
+      "bytes": 72668,
+      "sha256": "4a79ed898204f36ffc1de6adeb830023cd7e065d26edf9800e70c74260e0ed62"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_UPPER_04_GuardArmor.glb",
+      "bytes": 98620,
+      "sha256": "31e726ed150d7ec331614986719e2ae24c0819a4156ba81050071081f4e96ad3"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_UPPER_05_NobleCoat.glb",
+      "bytes": 88956,
+      "sha256": "58d6472aaec78d4218c4533a8b5f310e9f5cc112ff640561e2c514a2991a4d21"
+    },
+    {
+      "path": "NPC/Parts_GLB/NPC_UPPER_06_HealerVest.glb",
+      "bytes": 74732,
+      "sha256": "69cd613dad068230834d186f22eb32c810195218be4b3c010fbdd14eb6c3be17"
+    },
+    {
+      "path": "Previews/Arcadion.png",
+      "bytes": 997025,
+      "sha256": "0ad7592ee09c30d31e047970d82dfc66991fd8990fd44a7d75f03ad5aaeb489a"
+    },
+    {
+      "path": "Previews/Arcadion_Walk_Phases.png",
+      "bytes": 1265794,
+      "sha256": "1f79ae4edd6a364ad1e197dad97d931377360b46de2ec57aedc74f958a137276"
+    },
+    {
+      "path": "Previews/AshGuardian.png",
+      "bytes": 1051279,
+      "sha256": "261228cfd0536f6d53acf8c2044fb47ac21ab96d5d08311260343a2c938918a1"
+    },
+    {
+      "path": "Previews/CliffWyvern.png",
+      "bytes": 970216,
+      "sha256": "470baefd2ea864434d91ef764b727177a11f6011c1c0367b4aa5700e74c79218"
+    },
+    {
+      "path": "Previews/CliffWyvern_Run_Phases.png",
+      "bytes": 1258491,
+      "sha256": "beba584a2387a729f4e3cc58662a033830fe4d5e8210d981cafa090fb09e5ec2"
+    },
+    {
+      "path": "Previews/CliffWyvern_Walk.gif",
+      "bytes": 590573,
+      "sha256": "bdeff5db1340ca0782b3c2013a11a7d4a3203c9d7dfc9b261964dd5ba94cbab8"
+    },
+    {
+      "path": "Previews/CliffWyvern_Walk_Phases.png",
+      "bytes": 1256380,
+      "sha256": "806b3df7cd38d6ce58f1205eaaa84a5142cf092ded4c71d84c4f69592113e7a9"
+    },
+    {
+      "path": "Previews/CrystalStag.png",
+      "bytes": 991659,
+      "sha256": "0e00fd5759d305b9d0f8e90d0404e2ee52460556f6c0d64bc595387e2e650ea8"
+    },
+    {
+      "path": "Previews/CrystalStag_Hindleg_Side.png",
+      "bytes": 909780,
+      "sha256": "e607a0b692d53235e416bbf75ddd95c2806228235a79611cbadae4ce70b9ec57"
+    },
+    {
+      "path": "Previews/FireEater.png",
+      "bytes": 1052540,
+      "sha256": "18b98fc6c7bf8a2a6e901a075f98e56071a3ea2e17137c71ac5dd2b6284243da"
+    },
+    {
+      "path": "Previews/GreyWolf.png",
+      "bytes": 973068,
+      "sha256": "7015818e756d0c5f2750ea5b41ae087b05736a31d0242da1c9faec2d3377ae9f"
+    },
+    {
+      "path": "Previews/GreyWolf_Hindleg_Side.png",
+      "bytes": 882666,
+      "sha256": "ef3fc9db185d9d19af7b32887c2f63e099dfc8693a4185920d091832f63d390e"
+    },
+    {
+      "path": "Previews/GreyWolf_Run.gif",
+      "bytes": 612924,
+      "sha256": "e66299c505e6105646fa5cc02fbad8ad8aac0df7f6f4aa52af15c5b6d9fc6970"
+    },
+    {
+      "path": "Previews/GreyWolf_Run_Phases.png",
+      "bytes": 1254437,
+      "sha256": "592e7d5f0a5556927d2808e0f69dffc660d998de94029aba1c1515bd476dfca1"
+    },
+    {
+      "path": "Previews/GreyWolf_Walk.gif",
+      "bytes": 622849,
+      "sha256": "1238385c31ae420a9f5cf147cebeb1d1e3abe75b8f34aad59ff4139aab7387be"
+    },
+    {
+      "path": "Previews/GreyWolf_Walk_Phases.png",
+      "bytes": 1258608,
+      "sha256": "1abfe8a1a883e7a96342693519124bb77b2a8151884f68ba5b8fedd0b03c7fda"
+    },
+    {
+      "path": "Previews/Hero_Adventurer.png",
+      "bytes": 1054658,
+      "sha256": "02b1c588d62e1bf69ed87cc6ddaac031ccc203aed4643b38a72e50e0477d499f"
+    },
+    {
+      "path": "Previews/Hero_Adventurer_Jump_Phases.png",
+      "bytes": 1390837,
+      "sha256": "3b64f45c9377d112e8cc8da8a158806b3e8134b510b20389d503fe5411d37209"
+    },
+    {
+      "path": "Previews/Hero_Adventurer_Run.gif",
+      "bytes": 963441,
+      "sha256": "d18cb2eb76e74bfb5d19e08e14ef93e6f7919b9131941270b9f7dc240013b216"
+    },
+    {
+      "path": "Previews/Hero_Adventurer_Run_Phases.png",
+      "bytes": 1386939,
+      "sha256": "49b1626ebf5dd2eb22f0cb6e21a184882c70fe81cf1fbf007a92ba0cfee678ac"
+    },
+    {
+      "path": "Previews/Hero_Adventurer_Turn_L90_Phases.png",
+      "bytes": 1377459,
+      "sha256": "3c09d20c8c7d728acad21bf9f49cd1d6bc1697933fb00e3873a3d35b9908bbef"
+    },
+    {
+      "path": "Previews/NPC_Common.png",
+      "bytes": 1029862,
+      "sha256": "686f40956707ed531c8ca3e35f11afc8225900c021f604886cd91cfec30f729d"
+    },
+    {
+      "path": "Previews/RedScaleLizard.png",
+      "bytes": 964799,
+      "sha256": "c3ba5c0a5d91e1ee62d2b247af2fe841bb036d3da645d2b9b06f25f502236990"
+    },
+    {
+      "path": "Previews/RockBoar.png",
+      "bytes": 978517,
+      "sha256": "1ea3907ee4a6edd1b8f8eb48676a6154ca00ad8da64437969648f3c172dc06b2"
+    },
+    {
+      "path": "Previews/RockBoar_Hindleg_Side.png",
+      "bytes": 873680,
+      "sha256": "d3cc8da78bad70292fa39dfbdcaf766d01ad7ad7d0e4c93c8bca9b4a38797a8b"
+    },
+    {
+      "path": "Previews/SilverEnt.png",
+      "bytes": 1019761,
+      "sha256": "7a1ccef3fbad0c735b5ac2fa6b41a98eae02003dadbb40963f4d936316d23cfb"
+    },
+    {
+      "path": "Previews/SpineWolf.png",
+      "bytes": 980087,
+      "sha256": "26e8e65be227401238d9cca87b444ab7fbceee917677284f7902565dc84de329"
+    },
+    {
+      "path": "Previews/SpineWolf_Hindleg_Side.png",
+      "bytes": 894543,
+      "sha256": "8d7db41647a93a3a3d0a2bf9ae6d9a8dda772f210ac3b313765522667c925713"
+    },
+    {
+      "path": "Previews/VineSpider.png",
+      "bytes": 1041093,
+      "sha256": "a3052fa4c53d4d8d16edd13590688d9a2871bd5f261664f7affb6e1aa6ba1e59"
+    },
+    {
+      "path": "Previews/VineSpider_Walk.gif",
+      "bytes": 849624,
+      "sha256": "e95a1b7e28f20db87177fb25d7849f0d158fdaa167e39ee6aefedadaa6558399"
+    },
+    {
+      "path": "Previews/VineSpider_Walk_Phases.png",
+      "bytes": 1355409,
+      "sha256": "7e606e60a50803dd6a3569fb02d18412399b589a5025f84f940e23cbe1d9c464"
+    },
+    {
+      "path": "README.md",
+      "bytes": 11991,
+      "sha256": "da3a1e1715849b5ca7a18d23074c6a613fd0519bf200d46fdae84801b5eda87c"
+    }
+  ]
+}

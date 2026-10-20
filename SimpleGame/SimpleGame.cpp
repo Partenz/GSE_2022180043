@@ -185,6 +185,9 @@ namespace
         case GLUT_KEY_F7:
             renderer->ToggleBatching();
             break;
+        case GLUT_KEY_F8:
+            renderer->ReloadArtAssets();
+            break;
         case GLUT_KEY_F9:
             world.SaveGame();
             break;
@@ -284,7 +287,8 @@ int main(int argc, char** argv)
         << "V: attack range | Enter: next life after death | Combat pauses during dialogue\n"
         << "F1: post FX | F2: bloom | F3: vignette | F4: edge blur | F5: HDR tone map\n"
         << "F6: reset FX | [ / ]: exposure | HUD is not post-processed\n"
-        << "F7: unified batching / adjacent reference | Detailed CSV and events: exe/Logs\n"
+        << "F7: unified batching / adjacent reference | F8: reload Art asset catalog/cache\n"
+        << "Detailed CSV and events: exe/Logs\n"
         << "Auto-resume from Saves/autosave.gse | F9: save | Autosave: 30s, checkpoints and exit\n"
         << "F10: new world (previous saves archived in Saves/Archives)\n"
         << "Inherited NPCs and world progress persist. No AI service is connected.\n"

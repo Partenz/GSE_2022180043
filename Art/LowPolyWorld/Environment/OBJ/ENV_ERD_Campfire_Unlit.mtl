@@ -1,0 +1,14 @@
+newmtl LP_stone
+Kd 0.380000 0.410000 0.380000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_char
+Kd 0.090000 0.065000 0.045000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

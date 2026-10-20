@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-20",
+  "parts": {
+    "NPC_HAIR_02_LongStraight": {
+      "triangles": 442
+    },
+    "NPC_HAIR_04_Braided": {
+      "triangles": 646
+    },
+    "NPC_HAIR_05_Bob": {
+      "triangles": 442
+    },
+    "NPC_HAIR_07_WavyLong": {
+      "triangles": 442
+    }
+  },
+  "changes": [
+    "Removed rectangular rear slabs",
+    "Curved skull-following back volume",
+    "Tapered nape and varied strand ends",
+    "Gathered braid at nape"
+  ],
+  "part_ids_unchanged": true,
+  "npc_recipes_unchanged": true
+}

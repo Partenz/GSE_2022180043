@@ -1,0 +1,21 @@
+newmtl LP_cloth
+Kd 0.190000 0.300000 0.250000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_leather
+Kd 0.200000 0.095000 0.045000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_dark
+Kd 0.065000 0.085000 0.090000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

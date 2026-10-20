@@ -50,6 +50,17 @@ bool World::SaveGame(const char* reason)
         data.village = m_Village;
         data.village.citizens.clear();
         data.coins = m_Coins;
+        data.capitalTreasury = m_CapitalTreasury;
+        for (const auto* npc : m_Scene.FindAll<NPCActor>())
+        {
+            if (npc->life.enabled)
+            {
+                auto saved = npc->life.state;
+                saved.x = npc->X();
+                saved.y = npc->Y();
+                data.residentLives.push_back(std::move(saved));
+            }
+        }
         for (const auto* citizen : m_Scene.FindAll<CitizenActor>())
         {
             data.village.citizens.push_back(citizen->state);
@@ -109,7 +120,10 @@ bool World::SaveGame(const char* reason)
                 data, storyCheckpoint ? false : m_PrimarySaveValid, error, storyCheckpoint))
         {
             RenderProfiler::Event("save failed=" + error + " trigger=" + reason);
-            Notify(L"저장하지 못했습니다. 저장 폴더와 여유 공간을 확인해 주세요.");
+            Notify(error.find("invalid") == 0
+                       ? L"저장 데이터 검증에 실패했습니다. 콘솔의 save failed 로그를 확인해 "
+                         L"주세요. 기존 저장은 유지합니다."
+                       : L"저장하지 못했습니다. 저장 폴더와 여유 공간을 확인해 주세요.");
             return false;
         }
         if (!storyCheckpoint)
@@ -261,6 +275,31 @@ try
     m_StoryCheckpointRequested = data.formatVersion < 3;
     m_Village = data.village;
     m_Coins = data.coins;
+    m_CapitalTreasury = data.capitalTreasury;
+    for (auto* npc : m_Scene.FindAll<NPCActor>())
+    {
+        if (!npc->life.enabled)
+        {
+            continue;
+        }
+        npc->life.Configure(*npc);
+        for (const auto& saved : data.residentLives)
+        {
+            if (saved.key != npc->appearanceId)
+            {
+                continue;
+            }
+            auto restored = saved;
+            if (!Walkable(restored.x, restored.y))
+            {
+                restored.x = npc->homeNumber ? npc->residence.x + 0.5 : LevelOne::CapitalX;
+                restored.y = npc->homeNumber ? npc->residence.y + 1.8 : LevelOne::CapitalY - 4;
+                RenderProfiler::Event("npc load_relocation key=" + restored.key);
+            }
+            npc->life.Restore(*npc, restored);
+            break;
+        }
+    }
     m_VillageLogTimer = 0;
     m_VillageCpuTotal = 0;
     m_VillageCpuMax = 0;

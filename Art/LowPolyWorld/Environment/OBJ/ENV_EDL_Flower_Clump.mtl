@@ -1,0 +1,14 @@
+newmtl LP_grass
+Kd 0.250000 0.370000 0.120000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_flower
+Kd 0.540000 0.360000 0.570000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

@@ -12,6 +12,7 @@ uniform float u_Zoom;
 uniform int u_Quest;
 uniform bool u_Flying;
 uniform bool u_Dead;
+uniform bool u_TopDown;
 out vec3 v_Normal;
 out vec3 v_Color;
 out vec3 v_Emission;
@@ -27,10 +28,11 @@ void main()
     normal.y-=sign(p.y)*weight*bend*normal.z;
     if(u_Dead) { p.z*=0.23; normal.z/=0.23; }
     float lift=u_Flying && !u_Dead ? 80.0+4.0*sin(u_Time*2.0) : 0.0;
-    vec2 local=vec2((p.x-p.y)*0.82,(p.x+p.y)*0.35-p.z)*u_Scale;
-    vec2 pixel=u_Origin+local-vec2(0.0,lift*u_Zoom);
+    vec2 local=(u_TopDown ? p.xy : vec2((p.x-p.y)*0.82,(p.x+p.y)*0.35-p.z))*u_Scale;
+    vec2 pixel=u_Origin+local-vec2(0.0,u_TopDown ? 0.0 : lift*u_Zoom);
     vec2 clip=pixel*2.0/u_Viewport-1.0;
-    float depth=clamp(-dot(p,vec3(1.0,1.0,0.7))*u_DepthScale,-0.95,0.95);
+    float depth=u_TopDown ? -clamp((p.z*u_Scale/u_Zoom+lift)/2048.0,-0.95,0.95)
+                         : clamp(-dot(p,vec3(1.0,1.0,0.7))*u_DepthScale,-0.95,0.95);
     gl_Position=vec4(clip.x,-clip.y,depth,1.0);
     v_Normal=normalize(normal);
     v_Color=u_Quest>=38 ? mix(a_Color,vec3(0.60,0.56,0.45),0.85) : a_Color;

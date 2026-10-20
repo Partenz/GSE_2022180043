@@ -18,7 +18,7 @@ namespace
     static_assert(sizeof(int) == 4 && sizeof(float) == 4 && sizeof(double) == 8 &&
                       sizeof(wchar_t) == 2,
                   "Save format v1 targets Windows scalar widths");
-    constexpr std::uint32_t Version = 3; // v1 payload prefix retained for migration.
+    constexpr std::uint32_t Version = 4; // v1-v3 payload prefixes retained for migration.
     constexpr size_t MaxBytes = 64 * 1024 * 1024;
     constexpr std::uint32_t MaxItems = 100000;
 
@@ -212,7 +212,7 @@ namespace
                r.healing >= 0;
     }
 
-    bool Validate(const SaveGameData& d)
+    bool Validate(const SaveGameData& d, std::string* error = nullptr)
     {
         const auto& p = d.player;
         if (d.generation < 1 || p.level < 1 || p.level > 20 || p.weaponRank < 0 ||
@@ -304,13 +304,48 @@ namespace
         std::set<int> slots;
         for (const auto& npc : village.citizens)
         {
+            if (!Position(npc.x, npc.y) || std::abs(npc.x) > LevelOne::CitizenNavigationExtent ||
+                std::abs(npc.y) > LevelOne::CitizenNavigationExtent)
+            {
+                if (error)
+                {
+                    *error = "invalid_citizen_position_slot=" + std::to_string(npc.slot) +
+                             "_x=" + std::to_string(npc.x) + "_y=" + std::to_string(npc.y);
+                }
+                return false;
+            }
             if (npc.slot < 0 || npc.slot >= 5 || !slots.insert(npc.slot).second ||
                 npc.profession != (npc.slot == 4 ? 0 : npc.slot) || npc.goal < 0 || npc.goal > 2 ||
-                npc.action < 0 || npc.action > 3 || !Position(npc.x, npc.y) ||
-                std::abs(npc.x) > 24 || std::abs(npc.y) > 24 || npc.health <= 0 ||
-                npc.health > npc.maxHealth || npc.maxHealth < 100 || npc.maxHealth > 200 ||
-                npc.work < 0 || npc.work > 100000000 || npc.coins < 0 || npc.coins > 100000000 ||
-                npc.goods < 0 || npc.goods > 4 || npc.insight < 0 || npc.insight > 100000)
+                npc.action < 0 || npc.action > 3 || npc.health <= 0 || npc.health > npc.maxHealth ||
+                npc.maxHealth < 100 || npc.maxHealth > 200 || npc.work < 0 ||
+                npc.work > 100000000 || npc.coins < 0 || npc.coins > 100000000 || npc.goods < 0 ||
+                npc.goods > 4 || npc.insight < 0 || npc.insight > 100000)
+            {
+                return false;
+            }
+        }
+        if (d.capitalTreasury < 0 || d.capitalTreasury > 100000000 || d.residentLives.size() > 60)
+        {
+            return false;
+        }
+        std::set<std::string> residents;
+        for (const auto& npc : d.residentLives)
+        {
+            const bool capital = npc.key.rfind("valtern_", 0) == 0;
+            const std::string prefix = capital ? "valtern_" : "erdin_";
+            const double cx = capital ? LevelOne::CapitalX : 0;
+            const double cy = capital ? LevelOne::CapitalY : 0;
+            if (npc.key.size() != prefix.size() + 2 || npc.key.rfind(prefix, 0) != 0 ||
+                npc.key[prefix.size()] < '0' || npc.key[prefix.size()] > '2' ||
+                npc.key.back() < '0' || npc.key.back() > '9' || !residents.insert(npc.key).second ||
+                !Position(npc.x, npc.y) ||
+                std::abs(npc.x - cx) > LevelOne::CitizenNavigationExtent ||
+                std::abs(npc.y - cy) > LevelOne::CitizenNavigationExtent || npc.activity < 0 ||
+                npc.activity > 4 || npc.progress < 0 || npc.progress > 100 || npc.health < 0 ||
+                npc.health > 100 || npc.energy < 0 || npc.energy > 100 || npc.coins < 0 ||
+                npc.coins > 1000000 || npc.goods < 0 || npc.goods > 24 || npc.insight < 0 ||
+                npc.insight > 1000000 || npc.cycles < 0 || npc.cycles > 1000000 || npc.trades < 0 ||
+                npc.trades > 1000000 || npc.materials < 0 || npc.materials > 8)
             {
                 return false;
             }
@@ -378,9 +413,14 @@ bool SaveGame::Read(const std::filesystem::path& path, SaveGameData& data, std::
         }
         archive(candidate.story);
     }
-    if (!archive.Good() || !Validate(candidate) || !candidate.story.Valid())
+    if (header[1] >= 4)
     {
-        error = "invalid_state";
+        archive(candidate.residentLives, candidate.capitalTreasury);
+    }
+    std::string validationError;
+    if (!archive.Good() || !Validate(candidate, &validationError) || !candidate.story.Valid())
+    {
+        error = validationError.empty() ? "invalid_state" : validationError;
         return false;
     }
     data = std::move(candidate);
@@ -410,9 +450,11 @@ bool SaveGame::Write(SaveGameData& data,
         archive(enemy.species);
     }
     archive(data.story);
-    if (!archive.Good() || !Validate(data) || !data.story.Valid())
+    archive(data.residentLives, data.capitalTreasury);
+    std::string validationError;
+    if (!archive.Good() || !Validate(data, &validationError) || !data.story.Valid())
     {
-        error = "invalid_or_oversized_state";
+        error = validationError.empty() ? "invalid_or_oversized_state" : validationError;
         return false;
     }
     const auto target = storyCheckpoint ? Path().parent_path() / L"story_checkpoint.gse" : Path();

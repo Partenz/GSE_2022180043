@@ -3,6 +3,7 @@
 #include "LevelOne.h"
 #include "VillageState.h"
 #include "Story.h"
+#include "NpcLife.h"
 #include <cstdint>
 #include <filesystem>
 #include <string>
@@ -107,7 +108,9 @@ struct SaveGameData
     std::vector<SavedLegacy> legacies;
     VillageState village;
     StoryState story;
-    std::uint32_t formatVersion = 3; // Read metadata, not serialized in the payload.
+    std::uint32_t formatVersion = 4; // Read metadata, not serialized in the payload.
+    std::vector<NpcLifeState> residentLives;
+    int capitalTreasury = 120;
     int coins = 20;
 
     template <class A> void Serialize(A& a)

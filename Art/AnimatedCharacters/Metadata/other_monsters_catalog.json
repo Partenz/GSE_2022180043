@@ -1,0 +1,848 @@
+{
+  "assets": [
+    {
+      "asset_id": "VineSpider",
+      "species_index": 3,
+      "gait": "eight_leg_alternating_tetrapod",
+      "blend": "Monsters/VineSpider.blend",
+      "glb": "Monsters/VineSpider.glb",
+      "rig": "RIG_VineSpider",
+      "mesh_names": [
+        "VineSpider_Mesh"
+      ],
+      "triangles": 1562,
+      "bone_count": 30,
+      "animations": [
+        {
+          "action": "VineSpider__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.43413978494623656,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            25
+          ],
+          "duration_s": 0.8,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 1.8174342105263155,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 3.725290298461914e-09
+        },
+        {
+          "action": "VineSpider__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 3.725290298461914e-09
+        },
+        {
+          "action": "VineSpider__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 3.725290298461914e-09
+        },
+        {
+          "action": "VineSpider__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "VineSpider__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "display_name_ko": "덩굴거미"
+    },
+    {
+      "asset_id": "FireEater",
+      "species_index": 6,
+      "gait": "biped",
+      "blend": "Monsters/FireEater.blend",
+      "glb": "Monsters/FireEater.glb",
+      "rig": "RIG_FireEater",
+      "mesh_names": [
+        "FireEater_Mesh"
+      ],
+      "triangles": 1680,
+      "bone_count": 20,
+      "animations": [
+        {
+          "action": "FireEater__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "FireEater__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_s": 1.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.653225806451613,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "FireEater__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            21
+          ],
+          "duration_s": 0.6666666666666666,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 2.291447368421053,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "FireEater__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "FireEater__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "FireEater__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "FireEater__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "FireEater__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "FireEater__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "FireEater__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "FireEater__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "FireEater__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "FireEater__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "display_name_ko": "화염 포식자"
+    },
+    {
+      "asset_id": "AshGuardian",
+      "species_index": null,
+      "gait": "biped",
+      "blend": "Monsters/AshGuardian.blend",
+      "glb": "Monsters/AshGuardian.glb",
+      "rig": "RIG_AshGuardian",
+      "mesh_names": [
+        "AshGuardian_Mesh"
+      ],
+      "triangles": 1644,
+      "bone_count": 20,
+      "animations": [
+        {
+          "action": "AshGuardian__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_s": 1.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.7258064516129031,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            21
+          ],
+          "duration_s": 0.6666666666666666,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 2.546052631578948,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "AshGuardian__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "AshGuardian__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "display_name_ko": "잿빛 수호자"
+    },
+    {
+      "asset_id": "SilverEnt",
+      "species_index": null,
+      "gait": "biped",
+      "blend": "Monsters/SilverEnt.blend",
+      "glb": "Monsters/SilverEnt.glb",
+      "rig": "RIG_SilverEnt",
+      "mesh_names": [
+        "SilverEnt_Mesh"
+      ],
+      "triangles": 1684,
+      "bone_count": 20,
+      "animations": [
+        {
+          "action": "SilverEnt__Idle",
+          "clip": "Idle",
+          "frames": [
+            1,
+            61
+          ],
+          "duration_s": 2.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Walk",
+          "clip": "Walk",
+          "frames": [
+            1,
+            31
+          ],
+          "duration_s": 1.0,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0.7983870967741935,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Run",
+          "clip": "Run",
+          "frames": [
+            1,
+            21
+          ],
+          "duration_s": 0.6666666666666666,
+          "loop": true,
+          "fps": 30,
+          "root_motion": "in_place",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 2.800657894736842,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Turn_R45",
+          "clip": "Turn_R45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "SilverEnt__Turn_L45",
+          "clip": "Turn_L45",
+          "frames": [
+            1,
+            23
+          ],
+          "duration_s": 0.7333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 45.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "SilverEnt__Turn_R90",
+          "clip": "Turn_R90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Turn_L90",
+          "clip": "Turn_L90",
+          "frames": [
+            1,
+            27
+          ],
+          "duration_s": 0.8666666666666667,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 90.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 1.4901161193847656e-08
+        },
+        {
+          "action": "SilverEnt__Turn_R180",
+          "clip": "Turn_R180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": -180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Turn_L180",
+          "clip": "Turn_L180",
+          "frames": [
+            1,
+            35
+          ],
+          "duration_s": 1.1333333333333333,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "yaw",
+          "turn_degrees": 180.0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Jump",
+          "clip": "Jump",
+          "frames": [
+            1,
+            37
+          ],
+          "duration_s": 1.2,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Jump_Start",
+          "clip": "Jump_Start",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Jump_Air",
+          "clip": "Jump_Air",
+          "frames": [
+            1,
+            19
+          ],
+          "duration_s": 0.6,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        },
+        {
+          "action": "SilverEnt__Jump_Land",
+          "clip": "Jump_Land",
+          "frames": [
+            1,
+            10
+          ],
+          "duration_s": 0.3,
+          "loop": false,
+          "fps": 30,
+          "root_motion": "vertical",
+          "turn_degrees": 0,
+          "nominal_speed_m_s": 0,
+          "max_stance_target_height_error_m": 0
+        }
+      ],
+      "display_name_ko": "은빛 수호목"
+    }
+  ]
+}

@@ -310,7 +310,8 @@ void ObjModel::Draw(GLuint program,
                     int height,
                     bool linearOutput,
                     Point playerFeet,
-                    bool fadePlayer)
+                    bool fadePlayer,
+                    bool topDown)
 {
     glUseProgram(program);
     if (m_UniformProgram != program)
@@ -327,7 +328,8 @@ void ObjModel::Draw(GLuint program,
                                "u_LinearOutput",
                                "u_FadePlayer",
                                "u_PlayerRect",
-                               "u_Zoom"};
+                               "u_Zoom",
+                               "u_TopDown"};
         for (size_t index = 0; index < m_Uniforms.size(); ++index)
         {
             m_Uniforms[index] = glGetUniformLocation(program, names[index]);
@@ -335,6 +337,7 @@ void ObjModel::Draw(GLuint program,
         m_UniformProgram = program;
     }
     glUniform1f(m_Uniforms[12], zoom);
+    glUniform1i(m_Uniforms[13], topDown);
     glUniform2f(m_Uniforms[0], static_cast<float>(width), static_cast<float>(height));
     glUniform2f(m_Uniforms[1], origin.x, origin.y);
     glUniform1f(m_Uniforms[2], m_Scale * zoom);

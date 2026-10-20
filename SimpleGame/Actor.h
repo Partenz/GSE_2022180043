@@ -105,6 +105,11 @@ public:
         return L"E / 대화";
     }
 
+    virtual Position2D InteractionPosition() const
+    {
+        return WorldPosition();
+    }
+
     virtual float InteractionHeight() const
     {
         return 60.0f;

@@ -53,7 +53,7 @@ bool MeshCache::Initialize()
         SaveFile();
     }
 
-    std::vector<Point> vertices;
+    std::vector<MeshCache::Vertex> vertices;
 
     for (Mesh& mesh : m_Meshes)
     {
@@ -71,7 +71,7 @@ bool MeshCache::Initialize()
         return false;
     }
 
-    const GLsizeiptr bytes = static_cast<GLsizeiptr>(vertices.size() * sizeof(Point));
+    const GLsizeiptr bytes = static_cast<GLsizeiptr>(vertices.size() * sizeof(MeshCache::Vertex));
     glBindBuffer(GL_ARRAY_BUFFER, m_VertexBuffer);
     glBufferData(GL_ARRAY_BUFFER, bytes, vertices.data(), GL_STATIC_DRAW);
 
@@ -107,7 +107,7 @@ namespace
     constexpr std::uint32_t CacheVersion = 1;
     constexpr size_t VertexCount = 3 + 6 + 60;
 
-    std::uint32_t Checksum(const std::array<Point, VertexCount>& points)
+    std::uint32_t Checksum(const std::array<MeshCache::Vertex, VertexCount>& points)
     {
         std::uint32_t hash = 2166136261U;
         const auto* bytes = reinterpret_cast<const unsigned char*>(points.data());
@@ -122,7 +122,7 @@ namespace
 bool MeshCache::LoadFile()
 {
     // Fixed-size, versioned records: never allocate from untrusted counts in the file.
-    static_assert(sizeof(Point) == 8, "Mesh cache requires two packed float32 values");
+    static_assert(sizeof(MeshCache::Vertex) == 8, "Mesh cache requires two packed float32 values");
     std::ifstream file(RuntimeDirectory() / L"Cache" / L"primitives_v1.bin", std::ios::binary);
     if (!file)
     {
@@ -130,7 +130,7 @@ bool MeshCache::LoadFile()
         return false;
     }
     std::array<std::uint32_t, 4> header = {};
-    std::array<Point, VertexCount> points = {};
+    std::array<MeshCache::Vertex, VertexCount> points = {};
     if (!file.read(reinterpret_cast<char*>(header.data()), sizeof(header)) ||
         !file.read(reinterpret_cast<char*>(points.data()), sizeof(points)) ||
         file.peek() != std::char_traits<char>::eof() || header[0] != CacheMagic ||
@@ -139,7 +139,7 @@ bool MeshCache::LoadFile()
         RenderProfiler::Event("mesh_cache invalid=1 reason=size_header_version_or_checksum");
         return false;
     }
-    for (const Point& point : points)
+    for (const MeshCache::Vertex& point : points)
     {
         if (!std::isfinite(point.x) || !std::isfinite(point.y) || point.x < 0 || point.x > 1 ||
             point.y < 0 || point.y > 1)
@@ -169,11 +169,11 @@ void MeshCache::SaveFile() const
         RenderProfiler::Event("mesh_cache save_failed=create_directory memory_fallback=1");
         return;
     }
-    std::array<Point, VertexCount> points = {};
+    std::array<MeshCache::Vertex, VertexCount> points = {};
     size_t offset = 0;
     for (const Mesh& mesh : m_Meshes)
     {
-        for (Point point : mesh.vertices)
+        for (MeshCache::Vertex point : mesh.vertices)
         {
             points[offset++] = point;
         }

@@ -1,0 +1,14 @@
+newmtl LP_stone_light
+Kd 0.540000 0.560000 0.500000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_water
+Kd 0.210000 0.490000 0.560000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

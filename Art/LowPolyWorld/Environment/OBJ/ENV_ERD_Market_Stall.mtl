@@ -1,0 +1,35 @@
+newmtl LP_wood
+Kd 0.240000 0.105000 0.045000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_wood_light
+Kd 0.430000 0.250000 0.110000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_ivory
+Kd 0.890000 0.830000 0.650000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_cloth
+Kd 0.190000 0.300000 0.250000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_ember
+Kd 0.940000 0.390000 0.055000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

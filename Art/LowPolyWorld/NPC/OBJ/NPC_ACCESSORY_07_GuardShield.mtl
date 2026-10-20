@@ -1,0 +1,14 @@
+newmtl LP_banner
+Kd 0.100000 0.200000 0.360000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_gold
+Kd 0.650000 0.400000 0.100000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

@@ -1,0 +1,23 @@
+{
+  "mesh_count": 81,
+  "npc_part_count": 39,
+  "environment_asset_count": 42,
+  "npc_recipe_count": 60,
+  "npc_part_triangles": 7754,
+  "environment_triangles": 8454,
+  "checks": {
+    "finite_positions": true,
+    "triangles_only": true,
+    "no_zero_area_triangles": true,
+    "unit_face_normals": true,
+    "all_recipe_indices_resolve": true,
+    "unique_recipe_appearances": true,
+    "no_modifiers_or_constraints": true,
+    "no_runtime_files_changed_by_authoring": true
+  },
+  "npc_triangle_range": [
+    1006,
+    1790
+  ],
+  "hair_revision": "Rounded rear hair for HAIR 2,4,5,7; names and indices preserved"
+}

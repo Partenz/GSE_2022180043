@@ -1,0 +1,2481 @@
+{
+  "asset": {
+    "asset_id": "Arcadion",
+    "display_name": "아르카디온",
+    "species_index": null,
+    "gait": "quadruped_gallop_and_flight",
+    "blend": "Monsters/Arcadion_Rigged.blend",
+    "glb": "Monsters/Arcadion_Rigged.glb",
+    "rig": "RIG_Arcadion",
+    "mesh_names": [
+      "Arcadion_Skinned_LOD0"
+    ],
+    "triangles": 77955,
+    "bone_count": 39,
+    "animations": [
+      {
+        "action": "Arcadion__Idle",
+        "clip": "Idle",
+        "frames": [
+          1,
+          61
+        ],
+        "duration_s": 2.0,
+        "loop": true,
+        "fps": 30,
+        "root_motion": "in_place",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Walk",
+        "clip": "Walk",
+        "frames": [
+          1,
+          37
+        ],
+        "duration_s": 1.2,
+        "loop": true,
+        "fps": 30,
+        "root_motion": "in_place",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 4.086021505376344,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Run",
+        "clip": "Run",
+        "frames": [
+          1,
+          25
+        ],
+        "duration_s": 0.8,
+        "loop": true,
+        "fps": 30,
+        "root_motion": "in_place",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 17.105263157894736,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Turn_R45",
+        "clip": "Turn_R45",
+        "frames": [
+          1,
+          23
+        ],
+        "duration_s": 0.7333333333333333,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "yaw",
+        "turn_degrees": -45.0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 1.1920928955078125e-07
+      },
+      {
+        "action": "Arcadion__Turn_L45",
+        "clip": "Turn_L45",
+        "frames": [
+          1,
+          23
+        ],
+        "duration_s": 0.7333333333333333,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "yaw",
+        "turn_degrees": 45.0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 1.1920928955078125e-07
+      },
+      {
+        "action": "Arcadion__Turn_R90",
+        "clip": "Turn_R90",
+        "frames": [
+          1,
+          27
+        ],
+        "duration_s": 0.8666666666666667,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "yaw",
+        "turn_degrees": -90.0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Turn_L90",
+        "clip": "Turn_L90",
+        "frames": [
+          1,
+          27
+        ],
+        "duration_s": 0.8666666666666667,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "yaw",
+        "turn_degrees": 90.0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 1.1920928955078125e-07
+      },
+      {
+        "action": "Arcadion__Turn_R180",
+        "clip": "Turn_R180",
+        "frames": [
+          1,
+          35
+        ],
+        "duration_s": 1.1333333333333333,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "yaw",
+        "turn_degrees": -180.0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Turn_L180",
+        "clip": "Turn_L180",
+        "frames": [
+          1,
+          35
+        ],
+        "duration_s": 1.1333333333333333,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "yaw",
+        "turn_degrees": 180.0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Jump",
+        "clip": "Jump",
+        "frames": [
+          1,
+          37
+        ],
+        "duration_s": 1.2,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "vertical",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Jump_Start",
+        "clip": "Jump_Start",
+        "frames": [
+          1,
+          10
+        ],
+        "duration_s": 0.3,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "vertical",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Jump_Air",
+        "clip": "Jump_Air",
+        "frames": [
+          1,
+          19
+        ],
+        "duration_s": 0.6,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "vertical",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Jump_Land",
+        "clip": "Jump_Land",
+        "frames": [
+          1,
+          10
+        ],
+        "duration_s": 0.3,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "vertical",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Fly_Idle",
+        "clip": "Fly_Idle",
+        "frames": [
+          1,
+          41
+        ],
+        "duration_s": 1.3333333333333333,
+        "loop": true,
+        "fps": 30,
+        "root_motion": "vertical",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Takeoff",
+        "clip": "Takeoff",
+        "frames": [
+          1,
+          37
+        ],
+        "duration_s": 1.2,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "vertical",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      },
+      {
+        "action": "Arcadion__Land",
+        "clip": "Land",
+        "frames": [
+          1,
+          37
+        ],
+        "duration_s": 1.2,
+        "loop": false,
+        "fps": 30,
+        "root_motion": "vertical",
+        "turn_degrees": 0,
+        "nominal_speed_m_s": 0,
+        "max_stance_target_height_error_m": 0
+      }
+    ],
+    "source": "Art/Arcadion/GameReady/Arcadion_GameReady.blend",
+    "hindleg_anatomy": "forward knee / rear hock / separate metatarsus",
+    "display_name_ko": "아르카디온"
+  },
+  "bones": [
+    {
+      "name": "Root",
+      "parent": null,
+      "head_blender": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "tail_blender": [
+        0.0,
+        0.0,
+        1.600000023841858
+      ]
+    },
+    {
+      "name": "Pelvis",
+      "parent": "Root",
+      "head_blender": [
+        0.0,
+        4.800000190734863,
+        6.0
+      ],
+      "tail_blender": [
+        0.0,
+        2.0,
+        6.400000095367432
+      ]
+    },
+    {
+      "name": "Spine",
+      "parent": "Pelvis",
+      "head_blender": [
+        0.0,
+        2.0,
+        6.400000095367432
+      ],
+      "tail_blender": [
+        0.0,
+        -1.0,
+        7.0
+      ]
+    },
+    {
+      "name": "Chest",
+      "parent": "Spine",
+      "head_blender": [
+        0.0,
+        -1.0,
+        7.0
+      ],
+      "tail_blender": [
+        0.0,
+        -3.200000047683716,
+        7.5
+      ]
+    },
+    {
+      "name": "Neck",
+      "parent": "Chest",
+      "head_blender": [
+        0.0,
+        -3.200000047683716,
+        7.5
+      ],
+      "tail_blender": [
+        0.0,
+        -7.0,
+        10.399999618530273
+      ]
+    },
+    {
+      "name": "Head",
+      "parent": "Neck",
+      "head_blender": [
+        0.0,
+        -7.0,
+        10.399999618530273
+      ],
+      "tail_blender": [
+        0.0,
+        -11.5,
+        11.300000190734863
+      ]
+    },
+    {
+      "name": "Jaw",
+      "parent": "Head",
+      "head_blender": [
+        0.0,
+        -9.199999809265137,
+        10.5
+      ],
+      "tail_blender": [
+        0.0,
+        -12.199999809265137,
+        10.100000381469727
+      ]
+    },
+    {
+      "name": "F_Upper.L",
+      "parent": "Chest",
+      "head_blender": [
+        2.5999999046325684,
+        -2.799999952316284,
+        7.0
+      ],
+      "tail_blender": [
+        4.699999809265137,
+        -2.4000000953674316,
+        3.5999999046325684
+      ]
+    },
+    {
+      "name": "F_Lower.L",
+      "parent": "F_Upper.L",
+      "head_blender": [
+        4.699999809265137,
+        -2.4000000953674316,
+        3.5999999046325684
+      ],
+      "tail_blender": [
+        4.599999904632568,
+        -4.400000095367432,
+        1.100000023841858
+      ]
+    },
+    {
+      "name": "F_Foot.L",
+      "parent": "F_Lower.L",
+      "head_blender": [
+        4.599999904632568,
+        -4.400000095367432,
+        1.100000023841858
+      ],
+      "tail_blender": [
+        4.599999904632568,
+        -6.199999809265137,
+        0.6000000238418579
+      ]
+    },
+    {
+      "name": "WingUpper.L",
+      "parent": "Chest",
+      "head_blender": [
+        2.700000047683716,
+        -2.299999952316284,
+        8.699999809265137
+      ],
+      "tail_blender": [
+        9.0,
+        -3.0,
+        13.699999809265137
+      ]
+    },
+    {
+      "name": "WingFore.L",
+      "parent": "WingUpper.L",
+      "head_blender": [
+        9.0,
+        -3.0,
+        13.699999809265137
+      ],
+      "tail_blender": [
+        15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ]
+    },
+    {
+      "name": "WingFinger1.L",
+      "parent": "WingFore.L",
+      "head_blender": [
+        15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        27.5,
+        -1.0,
+        15.699999809265137
+      ]
+    },
+    {
+      "name": "WingFinger2.L",
+      "parent": "WingFore.L",
+      "head_blender": [
+        15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        25.0,
+        6.5,
+        12.5
+      ]
+    },
+    {
+      "name": "WingFinger3.L",
+      "parent": "WingFore.L",
+      "head_blender": [
+        15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        20.5,
+        12.0,
+        9.399999618530273
+      ]
+    },
+    {
+      "name": "WingFinger4.L",
+      "parent": "WingFore.L",
+      "head_blender": [
+        15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        13.5,
+        13.699999809265137,
+        7.900000095367432
+      ]
+    },
+    {
+      "name": "WingFinger5.L",
+      "parent": "WingFore.L",
+      "head_blender": [
+        15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        4.400000095367432,
+        7.099999904632568,
+        7.199999809265137
+      ]
+    },
+    {
+      "name": "F_Upper.R",
+      "parent": "Chest",
+      "head_blender": [
+        -2.5999999046325684,
+        -2.799999952316284,
+        7.0
+      ],
+      "tail_blender": [
+        -4.699999809265137,
+        -2.4000000953674316,
+        3.5999999046325684
+      ]
+    },
+    {
+      "name": "F_Lower.R",
+      "parent": "F_Upper.R",
+      "head_blender": [
+        -4.699999809265137,
+        -2.4000000953674316,
+        3.5999999046325684
+      ],
+      "tail_blender": [
+        -4.599999904632568,
+        -4.400000095367432,
+        1.100000023841858
+      ]
+    },
+    {
+      "name": "F_Foot.R",
+      "parent": "F_Lower.R",
+      "head_blender": [
+        -4.599999904632568,
+        -4.400000095367432,
+        1.100000023841858
+      ],
+      "tail_blender": [
+        -4.599999904632568,
+        -6.199999809265137,
+        0.6000000238418579
+      ]
+    },
+    {
+      "name": "WingUpper.R",
+      "parent": "Chest",
+      "head_blender": [
+        -2.700000047683716,
+        -2.299999952316284,
+        8.699999809265137
+      ],
+      "tail_blender": [
+        -9.0,
+        -3.0,
+        13.699999809265137
+      ]
+    },
+    {
+      "name": "WingFore.R",
+      "parent": "WingUpper.R",
+      "head_blender": [
+        -9.0,
+        -3.0,
+        13.699999809265137
+      ],
+      "tail_blender": [
+        -15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ]
+    },
+    {
+      "name": "WingFinger1.R",
+      "parent": "WingFore.R",
+      "head_blender": [
+        -15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        -27.5,
+        -1.0,
+        15.699999809265137
+      ]
+    },
+    {
+      "name": "WingFinger2.R",
+      "parent": "WingFore.R",
+      "head_blender": [
+        -15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        -25.0,
+        6.5,
+        12.5
+      ]
+    },
+    {
+      "name": "WingFinger3.R",
+      "parent": "WingFore.R",
+      "head_blender": [
+        -15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        -20.5,
+        12.0,
+        9.399999618530273
+      ]
+    },
+    {
+      "name": "WingFinger4.R",
+      "parent": "WingFore.R",
+      "head_blender": [
+        -15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        -13.5,
+        13.699999809265137,
+        7.900000095367432
+      ]
+    },
+    {
+      "name": "WingFinger5.R",
+      "parent": "WingFore.R",
+      "head_blender": [
+        -15.800000190734863,
+        -4.099999904632568,
+        17.0
+      ],
+      "tail_blender": [
+        -4.400000095367432,
+        7.099999904632568,
+        7.199999809265137
+      ]
+    },
+    {
+      "name": "H_Upper.L",
+      "parent": "Pelvis",
+      "head_blender": [
+        2.299999952316284,
+        4.800000190734863,
+        6.0
+      ],
+      "tail_blender": [
+        4.0,
+        3.5,
+        4.400000095367432
+      ]
+    },
+    {
+      "name": "H_Lower.L",
+      "parent": "H_Upper.L",
+      "head_blender": [
+        4.0,
+        3.5,
+        4.400000095367432
+      ],
+      "tail_blender": [
+        4.599999904632568,
+        5.800000190734863,
+        2.5
+      ]
+    },
+    {
+      "name": "H_Metatarsal.L",
+      "parent": "H_Lower.L",
+      "head_blender": [
+        4.599999904632568,
+        5.800000190734863,
+        2.5
+      ],
+      "tail_blender": [
+        4.5,
+        5.199999809265137,
+        1.100000023841858
+      ]
+    },
+    {
+      "name": "H_Foot.L",
+      "parent": "H_Metatarsal.L",
+      "head_blender": [
+        4.5,
+        5.199999809265137,
+        1.100000023841858
+      ],
+      "tail_blender": [
+        4.5,
+        3.4000000953674316,
+        0.6000000238418579
+      ]
+    },
+    {
+      "name": "H_Upper.R",
+      "parent": "Pelvis",
+      "head_blender": [
+        -2.299999952316284,
+        4.800000190734863,
+        6.0
+      ],
+      "tail_blender": [
+        -4.0,
+        3.5,
+        4.400000095367432
+      ]
+    },
+    {
+      "name": "H_Lower.R",
+      "parent": "H_Upper.R",
+      "head_blender": [
+        -4.0,
+        3.5,
+        4.400000095367432
+      ],
+      "tail_blender": [
+        -4.599999904632568,
+        5.800000190734863,
+        2.5
+      ]
+    },
+    {
+      "name": "H_Metatarsal.R",
+      "parent": "H_Lower.R",
+      "head_blender": [
+        -4.599999904632568,
+        5.800000190734863,
+        2.5
+      ],
+      "tail_blender": [
+        -4.5,
+        5.199999809265137,
+        1.100000023841858
+      ]
+    },
+    {
+      "name": "H_Foot.R",
+      "parent": "H_Metatarsal.R",
+      "head_blender": [
+        -4.5,
+        5.199999809265137,
+        1.100000023841858
+      ],
+      "tail_blender": [
+        -4.5,
+        3.4000000953674316,
+        0.6000000238418579
+      ]
+    },
+    {
+      "name": "Tail1",
+      "parent": "Pelvis",
+      "head_blender": [
+        0.0,
+        6.5,
+        6.0
+      ],
+      "tail_blender": [
+        0.0,
+        11.0,
+        5.199999809265137
+      ]
+    },
+    {
+      "name": "Tail2",
+      "parent": "Tail1",
+      "head_blender": [
+        0.0,
+        11.0,
+        5.199999809265137
+      ],
+      "tail_blender": [
+        1.600000023841858,
+        15.0,
+        3.5999999046325684
+      ]
+    },
+    {
+      "name": "Tail3",
+      "parent": "Tail2",
+      "head_blender": [
+        1.600000023841858,
+        15.0,
+        3.5999999046325684
+      ],
+      "tail_blender": [
+        3.700000047683716,
+        21.0,
+        1.7000000476837158
+      ]
+    },
+    {
+      "name": "Tail4",
+      "parent": "Tail3",
+      "head_blender": [
+        3.700000047683716,
+        21.0,
+        1.7000000476837158
+      ],
+      "tail_blender": [
+        2.799999952316284,
+        25.0,
+        2.200000047683716
+      ]
+    }
+  ],
+  "foot_contacts": [
+    {
+      "clip": "Idle",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50,
+            51,
+            52,
+            53,
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Walk",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Run",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            24
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Turn_R45",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            22
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Turn_L45",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            22
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            22
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Turn_R90",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            25,
+            26
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            25,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Turn_L90",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            25,
+            26
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            25,
+            26
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Turn_R180",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            32,
+            33,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Turn_L180",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            32,
+            33,
+            34
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Jump",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Jump_Start",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Jump_Air",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": []
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": []
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": []
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": []
+        }
+      ]
+    },
+    {
+      "clip": "Jump_Land",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Fly_Idle",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Takeoff",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ]
+    },
+    {
+      "clip": "Land",
+      "foot_contacts": [
+        {
+          "bone": "F_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "H_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "F_Foot.R",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        },
+        {
+          "bone": "H_Foot.L",
+          "frames": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36
+          ]
+        }
+      ]
+    }
+  ],
+  "anatomy_revision": {
+    "reference": "User-provided wolf photograph",
+    "hindleg_segments": 3,
+    "max_shank_length_error_m": 6.706463442363031e-07
+  },
+  "interpolation": {
+    "turn_yaw": "Facing -Y in Blender / +Z in GLB: anatomical left is +X, L is positive Blender Z / GLB Y yaw, R is negative yaw."
+  }
+}

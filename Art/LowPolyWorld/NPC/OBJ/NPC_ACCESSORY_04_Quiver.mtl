@@ -1,0 +1,21 @@
+newmtl LP_leather
+Kd 0.200000 0.095000 0.045000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_wood_light
+Kd 0.430000 0.250000 0.110000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_ivory
+Kd 0.890000 0.830000 0.650000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

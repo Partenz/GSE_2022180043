@@ -5,6 +5,7 @@
 
 void World::InitializeScene()
 {
+    m_CapitalTreasury = 120;
     m_StorySyncedQuest = -1;
     m_StorySyncedMask = -1;
     m_StoryRetryAfter = {};
@@ -29,29 +30,50 @@ void World::InitializeScene()
     }
     m_Scene.Spawn<VillageFacilityActor>(
         m_VillageRoot, *this, VillageFacilityKind::Garden, LevelOne::GardenX, LevelOne::GardenY);
-    m_Scene.Spawn<VillageFacilityActor>(
-        m_VillageRoot, *this, VillageFacilityKind::MarketSquare, 8, 2);
+    m_Scene.Spawn<VillageFacilityActor>(m_VillageRoot,
+                                        *this,
+                                        VillageFacilityKind::MarketSquare,
+                                        LevelOne::MarketX,
+                                        LevelOne::MarketY);
     m_Scene.Spawn<VillageFacilityActor>(
         m_VillageRoot, *this, VillageFacilityKind::TowerSquare, -8, 2);
     m_Scene.Spawn<VillageFacilityActor>(
         m_VillageRoot, *this, VillageFacilityKind::BellTower, -8, 2);
-    for (int stall = 0; stall < 4; ++stall)
+    // Face each stall into the square; opposing sides use opposite rotations.
+    for (int side : {-1, 1})
     {
-        m_Scene.Spawn<VillageFacilityActor>(m_VillageRoot,
-                                            *this,
-                                            VillageFacilityKind::MarketStall,
-                                            stall % 2 == 0 ? 6.0 : 10.0,
-                                            stall < 2 ? 0.5 : 4.5,
-                                            stall);
+        for (int row = 0; row < LevelOne::MarketSideStallRows; ++row)
+        {
+            m_Scene.Spawn<VillageFacilityActor>(
+                m_VillageRoot,
+                *this,
+                VillageFacilityKind::MarketStall,
+                LevelOne::MarketX + side * LevelOne::MarketStallOffsetX,
+                LevelOne::MarketY +
+                    (row - (LevelOne::MarketSideStallRows - 1) / 2.0) * LevelOne::MarketStallPitch,
+                row + (side > 0 ? 3 : 0),
+                side < 0 ? 3 : 1);
+        }
+        for (int end = 0; end < 2; ++end)
+        {
+            m_Scene.Spawn<VillageFacilityActor>(
+                m_VillageRoot,
+                *this,
+                VillageFacilityKind::MarketStall,
+                LevelOne::MarketX + (end == 0 ? -1 : 1) * LevelOne::MarketEndOffsetX,
+                LevelOne::MarketY + side * LevelOne::MarketEndOffsetY,
+                6 + end + (side > 0 ? 2 : 0),
+                side < 0 ? 0 : 2);
+        }
     }
-    m_Scene.Spawn<HouseActor>(m_VillageRoot, *this, -4.0, -3.0, Color{0.46f, 0.24f, 0.19f});
-    m_Scene.Spawn<HouseActor>(m_VillageRoot, *this, 3.0, -4.0, Color{0.29f, 0.36f, 0.38f});
-    m_Scene.Spawn<HouseActor>(m_VillageRoot, *this, -5.0, 2.0, Color{0.48f, 0.34f, 0.22f});
-    // Keep the original center intact; new homes have setbacks from the streets.
-    const Position2D homes[] = {{-8, -3},
+    // Thirty individual plots, with central facilities and the cardinal roads kept clear.
+    const Position2D homes[] = {{-4, -3},
+                                {3, -13},
+                                {-5, 2},
+                                {-8, -3},
                                 {-11, -3},
-                                {7, -3},
-                                {11, -3},
+                                {7, -5},
+                                {11, -5},
                                 {-4, -9},
                                 {4, -9},
                                 {-7, -9},
@@ -59,13 +81,35 @@ void World::InitializeScene()
                                 {-4, 9},
                                 {4, 9},
                                 {-7, 9},
-                                {7, 9}};
+                                {7, 9},
+                                {-12, -16},
+                                {-6, -16},
+                                {16, -13},
+                                {6, -16},
+                                {12, -16},
+                                {-12, 16},
+                                {-6, 16},
+                                {6, 16},
+                                {12, 16},
+                                {-17, -8},
+                                {-18, 3},
+                                {-17, 8},
+                                {17, -8},
+                                {18, 3},
+                                {17, 8}};
+    static_assert(sizeof(homes) / sizeof(homes[0]) == LevelOne::ResidentsPerTown);
     const Color roofs[] = {
         {0.46f, 0.24f, 0.19f}, {0.29f, 0.36f, 0.38f}, {0.48f, 0.34f, 0.22f}, {0.35f, 0.42f, 0.28f}};
-    for (int house = 0; house < 12; ++house)
+    std::array<HouseActor*, LevelOne::ResidentsPerTown> residences{};
+    for (int house = 0; house < LevelOne::ResidentsPerTown; ++house)
     {
-        m_Scene.Spawn<HouseActor>(
+        residences[house] = &m_Scene.Spawn<HouseActor>(
             m_VillageRoot, *this, homes[house].x, homes[house].y, roofs[house % 4]);
+    }
+    for (auto* citizen : m_Scene.FindAll<CitizenActor>())
+    {
+        citizen->AssignResidence(
+            *residences[citizen->state.slot], "erdin", citizen->state.slot + 1);
     }
 
     struct Neighbor
@@ -112,17 +156,65 @@ void World::InitializeScene()
     for (int resident = 0; resident < 8; ++resident)
     {
         const auto& neighbor = neighbors[resident];
-        m_Scene.Spawn<NPCActor>(m_VillageRoot,
-                                *this,
-                                neighbor.x,
-                                neighbor.y,
-                                roofs[resident % 4],
-                                neighbor.name,
-                                neighbor.line,
-                                resident % 3);
+        auto& npc = m_Scene.Spawn<NPCActor>(m_VillageRoot,
+                                            *this,
+                                            homes[5 + resident].x,
+                                            homes[5 + resident].y + 2.5,
+                                            roofs[resident % 4],
+                                            neighbor.name,
+                                            neighbor.line,
+                                            resident % 3);
+        npc.AssignResidence(*residences[5 + resident], "erdin", 6 + resident);
+    }
+    const wchar_t* additionalNames[] = {L"다온 / 도공",
+                                        L"에린 / 양봉가",
+                                        L"노아 / 재단사",
+                                        L"유나 / 제분사",
+                                        L"테오 / 석공",
+                                        L"로안 / 나무꾼",
+                                        L"리아 / 양치기",
+                                        L"핀 / 순찰대원",
+                                        L"아린 / 양조사",
+                                        L"이안 / 필경사",
+                                        L"소라 / 염색공",
+                                        L"휴고 / 수레 제작자",
+                                        L"엘라 / 치유사",
+                                        L"레온 / 사냥꾼",
+                                        L"마일로 / 농부",
+                                        L"니나 / 바구니 장인",
+                                        L"카일 / 잡화상"};
+    static_assert(sizeof(additionalNames) / sizeof(additionalNames[0]) ==
+                  LevelOne::ResidentsPerTown - 13);
+    for (int resident = 13; resident < LevelOne::ResidentsPerTown; ++resident)
+    {
+        auto& npc = m_Scene.Spawn<NPCActor>(
+            m_VillageRoot,
+            *this,
+            homes[resident].x,
+            homes[resident].y + 2.5,
+            roofs[resident % 4],
+            additionalNames[resident - 13],
+            L"이곳에 제 집이 있어요. 일을 마치면 돌아와 이웃들과 하루를 나눕니다.",
+            resident % 3);
+        npc.AssignResidence(*residences[resident], "erdin", resident + 1);
     }
     m_Scene.Spawn<HearthActor>(m_VillageRoot, *this);
     InitializeCapital();
+    RenderProfiler::Event(
+        "settlements layout=residential_v2 residents_per_town=" +
+        std::to_string(LevelOne::ResidentsPerTown) +
+        " edge_to_gate_tiles=" + std::to_string(LevelOne::WalkSpeed * LevelOne::TownTravelSeconds) +
+        " walking_seconds=" + std::to_string(LevelOne::TownTravelSeconds) + " running_seconds=" +
+        std::to_string(LevelOne::WalkSpeed * LevelOne::TownTravelSeconds / LevelOne::RunSpeed));
+    for (const auto* resident : m_Scene.FindAll<NPCActor>())
+    {
+        RenderProfiler::Event("housing village=" + resident->villageId +
+                              " resident_id=" + std::to_string(resident->Id()) +
+                              " house_id=" + std::to_string(resident->residenceId) +
+                              " address=" + std::to_string(resident->homeNumber) +
+                              " x=" + std::to_string(resident->residence.x) +
+                              " y=" + std::to_string(resident->residence.y));
+    }
     m_Scene.Spawn<WorldEffectsActor>(m_Scene.Root(), *this);
     m_Scene.Spawn<HUDActor>(m_Scene.Root(), *this);
 }
@@ -150,35 +242,53 @@ bool World::HasNavigationPath(double x, double y) const
 
 void World::Draw(Renderer& r)
 {
+    const bool firstFrame = !m_ProfilingSceneLogged;
+    auto traceStage = [&](const char* stage)
+    {
+        if (firstFrame)
+        {
+            RenderProfiler::Event(std::string("render first_frame stage=") + stage);
+        }
+    };
     if (!m_ProfilingSceneLogged)
     {
         RenderProfiler::Event("world_seed=" + std::to_string(m_Session.seed));
         RenderProfiler::Event(
-            "village layout=expanded_v1 radius=14.5 area_ratio=4.976 houses=15 "
-            "citizens=5 ambient_residents=8 streets=cross_ring facilities=detailed_v2");
+            "village layout=residential_v2 radius=23 area_ratio_from_v1=2.516 houses=30 "
+            "citizens=5 ambient_residents=25 streets=cross_ring facilities=detailed_v2");
         RenderProfiler::Event(
             "village facilities_parts=" + std::to_string(m_Scene.Count<VillageFacilityActor>()) +
-            " garden_beds=10 crops=60 market_stalls=4 tower_height_px=291 tower_ruined=" +
-            std::to_string(m_Story.quest >= 3));
+            " garden_beds=" + std::to_string(LevelOne::GardenRows * 2) +
+            " crops=" + std::to_string(LevelOne::GardenRows * 2 * LevelOne::GardenPlantsPerBed) +
+            " market_stalls=" + std::to_string(LevelOne::MarketStallCount) +
+            " facility_area_scale=" +
+            std::to_string(LevelOne::FacilityScale * LevelOne::FacilityScale) +
+            " tower_height_px=291 tower_ruined=" + std::to_string(m_Story.quest >= 3));
         m_ProfilingSceneLogged = true;
         RenderProfiler::Event(
             "capital center_x=" + std::to_string(LevelOne::CapitalX) +
             " center_y=" + std::to_string(LevelOne::CapitalY) +
             " structures=" + std::to_string(m_Scene.Count<CityStructureActor>()) +
-            " wall_layout=grounded_spans_v2 occlusion=ground_footprint_dependencies" +
+            " houses=28 castle_residents=2 residents=30 wall_layout=grounded_spans_v2 "
+            "occlusion=ground_footprint_dependencies" +
             " invitation_waypoint_x=" + std::to_string(LevelOne::InvitationWaypointX));
     }
     m_Width = static_cast<float>(r.Width());
     m_Height = static_cast<float>(r.Height());
+    traceStage("stream");
     Stream();
     RenderProfiler::RecordWorld(m_CameraX, m_CameraY, m_Zoom, m_Chunks.size());
+    traceStage("begin_world");
     r.Begin({0.12f, 0.20f, 0.19f});
+    traceStage("terrain");
     m_Scene.Draw(r, RenderLayer::Terrain);
+    traceStage("ground_effects");
     m_Scene.Draw(r, RenderLayer::GroundEffects);
     const Point feet = Project(m_Player->X(), m_Player->Y());
     const Point topLeft = {feet.x - 12 * m_Zoom, feet.y - 43 * m_Zoom};
     const Point bottomRight = {feet.x + 15 * m_Zoom, feet.y + 3 * m_Zoom};
     bool playerDrawn = false;
+    traceStage("world_actors");
     m_Scene.Draw(
         r,
         RenderLayer::World,
@@ -199,10 +309,20 @@ void World::Draw(Renderer& r)
                 playerDrawn = true;
             }
         });
+    traceStage("post_processing");
     r.FinishWorld();
     DrawQuestDirection(r);
+    // The minimap traverses the same graph. Run it between complete traversals,
+    // never from HUDActor::Draw while the UI traversal scope is still active.
+    if (m_Width >= 800 && m_Height >= 550)
+    {
+        traceStage("minimap");
+        DrawMiniMap(r);
+    }
+    traceStage("ui");
     m_Scene.Draw(r, RenderLayer::UI);
     r.Flush();
+    traceStage("complete");
 }
 
 void World::DrawWorldEffects(Renderer& r)

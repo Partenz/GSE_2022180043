@@ -1,0 +1,105 @@
+{
+  "source_triangles": 77955,
+  "coordinate_system": "Right-handed Y-up, front +Z, metres",
+  "wing_topology": [
+    {
+      "connected": true,
+      "euler": 1,
+      "boundary_edges": 63,
+      "nonmanifold_edges": 0,
+      "boundary_is_closed_loop": true
+    },
+    {
+      "connected": true,
+      "euler": 1,
+      "boundary_edges": 63,
+      "nonmanifold_edges": 0,
+      "boundary_is_closed_loop": true
+    }
+  ],
+  "material_reduction": [
+    {
+      "material": "Faint heat below the scales",
+      "before": 96,
+      "after": 96
+    },
+    {
+      "material": "Obsidian crimson / pebbled living skin",
+      "before": 30776,
+      "after": 4800
+    },
+    {
+      "material": "Dragon scale / crimson 1",
+      "before": 6774,
+      "after": 1254
+    },
+    {
+      "material": "Dragon scale / crimson 0",
+      "before": 14218,
+      "after": 2634
+    },
+    {
+      "material": "Dragon scale / crimson 3",
+      "before": 5956,
+      "after": 946
+    },
+    {
+      "material": "Dragon scale / crimson 2",
+      "before": 6987,
+      "after": 1282
+    },
+    {
+      "material": "Ancient horn / charred ivory",
+      "before": 3650,
+      "after": 1532
+    },
+    {
+      "material": "Fang and talon / aged bone",
+      "before": 2202,
+      "after": 924
+    },
+    {
+      "material": "Wing membrane / dark oxblood",
+      "before": 4680,
+      "after": 1100
+    },
+    {
+      "material": "Mouth interior",
+      "before": 200,
+      "after": 120
+    },
+    {
+      "material": "Amber iris",
+      "before": 200,
+      "after": 120
+    },
+    {
+      "material": "Vertical pupil and nostril",
+      "before": 296,
+      "after": 124
+    },
+    {
+      "material": "Healed scar tissue",
+      "before": 864,
+      "after": 362
+    },
+    {
+      "material": "Breath preparation / chest heat",
+      "before": 1056,
+      "after": 442
+    }
+  ],
+  "lods": {
+    "Arcadion_LowPoly": {
+      "triangles": 14968,
+      "gpu_vertices_with_normal_material_splits": 14012,
+      "indices": 44904,
+      "binary_bytes": 908264,
+      "reduction_percent": 80.8,
+      "degenerate_triangles": 0,
+      "minimum_triangle_area_m2": 0.00032171569609300033,
+      "binary_readback_valid": true,
+      "material_count": 14
+    }
+  }
+}

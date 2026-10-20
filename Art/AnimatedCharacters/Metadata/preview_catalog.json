@@ -1,0 +1,39 @@
+{
+  "previews": [
+    {
+      "file": "Previews/Hero_Adventurer_Run.gif",
+      "asset_id": "Hero_Adventurer",
+      "clip": "Run",
+      "frames": 16,
+      "duration_ms": 670
+    },
+    {
+      "file": "Previews/GreyWolf_Run.gif",
+      "asset_id": "GreyWolf",
+      "clip": "Run",
+      "frames": 16,
+      "duration_ms": 800
+    },
+    {
+      "file": "Previews/GreyWolf_Walk.gif",
+      "asset_id": "GreyWolf",
+      "clip": "Walk",
+      "frames": 16,
+      "duration_ms": 1200
+    },
+    {
+      "file": "Previews/CliffWyvern_Walk.gif",
+      "asset_id": "CliffWyvern",
+      "clip": "Walk",
+      "frames": 16,
+      "duration_ms": 1200
+    },
+    {
+      "file": "Previews/VineSpider_Walk.gif",
+      "asset_id": "VineSpider",
+      "clip": "Walk",
+      "frames": 16,
+      "duration_ms": 1200
+    }
+  ]
+}

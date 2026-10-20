@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "World.h"
+#include "RenderProfiler.h"
+#include <algorithm>
 #include <cmath>
 #include <utility>
 
@@ -10,8 +12,8 @@ NPCActor::NPCActor(World& world,
                    std::wstring actorName,
                    std::wstring dialogue,
                    int patrol)
-    : WorldActor(world), coat(actorCoat), name(std::move(actorName)), line(std::move(dialogue)),
-      m_Home{x, y}, m_Patrol(patrol)
+    : WorldActor(world), coat(actorCoat), name(std::move(actorName)), line(std::move(dialogue))
+
 {
     SetLocalPosition(x, y);
     drawOrder = 2;
@@ -21,27 +23,28 @@ NPCActor::NPCActor(World& world,
 
 void NPCActor::Update(float dt)
 {
-    // Patrol offsets are local: moving the village parent moves its NPCs too.
-    if (m_World.m_Dialog == Id())
-    {
-        return;
-    }
-    if (m_Patrol == 0)
-    {
-        SetLocalPosition(m_Home.x, m_Home.y + std::sin(m_World.m_Time * 0.28) * 0.65);
-    }
-    if (m_Patrol == 1)
-    {
-        SetLocalPosition(m_Home.x + std::sin(m_World.m_Time * 0.22) * 0.7, m_Home.y);
-    }
-    if (m_Patrol == 2)
-    {
-        SetLocalPosition(m_Home.x, m_Home.y + std::sin(m_World.m_Time * 0.18) * 0.7);
-    }
+    life.Update(*this, m_World, dt);
+    UpdateVisual(dt);
 }
 
 void NPCActor::Draw(Renderer& renderer) const
 {
+    ArtDrawRequest model;
+    model.asset = appearanceId;
+    model.origin = m_World.Project(X(), Y());
+    model.zoom = m_World.m_Zoom;
+    model.yaw = visualYaw;
+    model.instance = Id();
+    model.animation = visualAnimation;
+    // Non-ticking shopkeepers still breathe, without changing state during either draw pass.
+    if (!tickEnabled && !life.enabled)
+    {
+        model.animation.time = m_World.m_Time;
+    }
+    if (renderer.DrawArtAsset(model))
+    {
+        return;
+    }
     m_World.DrawPerson(renderer, X(), Y(), coat, false);
 }
 
@@ -49,6 +52,46 @@ void NPCActor::Interact()
 {
     m_World.m_Dialog = Id();
     ++m_World.m_Player->progress.life.conversations;
+}
+
+void NPCActor::AssignResidence(HouseActor& house, const char* village, int number)
+{
+    residenceId = house.Id();
+    residence = house.WorldPosition();
+    villageId = village;
+    homeNumber = number;
+    const int recipeIndex = number - 1;
+    appearanceId = villageId + "_" + (recipeIndex < 10 ? "0" : "") + std::to_string(recipeIndex);
+    residenceName = std::wstring(villageId == "erdin" ? L"에르딘 " : L"발테른 ") +
+                    std::to_wstring(number) + L"번 주택";
+    house.residentId = Id();
+    house.residentName = name;
+    house.villageId = village;
+    house.number = number;
+    life.enabled = tickEnabled;
+    if (life.enabled)
+    {
+        life.Configure(*this);
+    }
+    if (life.enabled)
+    {
+        tickEnabled = false;
+    } // World::UpdateVillage ticks daily life exactly once.
+}
+
+void NPCActor::AssignCastleResidence(Actor& castle, int recipeIndex)
+{
+    residenceId = castle.Id();
+    residence = castle.WorldPosition();
+    villageId = "valtern";
+    appearanceId =
+        "valtern_" + std::string(recipeIndex < 10 ? "0" : "") + std::to_string(recipeIndex);
+    homeNumber = 0;
+    residenceName = L"발테른 성채";
+    tickEnabled = true;
+    life.enabled = true;
+    life.Configure(*this);
+    tickEnabled = false;
 }
 
 HouseActor::HouseActor(World& world, double x, double y, Color actorRoof)
@@ -67,9 +110,26 @@ void HouseActor::Draw(Renderer& renderer) const
     m_World.DrawHouse(renderer, *this);
 }
 
+bool HouseActor::CanInteract() const
+{
+    return residentId != 0;
+}
+
+std::wstring HouseActor::InteractionLabel() const
+{
+    return L"E " + residentName + L"의 집";
+}
+
+void HouseActor::Interact()
+{
+    m_World.m_ObjectTitle = std::wstring(villageId == "erdin" ? L"에르딘 " : L"발테른 ") +
+                            std::to_wstring(number) + L"번 주택";
+    m_World.m_ObjectMessage = L"이 집에는 " + residentName + L" 님이 살고 있습니다.";
+}
+
 HearthActor::HearthActor(World& world) : WorldActor(world)
 {
-    SetLocalPosition(3, 3);
+    SetLocalPosition(1, 3);
     SetCollisionCircle(0.65);
     drawOrder = 3;
     occludesPlayer = true;
@@ -98,6 +158,20 @@ void PropActor::Draw(Renderer& renderer) const
     }
     else
     {
+        if (prop == Prop::Rock)
+        {
+            ArtDrawRequest model;
+            model.asset = "ENV_EDL_Rock_00";
+            model.origin = m_World.Project(X(), Y());
+            model.zoom = m_World.m_Zoom;
+            model.fitWidth = 1.0f;
+            model.fitDepth = 1.0f;
+            model.instance = Id();
+            if (renderer.DrawArtAsset(model))
+            {
+                return;
+            }
+        }
         m_World.DrawProp(renderer, X(), Y(), prop, tint);
     }
 }

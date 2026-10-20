@@ -1,0 +1,23 @@
+{
+  "scope": "Source interfaces and orthographic projection mathematics only; no C++ build, shader compilation, or GPU/render test",
+  "sharedLayers": [
+    "Terrain",
+    "GroundEffects",
+    "World"
+  ],
+  "checks": [
+    "minimap runs outside HUD/SceneGraph traversal",
+    "single minimap call site between world completion and UI traversal",
+    "no map proxy geometry or simulation update",
+    "camera and GL clipping/depth restoration present",
+    "four vec3 instance corners match shader attributes",
+    "OBJ and primitives use matching elevation depth",
+    "packed disk mesh cache remains v1 and 8-byte vertices",
+    "orthographic XY independent of height",
+    "roof is nearer than ground"
+  ],
+  "limitations": [
+    "Existing screen-facing 2.5D art remains billboard geometry; this does not create full 3D NPC meshes.",
+    "Main-view post-processing is not run a second time on the HUD camera panel."
+  ]
+}

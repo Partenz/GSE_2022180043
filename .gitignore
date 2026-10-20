@@ -22,3 +22,9 @@
 **/Logs/render_*
 **/Saves/
 
+# Runtime copies of authored GLB assets and data-validation staging
+/x64/*/Assets/
+/Debug/Assets/
+/Release/Assets/
+/tmp/art-loader-validation/
+

@@ -1,0 +1,530 @@
+{
+  "exported_assets_verified": 81,
+  "all_exports_passed": true,
+  "checks": [
+    "GLB header and buffer bounds",
+    "one named mesh per file",
+    "OBJ face indices",
+    "OBJ outward winding agrees with normals",
+    "finite positions",
+    "GLB unit normals",
+    "OBJ and GLB triangle counts match source",
+    "60 recipes match shared-mesh Blender lineup",
+    "no cameras or lights in saved scenes"
+  ],
+  "blend_files": [
+    {
+      "file": "NPC/NPC_Parts.blend",
+      "objects": 39,
+      "unique_geometry_meshes": 39,
+      "only_mesh_objects": true,
+      "cameras": 0,
+      "lights": 0
+    },
+    {
+      "file": "NPC/NPC_Lineup.blend",
+      "objects": 306,
+      "unique_geometry_meshes": 33,
+      "only_mesh_objects": true,
+      "cameras": 0,
+      "lights": 0
+    },
+    {
+      "file": "Environment/World_Assets.blend",
+      "objects": 42,
+      "unique_geometry_meshes": 42,
+      "only_mesh_objects": true,
+      "cameras": 0,
+      "lights": 0
+    }
+  ],
+  "assets": [
+    {
+      "mesh": "NPC_BODY_00_Male",
+      "triangles": 428,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_BODY_01_Female",
+      "triangles": 428,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HAIR_00_ShortCrop",
+      "triangles": 90,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HAIR_01_SidePart",
+      "triangles": 90,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HAIR_02_LongStraight",
+      "triangles": 442,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HAIR_03_Ponytail",
+      "triangles": 186,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HAIR_04_Braided",
+      "triangles": 646,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HAIR_05_Bob",
+      "triangles": 442,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HAIR_06_Bun",
+      "triangles": 114,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HAIR_07_WavyLong",
+      "triangles": 442,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_UPPER_00_ClothTunic",
+      "triangles": 292,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_UPPER_01_WorkApron",
+      "triangles": 328,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_UPPER_02_HunterLeather",
+      "triangles": 316,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_UPPER_03_ScholarRobe",
+      "triangles": 332,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_UPPER_04_GuardArmor",
+      "triangles": 420,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_UPPER_05_NobleCoat",
+      "triangles": 400,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_UPPER_06_HealerVest",
+      "triangles": 316,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_LOWER_00_TrousersBoots",
+      "triangles": 160,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_LOWER_01_SkirtBoots",
+      "triangles": 188,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_LOWER_02_PlateGreaves",
+      "triangles": 160,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_LOWER_03_TravelLeggings",
+      "triangles": 216,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HEADGEAR_00_IronHelmet",
+      "triangles": 92,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HEADGEAR_01_ClothHood",
+      "triangles": 116,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HEADGEAR_02_StrawHat",
+      "triangles": 116,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HEADGEAR_03_SoftCap",
+      "triangles": 72,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HEADGEAR_04_Circlet",
+      "triangles": 68,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_HEADGEAR_05_BakerCap",
+      "triangles": 228,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_00_Satchel",
+      "triangles": 36,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_01_ToolBelt",
+      "triangles": 60,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_02_HerbPouch",
+      "triangles": 96,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_03_ScrollCase",
+      "triangles": 56,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_04_Quiver",
+      "triangles": 184,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_05_ShortCape",
+      "triangles": 12,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_06_NobleMantle",
+      "triangles": 60,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_07_GuardShield",
+      "triangles": 40,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_08_NeckScarf",
+      "triangles": 48,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_09_Beard",
+      "triangles": 5,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_10_LongBeard",
+      "triangles": 5,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "NPC_ACCESSORY_11_Hammer",
+      "triangles": 24,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_House_Timber_A",
+      "triangles": 428,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_House_Timber_B",
+      "triangles": 428,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Inn_Lantern",
+      "triangles": 524,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Smithy",
+      "triangles": 464,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Herbalist",
+      "triangles": 548,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_VAL_Townhouse",
+      "triangles": 428,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_BellTower_Intact",
+      "triangles": 260,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_BellTower_Ruined",
+      "triangles": 220,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_VAL_Wall_4m",
+      "triangles": 264,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_VAL_Tower_Square",
+      "triangles": 192,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_VAL_Gate_Open",
+      "triangles": 168,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_VAL_Keep_Hall",
+      "triangles": 500,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Tree_Oak_A",
+      "triangles": 440,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Tree_Pine_A",
+      "triangles": 160,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_SIL_Tree_Silver_A",
+      "triangles": 440,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_CRA_Tree_Charred",
+      "triangles": 72,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Bush_Green",
+      "triangles": 126,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Bush_Harvest",
+      "triangles": 126,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_SIL_Bush_Silver",
+      "triangles": 126,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Grass_Clump",
+      "triangles": 32,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Flower_Clump",
+      "triangles": 140,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_SIL_Grass_Clump",
+      "triangles": 32,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Rock_00",
+      "triangles": 42,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Rock_01",
+      "triangles": 48,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Rock_02",
+      "triangles": 42,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_CRA_Rock_03",
+      "triangles": 48,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Log_Fallen",
+      "triangles": 64,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_EDL_Stump",
+      "triangles": 64,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Market_Stall",
+      "triangles": 384,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Lantern_Post",
+      "triangles": 108,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Festival_Lantern",
+      "triangles": 136,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Crate",
+      "triangles": 48,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Barrel",
+      "triangles": 144,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Fence_2m",
+      "triangles": 48,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ROAD_Signpost",
+      "triangles": 36,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_ERD_Campfire_Unlit",
+      "triangles": 300,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_VAL_Paving_2m",
+      "triangles": 60,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_VAL_Banner_Standard",
+      "triangles": 60,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_SIL_Primal_Altar",
+      "triangles": 180,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_SIL_Spring_Basin",
+      "triangles": 348,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_SIL_Ruined_Pillar",
+      "triangles": 56,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    },
+    {
+      "mesh": "ENV_CRA_DragonSpine_Ridge",
+      "triangles": 120,
+      "glb_obj_counts_match": true,
+      "normals_and_winding_valid": true
+    }
+  ],
+  "hair_revision_revalidated": true
+}

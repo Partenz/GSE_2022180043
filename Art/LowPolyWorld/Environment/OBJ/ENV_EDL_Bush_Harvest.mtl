@@ -1,0 +1,7 @@
+newmtl LP_leaf_light
+Kd 0.340000 0.460000 0.170000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

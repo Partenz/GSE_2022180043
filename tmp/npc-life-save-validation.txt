@@ -1,0 +1,14 @@
+{
+  "scope": "Source and coordinate/log regression analysis only; no C++ build or save round-trip execution",
+  "extent": 40,
+  "saveVersion": 4,
+  "logSamples": 0,
+  "previouslyRejectedNowAllowed": [],
+  "checks": [
+    "navigation and save validation share one bound",
+    "read and write use the updated validation",
+    "garden/hunting/forest coordinates allowed",
+    "out-of-range and non-finite coordinates rejected",
+    "v4 adds resident lives after existing v1-v3 prefixes"
+  ]
+}

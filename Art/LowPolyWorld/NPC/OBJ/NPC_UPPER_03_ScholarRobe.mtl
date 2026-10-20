@@ -1,0 +1,28 @@
+newmtl LP_cloth
+Kd 0.190000 0.300000 0.250000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_trim
+Kd 0.540000 0.330000 0.120000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_leather
+Kd 0.200000 0.095000 0.045000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_gold
+Kd 0.650000 0.400000 0.100000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

@@ -1,0 +1,163 @@
+{
+  "scope": "Source coordinates and collider/grid analysis; no game build, engine test, or rendering",
+  "towns": {
+    "erdin": {
+      "homes": 30,
+      "residents": 30,
+      "radius": 23,
+      "areaRatio": 2.5160523186682524
+    },
+    "valtern": {
+      "homes": 28,
+      "residents": 30,
+      "castleResidents": 2,
+      "centerX": 118,
+      "wallExtent": 25,
+      "areaRatio": 2.44140625
+    }
+  },
+  "facilities": {
+    "scale": 1.5862068965517242,
+    "areaRatio": 2.5160523186682524,
+    "garden": {
+      "width": 7.613793103448276,
+      "depth": 7.931034482758621,
+      "beds": 16,
+      "plants": 160
+    },
+    "market": {
+      "width": 11.10344827586207,
+      "depth": 10.310344827586206,
+      "stalls": 10
+    },
+    "keep": {
+      "width": 12,
+      "depth": 9,
+      "height": 205
+    }
+  },
+  "travel": {
+    "fromX": 23,
+    "toX": 93,
+    "walkingSeconds": 20,
+    "runningSeconds": 11.666666666666666
+  },
+  "dailyLifeDestinations": {
+    "erdin": [
+      [
+        8,
+        2
+      ],
+      [
+        0,
+        -20
+      ],
+      [
+        -20,
+        0
+      ],
+      [
+        -20,
+        -3
+      ],
+      [
+        30,
+        0
+      ],
+      [
+        0,
+        30
+      ],
+      [
+        -3,
+        4
+      ],
+      [
+        -8,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        20,
+        0
+      ],
+      [
+        0,
+        20
+      ]
+    ],
+    "valtern": [
+      [
+        0,
+        0.5
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        -7,
+        16
+      ],
+      [
+        -6,
+        6
+      ],
+      [
+        -22,
+        0
+      ],
+      [
+        22,
+        0
+      ],
+      [
+        0,
+        22
+      ],
+      [
+        0,
+        -22
+      ],
+      [
+        21,
+        -17
+      ],
+      [
+        0,
+        6
+      ],
+      [
+        0,
+        -4
+      ],
+      [
+        1.4,
+        -6
+      ],
+      [
+        -1.4,
+        -6
+      ]
+    ]
+  },
+  "checks": [
+    "58 house plots inside town boundaries and 2 residents in the keep",
+    "no house overlap",
+    "all 58 house door interaction points clear",
+    "all 58 house approaches connected to square",
+    "capital gates and courtyard clear",
+    "expanded market and garden do not overlap houses",
+    "castle entrance clear",
+    "capital NPC positions clear",
+    "intertown road clear",
+    "10 Erdin rotated stalls face the square with no canopy overlap",
+    "4 Valtern stalls and bell tower included in collision graph",
+    "daily-life workplaces/markets/gates/social destinations clear and connected in static layout",
+    "market central aisle and village east road clear",
+    "dashboard JavaScript syntax"
+  ]
+}

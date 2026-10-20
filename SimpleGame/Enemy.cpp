@@ -12,6 +12,7 @@ Enemy::Enemy(World& world) : WorldActor(world)
 
 void Enemy::Update(float dt)
 {
+    UpdateVisual(dt);
     if (m_World.m_Player->progress.dead)
     {
         return;
@@ -182,6 +183,26 @@ void Enemy::Draw(Renderer& r) const
                                   L"붉은비늘 도마뱀",
                                   L"화염 포식자"};
         r.Text(p.x - 36, p.y - 58, names[species], {0.9f, 0.7f, 0.5f});
+    }
+    ArtDrawRequest model;
+    model.asset = boss ? "AshGuardian" : "species:" + std::to_string(species);
+    model.origin = p;
+    model.zoom = z;
+    model.yaw = visualYaw;
+    model.instance = Id();
+    model.animation = visualAnimation;
+    model.opacity = hitFlash > 0 ? 0.65f : 1.0f;
+    if (r.DrawArtAsset(model))
+    {
+        const float width = (boss ? 68.0f : 46.0f) * z;
+        const float top = p.y - (boss ? 100.0f : 62.0f) * z;
+        r.Rect(p.x - width / 2, top, width, 4 * z, {0.13f, 0.16f, 0.15f});
+        r.Rect(p.x - width / 2,
+               top,
+               width * std::clamp(health / maxHealth, 0.0f, 1.0f),
+               4 * z,
+               {0.87f, 0.34f, 0.28f});
+        return;
     }
     if (species == 4)
     {

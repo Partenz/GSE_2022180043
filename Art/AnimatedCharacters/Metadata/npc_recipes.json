@@ -1,0 +1,908 @@
+{
+  "schema_version": 1,
+  "note": "Art-side proposals only. Runtime and save integration deferred. Each row is one named NPC, indices are per-slot and zero-based. -1 omits an optional mesh.",
+  "npcs": [
+    {
+      "npc_id": "erdin_00",
+      "display_name": "가렌 로우 / 사냥꾼",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 1,
+        "UPPER": 2,
+        "LOWER": 3,
+        "HEADGEAR": -1,
+        "ACCESSORY": 4
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_01",
+      "display_name": "마라 / 상인",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 3,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_02",
+      "display_name": "이보 / 재배자",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 6,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": 2,
+        "ACCESSORY": 2
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_03",
+      "display_name": "엘리안 / 기록 연구자",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 1,
+        "UPPER": 3,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_04",
+      "display_name": "네리 / 사냥꾼",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 4,
+        "UPPER": 2,
+        "LOWER": 3,
+        "HEADGEAR": -1,
+        "ACCESSORY": 4
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_05",
+      "display_name": "도란 / 대장장이",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 7,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_06",
+      "display_name": "세라 / 목수",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 2,
+        "UPPER": 1,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_07",
+      "display_name": "루카 / 제빵사",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": -1,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": 5,
+        "ACCESSORY": 0
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_08",
+      "display_name": "미렌 / 여관지기",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 0,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 0
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_09",
+      "display_name": "하린 / 약초상",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 3,
+        "UPPER": 6,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_10",
+      "display_name": "벤 / 마구장이",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 6,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_11",
+      "display_name": "오린 / 직조공",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 1,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_12",
+      "display_name": "레아 / 기록 수습생",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 4,
+        "UPPER": 3,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_13",
+      "display_name": "다온 / 도공",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 7,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_14",
+      "display_name": "에린 / 양봉가",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 2,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": 2,
+        "ACCESSORY": 2
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_15",
+      "display_name": "노아 / 재단사",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 5,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_16",
+      "display_name": "유나 / 제분사",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 0,
+        "UPPER": 1,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_17",
+      "display_name": "테오 / 석공",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 3,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_18",
+      "display_name": "로안 / 나무꾼",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 6,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_19",
+      "display_name": "리아 / 양치기",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 1,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_20",
+      "display_name": "핀 / 순찰대원",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 4,
+        "UPPER": 2,
+        "LOWER": 3,
+        "HEADGEAR": -1,
+        "ACCESSORY": 4
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_21",
+      "display_name": "아린 / 양조사",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 7,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_22",
+      "display_name": "이안 / 필경사",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 2,
+        "UPPER": 3,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_23",
+      "display_name": "소라 / 염색공",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 5,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_24",
+      "display_name": "휴고 / 수레 제작자",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 0,
+        "UPPER": 1,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_25",
+      "display_name": "엘라 / 치유사",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 3,
+        "UPPER": 6,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_26",
+      "display_name": "레온 / 사냥꾼",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 6,
+        "UPPER": 2,
+        "LOWER": 3,
+        "HEADGEAR": -1,
+        "ACCESSORY": 4
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_27",
+      "display_name": "마일로 / 농부",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 1,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": 2,
+        "ACCESSORY": 2
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_28",
+      "display_name": "니나 / 바구니 장인",
+      "region": "erdin",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 4,
+        "UPPER": 1,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "erdin_29",
+      "display_name": "카일 / 잡화상",
+      "region": "erdin",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 7,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_00",
+      "display_name": "성문 경비병",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": -1,
+        "UPPER": 4,
+        "LOWER": 2,
+        "HEADGEAR": 0,
+        "ACCESSORY": 7
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_01",
+      "display_name": "발테른 성도 상인",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 4,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_02",
+      "display_name": "발테른 성도 여관지기",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 7,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_03",
+      "display_name": "성채 시종",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 2,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_04",
+      "display_name": "로데릭 발테른 / 백작",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 0,
+        "UPPER": 5,
+        "LOWER": 0,
+        "HEADGEAR": 4,
+        "ACCESSORY": 6
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_05",
+      "display_name": "에드윈 발테른",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 1,
+        "UPPER": 4,
+        "LOWER": 2,
+        "HEADGEAR": -1,
+        "ACCESSORY": 5
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_06",
+      "display_name": "알도 / 석공",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 3,
+        "UPPER": 1,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_07",
+      "display_name": "브린 / 방어구 장인",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 6,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_08",
+      "display_name": "셀린 / 재봉사",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 1,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 0
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_09",
+      "display_name": "데릭 / 경비병",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": -1,
+        "UPPER": 4,
+        "LOWER": 2,
+        "HEADGEAR": 0,
+        "ACCESSORY": 7
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_10",
+      "display_name": "에바 / 약제사",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 7,
+        "UPPER": 6,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_11",
+      "display_name": "페른 / 조경사",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 2,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": 2,
+        "ACCESSORY": 2
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_12",
+      "display_name": "길 / 가죽 장인",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 5,
+        "UPPER": 1,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_13",
+      "display_name": "헬렌 / 빵집 주인",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": -1,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": 5,
+        "ACCESSORY": 0
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_14",
+      "display_name": "이리스 / 도서관 사서",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 3,
+        "UPPER": 3,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_15",
+      "display_name": "요한 / 종지기",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 6,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_16",
+      "display_name": "키라 / 상단원",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 1,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 0
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_17",
+      "display_name": "라스 / 목공",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 4,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_18",
+      "display_name": "메이 / 도예가",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 7,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_19",
+      "display_name": "니콜 / 직조공",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 2,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_20",
+      "display_name": "오웬 / 문서 배달부",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 5,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 0
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_21",
+      "display_name": "페트라 / 광부",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 0,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_22",
+      "display_name": "퀸 / 보석상",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 3,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_23",
+      "display_name": "로사 / 식료품상",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 6,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 3
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_24",
+      "display_name": "실라 / 양봉가",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 1,
+        "UPPER": 0,
+        "LOWER": 0,
+        "HEADGEAR": 2,
+        "ACCESSORY": 2
+      },
+      "palette_index": 2,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_25",
+      "display_name": "토린 / 제분사",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 4,
+        "UPPER": 1,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 3,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_26",
+      "display_name": "우나 / 치유사",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 7,
+        "UPPER": 6,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 2
+      },
+      "palette_index": 4,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_27",
+      "display_name": "베른 / 마구장이",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 2,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 4
+      },
+      "palette_index": 5,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_28",
+      "display_name": "윌 / 수레 장인",
+      "region": "valtern",
+      "parts": {
+        "BODY": 0,
+        "HAIR": 5,
+        "UPPER": 1,
+        "LOWER": 0,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 0,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    },
+    {
+      "npc_id": "valtern_29",
+      "display_name": "제나 / 식당 주인",
+      "region": "valtern",
+      "parts": {
+        "BODY": 1,
+        "HAIR": 0,
+        "UPPER": 0,
+        "LOWER": 1,
+        "HEADGEAR": -1,
+        "ACCESSORY": 1
+      },
+      "palette_index": 1,
+      "design_status": "visual proposal; unspecified gender and clothes are not story canon"
+    }
+  ],
+  "rig": "RIG_Humanoid_Common",
+  "part_catalog": "npc_rigged_part_catalog.json"
+}

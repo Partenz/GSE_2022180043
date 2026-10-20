@@ -92,15 +92,25 @@ double World::RoadDistance(double x, double y) const
         distance = (std::min)(distance, std::abs(localX));
         distance = (std::min)(distance, std::abs(std::abs(localX) - 8.0));
         distance = (std::min)(distance, std::abs(std::abs(localY) - 6.0));
+        distance = (std::min)(distance, std::abs(std::abs(localX) - 16.0));
+        distance = (std::min)(distance, std::abs(localY + 18.0));
+        distance = (std::min)(distance, std::abs(localY - 22.0));
     }
     if (std::hypot(x, y) <= LevelOne::SafeRadius)
     {
         // Cross streets and a circular promenade connect every residential district.
         distance = (std::min)(distance, std::abs(std::hypot(x, y) - 14.0) * 3.0);
+        distance = (std::min)(distance, std::abs(std::hypot(x, y) - 22.0) * 3.0);
+        distance = (std::min)(distance, std::abs(std::abs(x) - 14.0));
+        distance = (std::min)(distance, std::abs(std::abs(y) - 13.0));
         if (std::abs(x) < LevelOne::SafeRadius)
         {
             distance = (std::min)(distance, std::abs(std::abs(y) - 6.0));
         }
+    }
+    if (y >= LevelOne::ForestBoundaryY - 4 && y <= LevelOne::GardenY + 4)
+    {
+        distance = (std::min)(distance, std::abs(x));
     }
     return distance;
 }
@@ -114,8 +124,9 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
     const bool arena =
         std::hypot(static_cast<double>(x) - LevelOne::BossX, static_cast<double>(y)) < 6.0;
     const bool workplace =
-        std::hypot(static_cast<double>(x) - 20.0, static_cast<double>(y)) < 3.0 ||
-        std::hypot(static_cast<double>(x), static_cast<double>(y) + 20.0) < 3.0 ||
+        std::hypot(static_cast<double>(x) - LevelOne::HuntingX, static_cast<double>(y)) < 3.0 ||
+        std::hypot(static_cast<double>(x) - LevelOne::ForestBoundaryX,
+                   static_cast<double>(y) - LevelOne::ForestBoundaryY) < 4.0 ||
         std::hypot(static_cast<double>(x) - LevelOne::GardenX,
                    static_cast<double>(y) - LevelOne::GardenY) < LevelOne::GardenClearRadius;
     Tile tile = {
@@ -212,8 +223,9 @@ Tile World::Generate(Coord x, Coord y) const
         if (std::hypot(static_cast<double>(x), static_cast<double>(y)) <
                 LevelOne::SafeRadius + 1.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::BossX, static_cast<double>(y)) < 6.0 ||
-            std::hypot(static_cast<double>(x) - 20.0, static_cast<double>(y)) < 3.0 ||
-            std::hypot(static_cast<double>(x), static_cast<double>(y) + 20.0) < 3.0 ||
+            std::hypot(static_cast<double>(x) - LevelOne::HuntingX, static_cast<double>(y)) < 3.0 ||
+            std::hypot(static_cast<double>(x) - LevelOne::ForestBoundaryX,
+                       static_cast<double>(y) - LevelOne::ForestBoundaryY) < 4.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::GardenX,
                        static_cast<double>(y) - LevelOne::GardenY) < LevelOne::GardenClearRadius ||
             LevelOne::InCapital(x, y, 2.0) || tile.ground == Ground::Water ||
@@ -375,8 +387,18 @@ void World::Stream()
     const Coord cy = ChunkAt(m_CameraY);
     for (auto it = m_Chunks.begin(); it != m_Chunks.end();)
     {
-        const bool villageChunk = it->first.first >= -1 && it->first.first <= 0 &&
-                                  it->first.second >= -1 && it->first.second <= 0;
+        // NPCs simulate off camera. Keep loaded settlement/navigation chunks resident,
+        // otherwise every off-screen footstep would unload/recreate the same terrain actors.
+        const auto overlaps = [&](double x, double y, double extent)
+        {
+            return it->first.first >= ChunkAt(x - extent) &&
+                   it->first.first <= ChunkAt(x + extent) &&
+                   it->first.second >= ChunkAt(y - extent) &&
+                   it->first.second <= ChunkAt(y + extent);
+        };
+        const bool villageChunk =
+            overlaps(0, 0, LevelOne::CitizenNavigationExtent) ||
+            overlaps(LevelOne::CapitalX, LevelOne::CapitalY, LevelOne::CapitalWallExtent);
         if (!villageChunk &&
             (std::abs(it->first.first - cx) > radius || std::abs(it->first.second - cy) > radius))
         {
@@ -523,8 +545,9 @@ ActorId World::FindInteraction()
         {
             continue;
         }
-        const double d = std::hypot(m_Player->X() - actor->X(), m_Player->Y() - actor->Y());
-        if (d < distance && CanReach(actor->X(), actor->Y()))
+        const Position2D target = actor->InteractionPosition();
+        const double d = std::hypot(m_Player->X() - target.x, m_Player->Y() - target.y);
+        if (d < distance && CanReach(target.x, target.y))
         {
             nearest = actor->Id();
             distance = d;
@@ -645,8 +668,15 @@ Point World::Project(double x, double y, float height) const
 {
     const double dx = x - m_CameraX;
     const double dy = y - m_CameraY;
+    if (m_TopDownPass)
+    {
+        return {m_TopDownCenter.x + static_cast<float>(dx) * 32.0f * m_Zoom,
+                m_TopDownCenter.y + static_cast<float>(dy) * 32.0f * m_Zoom,
+                height};
+    }
     return {m_Width * 0.5f + static_cast<float>(dx - dy) * 32.0f * m_Zoom,
-            m_Height * 0.52f + static_cast<float>(dx + dy) * 16.0f * m_Zoom - height * m_Zoom};
+            m_Height * 0.52f + static_cast<float>(dx + dy) * 16.0f * m_Zoom - height * m_Zoom,
+            height};
 }
 
 void World::Diamond(Renderer& r, double x, double y, float radius, Color color)
@@ -929,8 +959,9 @@ void World::DrawTerrain(Renderer& r, const TerrainChunkActor& chunk)
     const Point center = Project(chunk.X() + 7.5, chunk.Y() + 7.5);
     const float halfWidth = ChunkSize * 32.0f * m_Zoom;
     const float halfHeight = ChunkSize * 16.0f * m_Zoom;
-    if (center.x + halfWidth < -110 * m_Zoom || center.x - halfWidth > m_Width + 110 * m_Zoom ||
-        center.y + halfHeight < -40 * m_Zoom || center.y - halfHeight > m_Height + 150 * m_Zoom)
+    if (!m_TopDownPass &&
+        (center.x + halfWidth < -110 * m_Zoom || center.x - halfWidth > m_Width + 110 * m_Zoom ||
+         center.y + halfHeight < -40 * m_Zoom || center.y - halfHeight > m_Height + 150 * m_Zoom))
     {
         return;
     }
@@ -940,6 +971,11 @@ void World::DrawTerrain(Renderer& r, const TerrainChunkActor& chunk)
         {
             const double worldX = static_cast<double>(x) + offsetX;
             const double worldY = static_cast<double>(y) + offsetY;
+            if (m_TopDownPass && (std::abs(worldX - m_CameraX) > MiniMapHalfExtent + 1 ||
+                                  std::abs(worldY - m_CameraY) > MiniMapHalfExtent + 1))
+            {
+                continue;
+            }
             const Point p = Project(worldX, worldY);
             if (p.x < -110 * m_Zoom || p.x > m_Width + 110 * m_Zoom || p.y < -40 * m_Zoom ||
                 p.y > m_Height + 150 * m_Zoom)
@@ -1021,11 +1057,6 @@ void World::DrawHUD(Renderer& r)
            L"기록석 " + std::to_wstring(m_Records) + L"  ·  밝힌 성소 " +
                std::to_wstring(m_Shrines),
            muted);
-
-    if (wide)
-    {
-        DrawMiniMap(r);
-    }
 
     const Actor* target = m_Scene.Get(FindInteraction());
     if (target && m_Dialog == 0 && m_ObjectMessage.empty() && !m_Player->progress.dead)

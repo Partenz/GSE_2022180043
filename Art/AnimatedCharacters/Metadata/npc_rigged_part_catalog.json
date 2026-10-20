@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "none_index": -1,
+  "slots": [
+    "BODY",
+    "HAIR",
+    "UPPER",
+    "LOWER",
+    "HEADGEAR",
+    "ACCESSORY"
+  ],
+  "parts": [
+    {
+      "slot": "BODY",
+      "index": 0,
+      "mesh": "NPC_BODY_00_Male",
+      "glb": "NPC/Parts_GLB/NPC_BODY_00_Male.glb",
+      "triangles": 428,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "BODY",
+      "index": 1,
+      "mesh": "NPC_BODY_01_Female",
+      "glb": "NPC/Parts_GLB/NPC_BODY_01_Female.glb",
+      "triangles": 428,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HAIR",
+      "index": 0,
+      "mesh": "NPC_HAIR_00_ShortCrop",
+      "glb": "NPC/Parts_GLB/NPC_HAIR_00_ShortCrop.glb",
+      "triangles": 150,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HAIR",
+      "index": 1,
+      "mesh": "NPC_HAIR_01_SidePart",
+      "glb": "NPC/Parts_GLB/NPC_HAIR_01_SidePart.glb",
+      "triangles": 150,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HAIR",
+      "index": 2,
+      "mesh": "NPC_HAIR_02_LongStraight",
+      "glb": "NPC/Parts_GLB/NPC_HAIR_02_LongStraight.glb",
+      "triangles": 442,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HAIR",
+      "index": 3,
+      "mesh": "NPC_HAIR_03_Ponytail",
+      "glb": "NPC/Parts_GLB/NPC_HAIR_03_Ponytail.glb",
+      "triangles": 186,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HAIR",
+      "index": 4,
+      "mesh": "NPC_HAIR_04_Braided",
+      "glb": "NPC/Parts_GLB/NPC_HAIR_04_Braided.glb",
+      "triangles": 646,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HAIR",
+      "index": 5,
+      "mesh": "NPC_HAIR_05_Bob",
+      "glb": "NPC/Parts_GLB/NPC_HAIR_05_Bob.glb",
+      "triangles": 442,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HAIR",
+      "index": 6,
+      "mesh": "NPC_HAIR_06_Bun",
+      "glb": "NPC/Parts_GLB/NPC_HAIR_06_Bun.glb",
+      "triangles": 114,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HAIR",
+      "index": 7,
+      "mesh": "NPC_HAIR_07_WavyLong",
+      "glb": "NPC/Parts_GLB/NPC_HAIR_07_WavyLong.glb",
+      "triangles": 442,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "UPPER",
+      "index": 0,
+      "mesh": "NPC_UPPER_00_ClothTunic",
+      "glb": "NPC/Parts_GLB/NPC_UPPER_00_ClothTunic.glb",
+      "triangles": 1098,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "UPPER",
+      "index": 1,
+      "mesh": "NPC_UPPER_01_WorkApron",
+      "glb": "NPC/Parts_GLB/NPC_UPPER_01_WorkApron.glb",
+      "triangles": 1262,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "UPPER",
+      "index": 2,
+      "mesh": "NPC_UPPER_02_HunterLeather",
+      "glb": "NPC/Parts_GLB/NPC_UPPER_02_HunterLeather.glb",
+      "triangles": 1234,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "UPPER",
+      "index": 3,
+      "mesh": "NPC_UPPER_03_ScholarRobe",
+      "glb": "NPC/Parts_GLB/NPC_UPPER_03_ScholarRobe.glb",
+      "triangles": 1138,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "UPPER",
+      "index": 4,
+      "mesh": "NPC_UPPER_04_GuardArmor",
+      "glb": "NPC/Parts_GLB/NPC_UPPER_04_GuardArmor.glb",
+      "triangles": 1570,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "UPPER",
+      "index": 5,
+      "mesh": "NPC_UPPER_05_NobleCoat",
+      "glb": "NPC/Parts_GLB/NPC_UPPER_05_NobleCoat.glb",
+      "triangles": 1378,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "UPPER",
+      "index": 6,
+      "mesh": "NPC_UPPER_06_HealerVest",
+      "glb": "NPC/Parts_GLB/NPC_UPPER_06_HealerVest.glb",
+      "triangles": 1186,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "LOWER",
+      "index": 0,
+      "mesh": "NPC_LOWER_00_TrousersBoots",
+      "glb": "NPC/Parts_GLB/NPC_LOWER_00_TrousersBoots.glb",
+      "triangles": 896,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "LOWER",
+      "index": 1,
+      "mesh": "NPC_LOWER_01_SkirtBoots",
+      "glb": "NPC/Parts_GLB/NPC_LOWER_01_SkirtBoots.glb",
+      "triangles": 1116,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "LOWER",
+      "index": 2,
+      "mesh": "NPC_LOWER_02_PlateGreaves",
+      "glb": "NPC/Parts_GLB/NPC_LOWER_02_PlateGreaves.glb",
+      "triangles": 1088,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "LOWER",
+      "index": 3,
+      "mesh": "NPC_LOWER_03_TravelLeggings",
+      "glb": "NPC/Parts_GLB/NPC_LOWER_03_TravelLeggings.glb",
+      "triangles": 1016,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HEADGEAR",
+      "index": 0,
+      "mesh": "NPC_HEADGEAR_00_IronHelmet",
+      "glb": "NPC/Parts_GLB/NPC_HEADGEAR_00_IronHelmet.glb",
+      "triangles": 92,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HEADGEAR",
+      "index": 1,
+      "mesh": "NPC_HEADGEAR_01_ClothHood",
+      "glb": "NPC/Parts_GLB/NPC_HEADGEAR_01_ClothHood.glb",
+      "triangles": 116,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HEADGEAR",
+      "index": 2,
+      "mesh": "NPC_HEADGEAR_02_StrawHat",
+      "glb": "NPC/Parts_GLB/NPC_HEADGEAR_02_StrawHat.glb",
+      "triangles": 116,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HEADGEAR",
+      "index": 3,
+      "mesh": "NPC_HEADGEAR_03_SoftCap",
+      "glb": "NPC/Parts_GLB/NPC_HEADGEAR_03_SoftCap.glb",
+      "triangles": 72,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HEADGEAR",
+      "index": 4,
+      "mesh": "NPC_HEADGEAR_04_Circlet",
+      "glb": "NPC/Parts_GLB/NPC_HEADGEAR_04_Circlet.glb",
+      "triangles": 68,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "HEADGEAR",
+      "index": 5,
+      "mesh": "NPC_HEADGEAR_05_BakerCap",
+      "glb": "NPC/Parts_GLB/NPC_HEADGEAR_05_BakerCap.glb",
+      "triangles": 228,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 0,
+      "mesh": "NPC_ACCESSORY_00_Satchel",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_00_Satchel.glb",
+      "triangles": 36,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 1,
+      "mesh": "NPC_ACCESSORY_01_ToolBelt",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_01_ToolBelt.glb",
+      "triangles": 60,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 2,
+      "mesh": "NPC_ACCESSORY_02_HerbPouch",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_02_HerbPouch.glb",
+      "triangles": 96,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 3,
+      "mesh": "NPC_ACCESSORY_03_ScrollCase",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_03_ScrollCase.glb",
+      "triangles": 56,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 4,
+      "mesh": "NPC_ACCESSORY_04_Quiver",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_04_Quiver.glb",
+      "triangles": 184,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 5,
+      "mesh": "NPC_ACCESSORY_05_ShortCape",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_05_ShortCape.glb",
+      "triangles": 12,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 6,
+      "mesh": "NPC_ACCESSORY_06_NobleMantle",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_06_NobleMantle.glb",
+      "triangles": 60,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 7,
+      "mesh": "NPC_ACCESSORY_07_GuardShield",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_07_GuardShield.glb",
+      "triangles": 40,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 8,
+      "mesh": "NPC_ACCESSORY_08_NeckScarf",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_08_NeckScarf.glb",
+      "triangles": 48,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 9,
+      "mesh": "NPC_ACCESSORY_09_Beard",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_09_Beard.glb",
+      "triangles": 5,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 10,
+      "mesh": "NPC_ACCESSORY_10_LongBeard",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_10_LongBeard.glb",
+      "triangles": 5,
+      "rig": "RIG_Humanoid_Common"
+    },
+    {
+      "slot": "ACCESSORY",
+      "index": 11,
+      "mesh": "NPC_ACCESSORY_11_Hammer",
+      "glb": "NPC/Parts_GLB/NPC_ACCESSORY_11_Hammer.glb",
+      "triangles": 24,
+      "rig": "RIG_Humanoid_Common"
+    }
+  ],
+  "rules": {
+    "body_height_m": 1.8,
+    "head_height_m": 0.6,
+    "heads_tall": 3,
+    "shared_origin": "ground center",
+    "export_up": "+Y",
+    "export_front": "+Z",
+    "handedness": "right",
+    "units": "meters",
+    "headgear_hides_hair": [
+      0,
+      1,
+      5
+    ],
+    "cloth_and_armor_mutually_exclusive": "UPPER selects one",
+    "hair_and_body_gender": "all hair and outfits fit both BODY indices",
+    "palette_channels": [
+      "skin",
+      "hair",
+      "cloth",
+      "trim"
+    ],
+    "none_allowed": [
+      "HAIR",
+      "HEADGEAR",
+      "ACCESSORY"
+    ]
+  },
+  "rig_library": "NPC/NPC_RiggedParts.blend",
+  "shared_animation_glb": "NPC/NPC_CommonRig.glb",
+  "joint_mapping": "Resolve by joint name, never assume glTF joint array order"
+}

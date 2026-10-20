@@ -18,6 +18,13 @@ void World::UpdateVillage(float dt)
     {
         citizen->Update(dt);
     }
+    for (auto* npc : m_Scene.FindAll<NPCActor>())
+    {
+        if (npc->life.enabled)
+        {
+            npc->Update(dt);
+        }
+    }
     m_VillageLogTimer += dt;
     for (auto* legacy : m_Scene.FindAll<LegacyNPC>())
     {
@@ -51,6 +58,23 @@ void World::UpdateVillage(float dt)
                 " goods=" + std::to_string(s.goods) + " insight=" + std::to_string(s.insight));
         }
         m_VillageCpuTotal = 0;
+        for (const auto* npc : m_Scene.FindAll<NPCActor>())
+        {
+            if (!npc->life.enabled)
+            {
+                continue;
+            }
+            const auto& state = npc->life.state;
+            RenderProfiler::Event(
+                "npc_snapshot key=" + state.key + " phase=" + std::to_string(state.activity) +
+                " x=" + std::to_string(npc->X()) + " y=" + std::to_string(npc->Y()) +
+                " energy=" + std::to_string(state.energy) +
+                " coins=" + std::to_string(state.coins) + " goods=" + std::to_string(state.goods) +
+                " materials=" + std::to_string(state.materials) + " health=" +
+                std::to_string(state.health) + " insight=" + std::to_string(state.insight) +
+                " cycles=" + std::to_string(state.cycles) +
+                " trades=" + std::to_string(state.trades));
+        }
         m_VillageCpuMax = 0;
         m_VillageUpdates = 0;
     }
@@ -62,7 +86,9 @@ void World::VillageCommand(int command)
     {
         return;
     }
-    if (std::hypot(m_Player->X() - 8, m_Player->Y() - 2) > 2.6 || !CanReach(8, 2))
+    if (std::abs(m_Player->X() - LevelOne::MarketX) > LevelOne::MarketWidth / 2 ||
+        std::abs(m_Player->Y() - LevelOne::MarketY) > LevelOne::MarketDepth / 2 ||
+        !Walkable(m_Player->X(), m_Player->Y()))
     {
         Notify(L"에르딘 시장 가까이에서 거래할 수 있습니다. N으로 주민 현황을 확인하세요.");
         return;

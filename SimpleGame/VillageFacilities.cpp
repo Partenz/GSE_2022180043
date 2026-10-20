@@ -1,9 +1,11 @@
 #include "stdafx.h"
 #include "World.h"
+#include <algorithm>
+#include <cmath>
 
 VillageFacilityActor::VillageFacilityActor(
-    World& world, VillageFacilityKind kind, double x, double y, int variant)
-    : WorldActor(world), m_Kind(kind), m_Variant(variant)
+    World& world, VillageFacilityKind kind, double x, double y, int variant, int quarterTurns)
+    : WorldActor(world), m_Kind(kind), m_Variant(variant), m_QuarterTurns(quarterTurns % 4)
 {
     SetLocalPosition(x, y);
     tickEnabled = false;
@@ -15,8 +17,10 @@ VillageFacilityActor::VillageFacilityActor(
         kind == VillageFacilityKind::MarketStall || kind == VillageFacilityKind::BellTower;
     if (kind == VillageFacilityKind::MarketStall)
     {
-        SetCollisionBox(1.15, 0.65);
-        depthOffset = 0.65;
+        const bool sideways = m_QuarterTurns % 2 != 0;
+        drawHalfSize = sideways ? Position2D{0.65, 1.15} : Position2D{1.15, 0.65};
+        SetCollisionBox(drawHalfSize.x, drawHalfSize.y);
+        depthOffset = drawHalfSize.y;
     }
     if (kind == VillageFacilityKind::BellTower)
     {
@@ -30,6 +34,12 @@ void VillageFacilityActor::Draw(Renderer& r) const
     const float z = m_World.m_Zoom;
     auto at = [&](double x, double y, float h = 0)
     {
+        for (int turn = 0; turn < m_QuarterTurns; ++turn)
+        {
+            const double oldX = x;
+            x = -y;
+            y = oldX;
+        }
         return m_World.Project(X() + x, Y() + y, h);
     };
     auto ground = [&](double x, double y, double w, double d, Color color)
@@ -40,16 +50,28 @@ void VillageFacilityActor::Draw(Renderer& r) const
     {
         const Color dark{color.r * 0.63f, color.g * 0.63f, color.b * 0.63f, color.a};
         const Color light{color.r * 1.12f, color.g * 1.12f, color.b * 1.12f, color.a};
-        r.GradientQuad({at(x + w, y, bottom),
-                        at(x + w, y + d, bottom),
-                        at(x + w, y + d, top),
-                        at(x + w, y, top)},
-                       {dark, dark, color, color});
-        r.GradientQuad({at(x, y + d, bottom),
-                        at(x + w, y + d, bottom),
-                        at(x + w, y + d, top),
-                        at(x, y + d, top)},
-                       {color, dark, light, light});
+        auto face = [&](double ax, double ay, double bx, double by, double nx, double ny)
+        {
+            for (int turn = 0; turn < m_QuarterTurns; ++turn)
+            {
+                const double previous = nx;
+                nx = -ny;
+                ny = previous;
+            }
+            if (nx + ny <= 0)
+            {
+                return;
+            }
+            const Color lower = nx > 0 ? dark : color;
+            const Color upper = nx > 0 ? color : light;
+            r.GradientQuad(
+                {at(ax, ay, bottom), at(bx, by, bottom), at(bx, by, top), at(ax, ay, top)},
+                {lower, lower, upper, upper});
+        };
+        face(x, y, x + w, y, 0, -1);
+        face(x, y, x, y + d, -1, 0);
+        face(x + w, y, x + w, y + d, 1, 0);
+        face(x, y + d, x + w, y + d, 0, 1);
         r.Polygon({at(x, y, top), at(x + w, y, top), at(x + w, y + d, top), at(x, y + d, top)},
                   light);
     };
@@ -57,19 +79,24 @@ void VillageFacilityActor::Draw(Renderer& r) const
     const Color stone{0.55f, 0.55f, 0.49f};
     if (m_Kind == VillageFacilityKind::Garden)
     {
-        // 4.8 x 5.0 world units, divided into beds with walkable irrigation lanes.
-        ground(-2.4, -2.5, 4.8, 5.0, {0.42f, 0.34f, 0.23f});
-        for (int row = 0; row < 5; ++row)
+        const double scale = LevelOne::FacilityScale;
+        ground(-LevelOne::GardenWidth / 2,
+               -LevelOne::GardenDepth / 2,
+               LevelOne::GardenWidth,
+               LevelOne::GardenDepth,
+               {0.42f, 0.34f, 0.23f});
+        for (int row = 0; row < LevelOne::GardenRows; ++row)
         {
-            const double y = -2.2 + row * 0.9;
+            const double y = -2.2 * scale + row * (4.5 * scale / LevelOne::GardenRows);
             for (int side = 0; side < 2; ++side)
             {
-                const double x = side == 0 ? -2.1 : 0.35;
-                ground(x, y, 1.75, 0.65, {0.25f, 0.18f, 0.11f});
-                r.Line(at(x, y + 0.57), at(x + 1.75, y + 0.57), 2 * z, {0.53f, 0.37f, 0.21f});
-                for (int plant = 0; plant < 6; ++plant)
+                const double x = (side == 0 ? -2.1 : 0.35) * scale;
+                const double bedWidth = 1.75 * scale;
+                ground(x, y, bedWidth, 0.65, {0.25f, 0.18f, 0.11f});
+                r.Line(at(x, y + 0.57), at(x + bedWidth, y + 0.57), 2 * z, {0.53f, 0.37f, 0.21f});
+                for (int plant = 0; plant < LevelOne::GardenPlantsPerBed; ++plant)
                 {
-                    const double px = x + 0.15 + plant * 0.28;
+                    const double px = x + (plant + 0.5) * bedWidth / LevelOne::GardenPlantsPerBed;
                     const double py = y + 0.32;
                     const float height = 8.0f + (plant + row) % 3 * 2.0f;
                     r.Ellipse(at(px, py), 5 * z, 2 * z, {0.06f, 0.09f, 0.04f, 0.35f});
@@ -89,29 +116,36 @@ void VillageFacilityActor::Draw(Renderer& r) const
                 }
             }
         }
-        ground(-0.17, -2.4, 0.34, 4.8, {0.16f, 0.33f, 0.35f});
-        r.Line(at(-0.09, -2.3), at(-0.09, 2.3), 1 * z, {0.56f, 0.74f, 0.67f, 0.65f});
+        ground(-0.17 * scale, -2.4 * scale, 0.34 * scale, 4.8 * scale, {0.16f, 0.33f, 0.35f});
+        r.Line(at(-0.09 * scale, -2.3 * scale),
+               at(-0.09 * scale, 2.3 * scale),
+               1 * z,
+               {0.56f, 0.74f, 0.67f, 0.65f});
         for (int bridge = 0; bridge < 3; ++bridge)
         {
-            ground(-0.25, -1.55 + bridge * 1.65, 0.5, 0.2, wood);
+            ground(-0.25 * scale, (-1.55 + bridge * 1.65) * scale, 0.5 * scale, 0.2, wood);
         }
         // Low boundary rails leave the central entrance open.
         for (int side : {-1, 1})
         {
-            r.Line(at(side * 2.35, -2.4, 12), at(side * 2.35, 2.4, 12), 2 * z, wood);
-            for (int post = 0; post < 6; ++post)
+            r.Line(at(side * 2.35 * scale, -2.4 * scale, 12),
+                   at(side * 2.35 * scale, 2.4 * scale, 12),
+                   2 * z,
+                   wood);
+            const int posts = static_cast<int>(std::ceil(6 * scale));
+            for (int post = 0; post < posts; ++post)
             {
-                const double y = -2.4 + post * 0.96;
-                r.Line(at(side * 2.35, y), at(side * 2.35, y, 18), 3 * z, wood);
+                const double y = (-2.4 + post * 4.8 / (posts - 1)) * scale;
+                r.Line(at(side * 2.35 * scale, y), at(side * 2.35 * scale, y, 18), 3 * z, wood);
             }
         }
-        box(1.6, 2.0, 0.4, 0.35, 0, 12, wood);
+        box(1.6 * scale, 2.0 * scale, 0.4, 0.35, 0, 12, wood);
     }
-    else if (m_Kind == VillageFacilityKind::MarketSquare ||
-             m_Kind == VillageFacilityKind::TowerSquare)
+    else if (m_Kind == VillageFacilityKind::TowerSquare)
     {
-        const double w = m_Kind == VillageFacilityKind::MarketSquare ? 7.0 : 3.4;
-        const double d = m_Kind == VillageFacilityKind::MarketSquare ? 6.5 : 3.4;
+        // The market uses the ordinary generated village terrain; only the tower is paved.
+        const double w = 3.4;
+        const double d = 3.4;
         ground(-w / 2, -d / 2, w, d, {0.44f, 0.43f, 0.37f});
         for (int row = 0; row < static_cast<int>(d * 2); ++row)
         {
@@ -120,8 +154,8 @@ void VillageFacilityActor::Draw(Renderer& r) const
                 const float tint = ((row * 7 + col * 3) % 5) * 0.018f;
                 ground(-w / 2 + col * 0.5 + 0.025,
                        -d / 2 + row * 0.5 + 0.025,
-                       0.45,
-                       0.45,
+                       (std::min)(0.45, w - col * 0.5 - 0.025),
+                       (std::min)(0.45, d - row * 0.5 - 0.025),
                        {0.52f + tint, 0.50f + tint, 0.43f + tint});
             }
         }

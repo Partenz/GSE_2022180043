@@ -29,7 +29,7 @@
 </div><div class="scroll"><table><thead><tr><th>이름 / 종류</th><th>활동</th><th>목표</th><th>체력</th><th>소지금</th><th>물품</th><th>깨달음</th><th>좌표</th></tr></thead><tbody id="npcs"></tbody></table><div id="empty" class="empty">아직 받은 상태가 없습니다.</div></div>
 <div class="footer">행을 선택하면 상세 상태를 볼 수 있습니다. ‘—’는 해당 NPC가 시뮬레이션하지 않는 값입니다.</div></section>
 <aside class="panel"><h2>선택한 NPC</h2><div id="detail" class="muted">목록에서 주민을 선택하세요.</div></aside></div>
-<div class="footer">0.5초 간격 JSON 수신 · 에르딘과 발테른 성도를 표시합니다. 성도 주민의 독립 경제는 아직 시뮬레이션하지 않습니다. 몹은 현재 활성화된 살아 있는 적과 스토리 드래곤을 합산합니다. 사냥감과 연출용 군대는 제외합니다.</div>
+<div class="footer">0.5초 간격 JSON 수신 · 두 마을 주민의 직업·활동·목적지·자산과 시장 거래를 표시합니다. 몹은 현재 활성화된 살아 있는 적과 스토리 드래곤을 합산합니다. 사냥감과 연출용 군대는 제외합니다.</div>
 <details class="raw"><summary>수신 JSON 메시지 확인</summary><button id="download" disabled>현재 JSON 저장</button><pre id="json">메시지 대기 중</pre></details>
 </main>
 <script>
@@ -54,7 +54,7 @@ function renderVillages(){
   const card=node('article',null,'village');const head=node('div',null,'head');
   head.append(node('h3',village.name),node('span',village.economySimulated===false?'성도 · 성채':village.food===0?'식량 부족':village.herbs===0?'약초 부족':'생활 유지','pill'));
   const metrics=node('div',null,'metrics');
-  metrics.append(metric('소속 NPC',village.npcs),metric('시장 자금',village.treasury),metric('누적 거래',village.trades),metric('식량',village.food),metric('약초',village.herbs),metric('사냥감',village.prey));
+  metrics.append(metric('소속 NPC',village.npcs),metric('주민 주택',village.homes),metric('시장 자금',village.treasury),metric('누적 거래',village.trades),metric('식량',village.food),metric('약초',village.herbs),metric('사냥감',village.prey));
   const bar=node('div',null,'bar');const fill=node('i');fill.style.width=Math.max(0,Math.min(100,village.citizenHealthPercent??0))+'%';bar.append(fill);
   card.append(head,metrics,bar,node('small','주요 주민 체력 '+number(village.citizenHealthPercent)+'% · 표시 중 '+village.healthSampleCount+'명 기준'),node('div','주민 자산 '+number(village.citizenCoins)+'닢 · 깨달음 합계 '+number(village.citizenInsight),'muted'),node('div','축제 지원 '+(village.festivalSupported==null?'해당 없음':village.festivalSupported?'완료':'대기')+' · 복구 '+(village.restoration==null?'해당 없음':village.restoration+'/3'),'muted'),node('small','현재 이야기: '+village.questName));
   $('villages').append(card);
@@ -67,7 +67,9 @@ function renderDetail(){
  if(!npc){$('detail').textContent=selectedId?'현재 세계에 해당 NPC가 없습니다.':'목록에서 주민을 선택하세요.';return;}
  $('detail').append(node('h3',npc.name));const dl=node('dl');
  const village=snapshot.villages.find(v=>v.id===npc.villageId);
- const fields=[['종류',typeNames[npc.type]],['소속',village?.name??'없음'],['표시 상태',npc.visible?'화면 표시 가능':'스토리상 숨김'],['직업',npc.profession],['목표',npc.goal],['활동',npc.activity],['체력',npc.health==null?'—':number(npc.health)+' / '+number(npc.maxHealth)],['소지금',number(npc.coins)],['물품',number(npc.goods)],['깨달음',number(npc.insight)],['작업 진행',number(npc.work)],['좌표',number(npc.x)+', '+number(npc.y)]];
+ const fields=[['종류',typeNames[npc.type]],['주택',npc.home?(npc.home.name??(npc.home.number+'번 주택'))+' ('+number(npc.home.x)+', '+number(npc.home.y)+')':'없음'],['소속',village?.name??'없음'],['표시 상태',npc.visible?'화면 표시 가능':'스토리상 숨김'],['직업',npc.profession],['목표',npc.goal],['활동',npc.activity],['체력',npc.health==null?'—':number(npc.health)+' / '+number(npc.maxHealth)],['소지금',number(npc.coins)],['물품',number(npc.goods)],['깨달음',number(npc.insight)],['작업 진행',number(npc.work)],['좌표',number(npc.x)+', '+number(npc.y)]];
+ if(npc.energy!=null)fields.push(['기력',number(npc.energy)],['작업 재료',number(npc.materials)],['누적 거래',number(npc.trades)]);
+ if(npc.destination)fields.push(['목적지 좌표',number(npc.destination.x)+', '+number(npc.destination.y)]);
  if(npc.type==='legacy')fields.push(['세대',npc.generation],['이전 삶의 레벨',npc.level],['새 삶의 시간',number(npc.ageSeconds)+'초'],['성격',npc.personality],['행동 패턴',npc.pattern],['감정',npc.emotion]);
  for(const [label,v] of fields)dl.append(node('dt',label),node('dd',value(v)));
  $('detail').append(dl);

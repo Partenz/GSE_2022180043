@@ -59,13 +59,18 @@ class VillageFacilityActor : public WorldActor
 {
 public:
 
-    VillageFacilityActor(
-        World& world, VillageFacilityKind kind, double x, double y, int variant = 0);
+    VillageFacilityActor(World& world,
+                         VillageFacilityKind kind,
+                         double x,
+                         double y,
+                         int variant = 0,
+                         int quarterTurns = 0);
     void Draw(Renderer& renderer) const override;
 
 private:
 
     VillageFacilityKind m_Kind;
     int m_Variant;
+    int m_QuarterTurns;
     friend class World;
 };

@@ -8,8 +8,8 @@
 
 namespace
 {
-    const Position2D Sites[] = {{8, 2},
-                                {20, 0},
+    const Position2D Sites[] = {{LevelOne::MarketX, LevelOne::MarketY},
+                                {LevelOne::HuntingX, 0},
                                 {LevelOne::GardenX, LevelOne::GardenY},
                                 {LevelOne::ForestBoundaryX, LevelOne::ForestBoundaryY},
                                 {-8, 4}};
@@ -88,19 +88,22 @@ bool CitizenActor::Travel(Position2D destination, float dt)
         // Bounded cardinal BFS; shared terrain/colliders, never the player's flow field.
         using Cell = std::pair<int, int>;
         const Cell start{static_cast<int>(std::round(X())), static_cast<int>(std::round(Y()))};
-        const Cell goal{static_cast<int>(destination.x), static_cast<int>(destination.y)};
+        const Cell goal{static_cast<int>(std::round(destination.x)),
+                        static_cast<int>(std::round(destination.y))};
         std::queue<Cell> open;
         std::map<Cell, Cell> previous;
         open.push(start);
         previous[start] = start;
-        while (!open.empty() && previous.count(goal) == 0 && previous.size() < 2401)
+        while (!open.empty() && previous.count(goal) == 0 &&
+               previous.size() < LevelOne::CitizenNavigationCellLimit)
         {
             const Cell cell = open.front();
             open.pop();
             for (const Cell step : {Cell{1, 0}, Cell{-1, 0}, Cell{0, 1}, Cell{0, -1}})
             {
                 const Cell next{cell.first + step.first, cell.second + step.second};
-                if (std::abs(next.first) > 24 || std::abs(next.second) > 24 ||
+                if (std::abs(next.first) > LevelOne::CitizenNavigationExtent ||
+                    std::abs(next.second) > LevelOne::CitizenNavigationExtent ||
                     previous.count(next) || !m_World.Walkable(next.first, next.second))
                 {
                     continue;
@@ -111,15 +114,12 @@ bool CitizenActor::Travel(Position2D destination, float dt)
         }
         if (previous.count(goal))
         {
+            // The grid endpoint is only a waypoint: retain the exact fractional destination.
+            m_Route.push_back(destination);
             for (Cell cell = goal; cell != start; cell = previous[cell])
             {
                 m_Route.push_back(
                     {static_cast<double>(cell.first), static_cast<double>(cell.second)});
-            }
-            // Finish fractional displacement even when start and goal round to the same cell.
-            if (m_Route.empty())
-            {
-                m_Route.push_back(destination);
             }
         }
         else
@@ -131,7 +131,7 @@ bool CitizenActor::Travel(Position2D destination, float dt)
                               " visited=" + std::to_string(previous.size()) +
                               " waypoints=" + std::to_string(m_Route.size()));
     }
-    if (!m_Route.empty())
+    while (!m_Route.empty())
     {
         const auto next = m_Route.back();
         const double dx = next.x - X();
@@ -151,6 +151,7 @@ bool CitizenActor::Travel(Position2D destination, float dt)
             {
                 m_Route.clear();
             }
+            break;
         }
     }
     return false;
@@ -160,6 +161,7 @@ void CitizenActor::Update(float dt)
 {
     if (state.slot == 0 && m_World.m_Story.quest >= 12)
     {
+        UpdateVisual(dt);
         return;
     }
     auto& village = m_World.m_Village;
@@ -179,7 +181,7 @@ void CitizenActor::Update(float dt)
     }
     else if (action == CitizenAction::Rest)
     {
-        destination = {1, 2};
+        destination = residenceId ? Position2D{residence.x, residence.y + 2.0} : Position2D{1, 2};
     }
     else if (action == CitizenAction::Reflect)
     {
@@ -306,6 +308,7 @@ void CitizenActor::Update(float dt)
     }
     state.x = X();
     state.y = Y();
+    UpdateVisual(dt);
     if (m_World.m_Dialog == Id())
     {
         RefreshDialogue();

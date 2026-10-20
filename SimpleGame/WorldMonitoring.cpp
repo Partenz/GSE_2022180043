@@ -102,10 +102,22 @@ void World::UpdateMonitoring()
     size_t ambient = 0;
     size_t legacies = 0;
     size_t villageCitizenCount = 0;
+    size_t villageHomes = 0;
+    size_t capitalHomes = 0;
+    for (const auto* house : m_Scene.FindAll<HouseActor>())
+    {
+        villageHomes += house->villageId == "erdin" ? 1 : 0;
+        capitalHomes += house->villageId == "valtern" ? 1 : 0;
+    }
     double health = 0;
     double maxHealth = 0;
     int wealth = 0;
     int insight = 0;
+    double capitalHealth = 0;
+    int capitalSamples = 0;
+    int capitalWealth = 0;
+    int capitalInsight = 0;
+    int capitalTradeSides = 0;
     for (const auto* enemy : enemies)
     {
         if (enemy->health > 0 && enemy->IsVisible())
@@ -132,7 +144,9 @@ void World::UpdateMonitoring()
     {
         const auto* citizen = dynamic_cast<const CitizenActor*>(npc);
         const auto* legacy = dynamic_cast<const LegacyNPC*>(npc);
-        const bool capitalMember = LevelOne::InCapital(npc->X(), npc->Y());
+        const bool capitalMember =
+            npc->villageId == "valtern" ||
+            (npc->villageId.empty() && LevelOne::InCapital(npc->X(), npc->Y()));
         const bool member =
             !capitalMember && (citizen || (!legacy) || LevelOne::IsSafe(npc->X(), npc->Y()));
         villageNpcs += member ? 1 : 0;
@@ -153,6 +167,19 @@ void World::UpdateMonitoring()
                                : "null")
              << ",\"visible\":" << npc->IsVisible() << ",\"x\":" << Number(npc->X())
              << ",\"y\":" << Number(npc->Y());
+        if (npc->residenceId)
+        {
+            rows << ",\"home\":{\"houseId\":\"" << npc->residenceId
+                 << "\",\"number\":" << (npc->homeNumber ? std::to_string(npc->homeNumber) : "null")
+                 << ",\"kind\":" << (npc->homeNumber ? "\"house\"" : "\"castle\"")
+                 << ",\"name\":" << JsonText(npc->residenceName)
+                 << ",\"x\":" << Number(npc->residence.x) << ",\"y\":" << Number(npc->residence.y)
+                 << '}';
+        }
+        else
+        {
+            rows << ",\"home\":null";
+        }
         if (citizen)
         {
             const auto& state = citizen->state;
@@ -190,6 +217,38 @@ void World::UpdateMonitoring()
                  << ",\"pattern\":" << JsonText(legacy->pattern)
                  << ",\"emotion\":" << JsonText(legacy->emotion);
         }
+        else if (npc->life.enabled)
+        {
+            const auto& life = npc->life;
+            const auto& state = life.state;
+            rows << ",\"type\":\"ambient\",\"profession\":" << JsonText(life.profession)
+                 << ",\"activity\":"
+                 << JsonText((life.traveling ? L"이동 중 · " : L"") + life.activity)
+                 << ",\"goal\":" << JsonText(life.destinationName)
+                 << ",\"health\":" << Number(state.health) << ",\"maxHealth\":100"
+                 << ",\"energy\":" << Number(state.energy) << ",\"coins\":" << state.coins
+                 << ",\"goods\":" << state.goods << ",\"insight\":" << state.insight
+                 << ",\"work\":" << Number(state.progress) << ",\"trades\":" << state.trades
+                 << ",\"materials\":" << state.materials
+                 << ",\"destination\":{\"x\":" << Number(life.destination.x)
+                 << ",\"y\":" << Number(life.destination.y) << '}';
+            if (capitalMember)
+            {
+                capitalHealth += state.health;
+                ++capitalSamples;
+                capitalWealth += state.coins;
+                capitalInsight += state.insight;
+                capitalTradeSides += state.trades;
+            }
+            else if (member && npc->IsVisible())
+            {
+                health += state.health;
+                maxHealth += 100;
+                ++villageCitizenCount;
+                wealth += state.coins;
+                insight += state.insight;
+            }
+        }
         else
         {
             rows << ",\"type\":\"ambient\",\"profession\":\"주변 주민\""
@@ -212,23 +271,28 @@ void World::UpdateMonitoring()
          << ",\"ambient\":" << ambient << ",\"legacies\":" << legacies
          << ",\"loadedChunks\":" << m_Chunks.size() << '}'
          << ",\"villages\":[{\"id\":\"erdin\",\"name\":\"에르딘\",\"x\":0,\"y\":0"
-         << ",\"npcs\":" << villageNpcs << ",\"treasury\":" << m_Village.treasury
-         << ",\"food\":" << m_Village.food << ",\"herbs\":" << m_Village.herbs
-         << ",\"prey\":" << m_Village.prey << ",\"trades\":" << m_Village.trades
+         << ",\"npcs\":" << villageNpcs << ",\"homes\":" << villageHomes
+         << ",\"treasury\":" << m_Village.treasury << ",\"food\":" << m_Village.food
+         << ",\"herbs\":" << m_Village.herbs << ",\"prey\":" << m_Village.prey
+         << ",\"trades\":" << m_Village.trades
          << ",\"festivalSupported\":" << m_Village.festivalSupported << ",\"citizenHealthPercent\":"
          << (maxHealth > 0 ? Number(health / maxHealth * 100) : "null")
          << ",\"healthSampleCount\":" << villageCitizenCount << ",\"citizenCoins\":" << wealth
          << ",\"citizenInsight\":" << insight << ",\"quest\":" << m_Story.quest
          << ",\"questName\":" << JsonText(MainQuest(m_Story.quest).name)
          << ",\"restoration\":" << m_Story.restoration << ",\"economySimulated\":true},"
-         << "{\"id\":\"valtern\",\"name\":\"발테른 성도\",\"economySimulated\":false,\"x\":"
+         << "{\"id\":\"valtern\",\"name\":\"발테른 성도\",\"economySimulated\":true,\"x\":"
          << Number(LevelOne::CapitalX) << ",\"y\":" << Number(LevelOne::CapitalY)
-         << ",\"npcs\":" << capitalNpcs
-         << ",\"treasury\":null,\"food\":null,\"herbs\":null,\"prey\":null,\"trades\":null"
-         << ",\"festivalSupported\":null,\"citizenHealthPercent\":null,\"healthSampleCount\":0"
-         << ",\"citizenCoins\":null,\"citizenInsight\":null,\"restoration\":null,\"quest\":"
-         << m_Story.quest << ",\"questName\":" << JsonText(MainQuest(m_Story.quest).name)
-         << "}],\"npcs\":[" << rows.str() << "]}";
+         << ",\"npcs\":" << capitalNpcs << ",\"homes\":" << capitalHomes
+         << ",\"treasury\":" << m_CapitalTreasury
+         << ",\"food\":null,\"herbs\":null,\"prey\":null,\"trades\":" << capitalTradeSides / 2
+         << ",\"festivalSupported\":null,\"citizenHealthPercent\":"
+         << (capitalSamples ? Number(capitalHealth / capitalSamples) : "null")
+         << ",\"healthSampleCount\":" << capitalSamples << ",\"citizenCoins\":" << capitalWealth
+         << ",\"citizenInsight\":" << capitalInsight
+         << ",\"restoration\":null,\"quest\":" << m_Story.quest
+         << ",\"questName\":" << JsonText(MainQuest(m_Story.quest).name) << "}],\"npcs\":["
+         << rows.str() << "]}";
     std::string payload = json.str();
     const size_t bytes = payload.size();
     m_Monitor.Publish(std::move(payload));

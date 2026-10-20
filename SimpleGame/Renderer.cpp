@@ -19,7 +19,8 @@ Renderer::Renderer(int width, int height) : m_Width(width), m_Height(height)
     m_LinearOutput = glGetUniformLocation(m_Program, "u_LinearOutput");
     m_ViewportSize = glGetUniformLocation(m_Program, "u_ViewportSize");
     m_MeshVertices = glGetUniformLocation(m_Program, "u_MeshVertices");
-    if (m_MeshVertices < 0)
+    m_TopDownUniform = glGetUniformLocation(m_Program, "u_TopDown");
+    if (m_MeshVertices < 0 || m_TopDownUniform < 0)
     {
         std::cerr
             << "SolidRect.vs is outdated: copy the current Shaders folder beside the executable.\n";
@@ -33,7 +34,7 @@ Renderer::Renderer(int width, int height) : m_Width(width), m_Height(height)
     }
 
     glBindVertexArray(m_VAO);
-    for (GLuint attribute = 1; attribute <= 8; ++attribute)
+    for (GLuint attribute = 1; attribute <= 10; ++attribute)
     {
         glEnableVertexAttribArray(attribute);
         glVertexAttribDivisor(attribute, 1);
@@ -49,6 +50,7 @@ Renderer::Renderer(int width, int height) : m_Width(width), m_Height(height)
 
 Renderer::~Renderer()
 {
+    m_ArtLibrary.reset();
     m_ArcadionModel.reset();
     if (m_ModelDepth)
     {
@@ -81,6 +83,10 @@ void Renderer::Resize(int width, int height)
 
 void Renderer::Begin(Color background)
 {
+    if (m_ArtLibrary)
+    {
+        m_ArtLibrary->BeginFrame();
+    }
     RenderProfiler::SetPass(RenderProfiler::Pass::World);
     RenderProfiler::SetBatching(m_Batching);
     const auto& effects = m_Post.Options();
@@ -109,6 +115,7 @@ void Renderer::Begin(Color background)
 
 void Renderer::BindInstances(size_t firstInstance)
 {
+    static_assert(sizeof(Point) == sizeof(float) * 3, "Projected vertex layout must match shader");
     const size_t base = firstInstance * sizeof(Instance);
     glBindBuffer(GL_ARRAY_BUFFER, m_InstanceVBO);
     auto attribute = [&](GLuint index, GLint components, size_t offset)
@@ -120,8 +127,10 @@ void Renderer::BindInstances(size_t firstInstance)
                               sizeof(Instance),
                               reinterpret_cast<const void*>(base + offset));
     };
-    attribute(1, 4, offsetof(Instance, corners));
-    attribute(2, 4, offsetof(Instance, corners) + sizeof(Point) * 2);
+    attribute(1, 3, offsetof(Instance, corners));
+    attribute(2, 3, offsetof(Instance, corners) + sizeof(Point));
+    attribute(9, 3, offsetof(Instance, corners) + sizeof(Point) * 2);
+    attribute(10, 3, offsetof(Instance, corners) + sizeof(Point) * 3);
     attribute(3, 4, offsetof(Instance, colors));
     attribute(4, 1, offsetof(Instance, colors) + offsetof(Color, emission));
     attribute(5, 4, offsetof(Instance, colors) + sizeof(Color));
@@ -146,7 +155,26 @@ Point Renderer::TransformPoint(const Instance& instance, Point local)
 
 void Renderer::Triangle(Point a, Point b, Point c, Color color)
 {
-    m_Instances.push_back({{a, b, c, a}, {color, color, color, color}, MeshKind::Triangle});
+    QueueInstance({{a, b, c, a}, {color, color, color, color}, MeshKind::Triangle});
+}
+
+void Renderer::QueueInstance(Instance instance)
+{
+    for (Point& corner : instance.corners)
+    {
+        if (!std::isfinite(corner.height))
+        {
+            corner.height = m_PrimitiveHeight;
+        }
+    }
+    m_Instances.push_back(instance);
+}
+
+void Renderer::SetTopDownView(bool enabled)
+{
+    Flush();
+    m_TopDownView = enabled;
+    m_PrimitiveHeight = 0;
 }
 
 void Renderer::Polygon(std::initializer_list<Point> points, Color color)
@@ -169,7 +197,7 @@ void Renderer::Polygon(std::initializer_list<Point> points, Color color)
 
 void Renderer::GradientQuad(const std::array<Point, 4>& corners, const std::array<Color, 4>& colors)
 {
-    m_Instances.push_back({corners, colors, MeshKind::Quad});
+    QueueInstance({corners, colors, MeshKind::Quad});
 }
 
 void Renderer::Rect(float x, float y, float width, float height, Color color)
@@ -179,12 +207,12 @@ void Renderer::Rect(float x, float y, float width, float height, Color color)
 
 void Renderer::Ellipse(Point center, float rx, float ry, Color color)
 {
-    m_Instances.push_back({{Point{center.x - rx, center.y - ry},
-                            Point{center.x + rx, center.y - ry},
-                            Point{center.x + rx, center.y + ry},
-                            Point{center.x - rx, center.y + ry}},
-                           {color, color, color, color},
-                           MeshKind::Ellipse});
+    QueueInstance({{Point{center.x - rx, center.y - ry, center.height},
+                    Point{center.x + rx, center.y - ry, center.height},
+                    Point{center.x + rx, center.y + ry, center.height},
+                    Point{center.x - rx, center.y + ry, center.height}},
+                   {color, color, color, color},
+                   MeshKind::Ellipse});
 }
 
 void Renderer::Line(Point a, Point b, float width, Color color)
@@ -198,7 +226,10 @@ void Renderer::Line(Point a, Point b, float width, Color color)
     }
     const float x = -dy * width * 0.5f / length;
     const float y = dx * width * 0.5f / length;
-    Polygon({{a.x + x, a.y + y}, {b.x + x, b.y + y}, {b.x - x, b.y - y}, {a.x - x, a.y - y}},
+    Polygon({{a.x + x, a.y + y, a.height},
+             {b.x + x, b.y + y, b.height},
+             {b.x - x, b.y - y, b.height},
+             {a.x - x, a.y - y, a.height}},
             color);
 }
 
@@ -215,6 +246,7 @@ void Renderer::Flush()
     glActiveTexture(GL_TEXTURE0);
     glBindTexture(GL_TEXTURE_BUFFER, m_MeshCache.VertexTexture());
     glUniform1i(m_MeshVertices, 0);
+    glUniform1i(m_TopDownUniform, m_TopDownView);
     glBindVertexArray(m_VAO);
     glBindBuffer(GL_ARRAY_BUFFER, m_InstanceVBO);
     const bool reallocated = m_Instances.size() > m_InstanceCapacity;
@@ -398,6 +430,10 @@ void Renderer::FadeOccluder(size_t firstInstance, Point topLeft, Point bottomRig
 
 void Renderer::Text(float x, float y, const std::string& text, Color color, bool large)
 {
+    if (m_TopDownView)
+    {
+        return;
+    }
     RenderProfiler::RecordTextBoundary();
     Flush();
     // The bundled bitmap font requires a compatibility context.
@@ -509,6 +545,10 @@ int Renderer::TextLines(const std::wstring& text, float maxWidth, bool large)
 void Renderer::Text(
     float x, float y, const std::wstring& text, Color color, bool large, float maxWidth)
 {
+    if (m_TopDownView)
+    {
+        return;
+    }
     RenderProfiler::RecordTextBoundary();
     Flush();
     glUseProgram(0);
@@ -574,6 +614,47 @@ bool Renderer::DrawObjModel(Point origin,
     {
         return false;
     }
+    if (!EnsureModelDepth())
+    {
+        return false;
+    }
+    const GLboolean depthEnabled = glIsEnabled(GL_DEPTH_TEST);
+    GLboolean oldDepthMask = GL_TRUE;
+    GLint oldDepthFunc = GL_LESS;
+    glGetBooleanv(GL_DEPTH_WRITEMASK, &oldDepthMask);
+    glGetIntegerv(GL_DEPTH_FUNC, &oldDepthFunc);
+    glEnable(GL_DEPTH_TEST);
+    glDepthMask(GL_TRUE);
+    glDepthFunc(m_TopDownView ? GL_LEQUAL : GL_LESS);
+    if (!m_TopDownView)
+    {
+        glClearDepth(1.0);
+        glClear(GL_DEPTH_BUFFER_BIT);
+    }
+    m_ArcadionModel->Draw(m_ObjProgram,
+                          origin,
+                          zoom,
+                          time,
+                          quest,
+                          weakSpot,
+                          m_Width,
+                          m_Height,
+                          m_Post.Capturing(),
+                          playerFeet,
+                          fadePlayer && !m_TopDownView,
+                          m_TopDownView);
+    glDepthMask(oldDepthMask);
+    glDepthFunc(oldDepthFunc);
+    if (!depthEnabled)
+    {
+        glDisable(GL_DEPTH_TEST);
+    }
+    glUseProgram(0);
+    return true;
+}
+
+bool Renderer::EnsureModelDepth()
+{
     GLint framebuffer = 0;
     glGetIntegerv(GL_DRAW_FRAMEBUFFER_BINDING, &framebuffer);
     if (framebuffer != 0)
@@ -603,33 +684,51 @@ bool Renderer::DrawObjModel(Point origin,
             return false;
         }
     }
+    return true;
+}
+
+bool Renderer::DrawArtAsset(const ArtDrawRequest& request)
+{
+    Flush();
+    if (!m_ArtLibrary)
+    {
+        m_ArtLibrary = std::make_unique<ArtLibrary>(m_Shaders);
+    }
+    if (!EnsureModelDepth())
+    {
+        return false;
+    }
     const GLboolean depthEnabled = glIsEnabled(GL_DEPTH_TEST);
-    GLboolean oldDepthMask = GL_TRUE;
-    GLint oldDepthFunc = GL_LESS;
-    glGetBooleanv(GL_DEPTH_WRITEMASK, &oldDepthMask);
-    glGetIntegerv(GL_DEPTH_FUNC, &oldDepthFunc);
+    GLboolean oldMask = GL_TRUE;
+    GLint oldFunction = GL_LESS;
+    glGetBooleanv(GL_DEPTH_WRITEMASK, &oldMask);
+    glGetIntegerv(GL_DEPTH_FUNC, &oldFunction);
     glEnable(GL_DEPTH_TEST);
     glDepthMask(GL_TRUE);
-    glDepthFunc(GL_LESS);
-    glClearDepth(1.0);
-    glClear(GL_DEPTH_BUFFER_BIT);
-    m_ArcadionModel->Draw(m_ObjProgram,
-                          origin,
-                          zoom,
-                          time,
-                          quest,
-                          weakSpot,
-                          m_Width,
-                          m_Height,
-                          m_Post.Capturing(),
-                          playerFeet,
-                          fadePlayer);
-    glDepthMask(oldDepthMask);
-    glDepthFunc(oldDepthFunc);
+    glDepthFunc(m_TopDownView ? GL_LEQUAL : GL_LESS);
+    if (!m_TopDownView)
+    {
+        glClearDepth(1);
+        glClear(GL_DEPTH_BUFFER_BIT);
+    }
+    const bool drawn =
+        m_ArtLibrary->Draw(request, m_Width, m_Height, m_TopDownView, m_Post.Capturing());
+    glBindVertexArray(0);
+    glUseProgram(0);
+    glDepthMask(oldMask);
+    glDepthFunc(oldFunction);
     if (!depthEnabled)
     {
         glDisable(GL_DEPTH_TEST);
     }
-    glUseProgram(0);
-    return true;
+    return drawn;
+}
+
+void Renderer::ReloadArtAssets()
+{
+    Flush();
+    if (m_ArtLibrary)
+    {
+        m_ArtLibrary->Reload();
+    }
 }

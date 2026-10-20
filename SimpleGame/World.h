@@ -78,11 +78,9 @@ private:
     ActorId m_LegacyRoot = 0;
     PlayerActor* m_Player = nullptr;
     std::map<std::pair<Coord, Coord>, ActorId> m_Chunks;
-    std::array<Tile, 31 * 31> m_MiniMapTiles{};
-    bool m_MiniMapReady = false;
-    Coord m_MiniMapX = 0;
-    Coord m_MiniMapY = 0;
-    std::uint32_t m_MiniMapSeed = 0;
+    bool m_TopDownPass = false;
+    Point m_TopDownCenter{};
+    static constexpr double MiniMapHalfExtent = 15.0;
     WorldSession m_Session;
     bool m_ProfilingSceneLogged = false;
     bool m_SaveAllowed = false;
@@ -121,6 +119,8 @@ private:
     bool HitStoryDragon(double x, double y, float damage);
     friend class StoryActor;
     VillageState m_Village;
+    int m_CapitalTreasury = 120;
+    friend class NpcLife;
     int m_Coins = 20;
     bool m_ShowVillageLedger = false;
     float m_VillageLogTimer = 0;

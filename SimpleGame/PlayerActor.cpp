@@ -28,8 +28,8 @@ void PlayerActor::Update(float dt)
     m_World.m_Moving = length > 0.0;
     if (m_World.m_Moving)
     {
-        const double step =
-            (m_Running ? 6.0 : 3.5) * (m_World.m_Story.slowSeconds > 0 ? 0.5 : 1.0) * dt / length;
+        const double step = (m_Running ? LevelOne::RunSpeed : LevelOne::WalkSpeed) *
+                            (m_World.m_Story.slowSeconds > 0 ? 0.5 : 1.0) * dt / length;
         m_World.MoveUnit(*this, dx * step, dy * step);
         m_World.m_Walk += dt * (m_Running ? 15.0f : 10.0f);
     }
@@ -43,10 +43,25 @@ void PlayerActor::Update(float dt)
     m_World.m_CameraX += (X() - m_World.m_CameraX) * follow;
     m_World.m_CameraY += (Y() - m_World.m_CameraY) * follow;
     m_World.PrepareCombat(dt);
+    UpdateVisual(dt);
 }
 
 void PlayerActor::Draw(Renderer& renderer) const
 {
+    ArtDrawRequest model;
+    model.asset = "Hero_Adventurer";
+    model.origin = m_World.Project(X(), Y());
+    model.zoom = m_World.m_Zoom;
+    model.yaw = visualYaw;
+    model.instance = Id();
+    model.animation = visualAnimation;
+    model.opacity = progress.invulnerability > 0 && static_cast<int>(m_World.m_Time * 12) % 2 == 0
+                        ? 0.45f
+                        : 1.0f;
+    if (renderer.DrawArtAsset(model))
+    {
+        return;
+    }
     m_World.DrawPerson(renderer,
                        X(),
                        Y(),

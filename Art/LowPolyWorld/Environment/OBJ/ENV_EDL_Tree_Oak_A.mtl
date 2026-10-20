@@ -1,0 +1,21 @@
+newmtl LP_wood
+Kd 0.240000 0.105000 0.045000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_leaf
+Kd 0.190000 0.340000 0.120000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+
+newmtl LP_leaf_light
+Kd 0.340000 0.460000 0.170000
+Ka 0 0 0
+Ks 0 0 0
+d 1
+illum 1
+

@@ -201,12 +201,16 @@ void CityStructureActor::Draw(Renderer& r) const
             auto surface = [&](float u, float v)
             {
                 const Point eave{patch.points[0].x + (patch.points[1].x - patch.points[0].x) * u,
-                                 patch.points[0].y + (patch.points[1].y - patch.points[0].y) * u};
+                                 patch.points[0].y + (patch.points[1].y - patch.points[0].y) * u,
+                                 patch.points[0].height +
+                                     (patch.points[1].height - patch.points[0].height) * u};
                 const Point ridgePoint{
                     patch.points[3].x + (patch.points[2].x - patch.points[3].x) * u,
-                    patch.points[3].y + (patch.points[2].y - patch.points[3].y) * u};
+                    patch.points[3].y + (patch.points[2].y - patch.points[3].y) * u,
+                    patch.points[3].height + (patch.points[2].height - patch.points[3].height) * u};
                 return Point{eave.x + (ridgePoint.x - eave.x) * v,
-                             eave.y + (ridgePoint.y - eave.y) * v};
+                             eave.y + (ridgePoint.y - eave.y) * v,
+                             eave.height + (ridgePoint.height - eave.height) * v + 0.05f};
             };
             const Color seam{
                 patch.color.r * 1.35f, patch.color.g * 1.30f, patch.color.b * 1.20f, 0.60f};
@@ -226,29 +230,66 @@ void CityStructureActor::Draw(Renderer& r) const
             r.Line(patch.points[0], patch.points[1], 1.7f * zoom, {0.10f, 0.15f, 0.23f});
         }
         r.Line(ridgeLeft, ridgeRight, 2.0f * zoom, {0.48f, 0.53f, 0.62f});
-        for (int window = 0; window < (m_Kind == CityStructureKind::Keep ? 5 : 1); ++window)
+        const int windowCount = m_Kind == CityStructureKind::Keep ? 7 : 1;
+        for (int window = 0; window < windowCount; ++window)
         {
-            const double wx = m_Kind == CityStructureKind::Keep ? -2.6 + window * 1.3 : 0;
+            const double wx =
+                windowCount > 1 ? -m_Width * 0.4 + window * m_Width * 0.8 / (windowCount - 1) : 0;
             r.Polygon({at(wx - 0.18, y + m_Depth + 0.02, m_Height - 38),
                        at(wx + 0.18, y + m_Depth + 0.02, m_Height - 38),
                        at(wx + 0.18, y + m_Depth + 0.02, m_Height - 18),
                        at(wx - 0.18, y + m_Depth + 0.02, m_Height - 18)},
                       {0.14f, 0.20f, 0.23f});
         }
-        const Point banner = at(m_Width / 2 - 0.4, m_Depth / 2 + 0.03, m_Height - 43);
-        r.Rect(banner.x, banner.y, 11 * zoom, 32 * zoom, {0.22f, 0.31f, 0.59f});
-        r.Line({banner.x + 5 * zoom, banner.y + 5 * zoom},
-               {banner.x + 5 * zoom, banner.y + 25 * zoom},
+        const double bannerX = m_Width / 2 - 0.4;
+        const double bannerY = m_Depth / 2 + 0.03;
+        r.Polygon({at(bannerX, bannerY, m_Height - 43),
+                   at(bannerX + 0.34, bannerY, m_Height - 43),
+                   at(bannerX + 0.34, bannerY, m_Height - 75),
+                   at(bannerX, bannerY, m_Height - 75)},
+                  {0.22f, 0.31f, 0.59f});
+        r.Line(at(bannerX + 0.16, bannerY + 0.01, m_Height - 48),
+               at(bannerX + 0.16, bannerY + 0.01, m_Height - 68),
                2 * zoom,
                {0.90f, 0.74f, 0.39f});
     }
     if (m_Kind == CityStructureKind::Keep)
     {
-        r.Polygon({at(-0.7, m_Depth / 2 + 0.04),
-                   at(0.7, m_Depth / 2 + 0.04),
-                   at(0.7, m_Depth / 2 + 0.04, 44),
-                   at(-0.7, m_Depth / 2 + 0.04, 44)},
+        // A two-storey residential keep, with buttresses and an arched main entrance.
+        for (double side : {-1.0, 1.0})
+        {
+            box(side * (m_Width / 2 - 0.7) - 0.25,
+                m_Depth / 2 - 0.1,
+                0.5,
+                0.65,
+                0,
+                m_Height - 12,
+                {0.63f, 0.63f, 0.57f});
+        }
+        box(-m_Width / 2, m_Depth / 2, m_Width, 0.18, 93, 101, {0.66f, 0.65f, 0.59f});
+        for (int window = 0; window < 6; ++window)
+        {
+            const double wx = -m_Width * 0.38 + window * m_Width * 0.76 / 5;
+            const double wy = m_Depth / 2 + 0.03;
+            r.Polygon({at(wx - 0.25, wy, 117),
+                       at(wx + 0.25, wy, 117),
+                       at(wx + 0.25, wy, 142),
+                       at(wx, wy, 151),
+                       at(wx - 0.25, wy, 142)},
+                      {0.14f, 0.20f, 0.24f});
+            r.Line(
+                at(wx, wy + 0.01, 118), at(wx, wy + 0.01, 144), 1.5f * zoom, {0.71f, 0.66f, 0.51f});
+        }
+        r.Polygon({at(-1.25, m_Depth / 2 + 0.04),
+                   at(1.25, m_Depth / 2 + 0.04),
+                   at(1.25, m_Depth / 2 + 0.04, 52),
+                   at(0, m_Depth / 2 + 0.04, 68),
+                   at(-1.25, m_Depth / 2 + 0.04, 52)},
                   {0.20f, 0.15f, 0.12f});
+        r.Line(at(0, m_Depth / 2 + 0.05, 0),
+               at(0, m_Depth / 2 + 0.05, 55),
+               2 * zoom,
+               {0.49f, 0.38f, 0.23f});
     }
 }
 
@@ -283,48 +324,67 @@ void World::InitializeCapital()
         }
     };
     structure(0, 0, 11, 12, 0, CityStructureKind::Square);
-    structure(0, -10, 7, 6, 145, CityStructureKind::Keep);
+    // Workplaces used by residents: a real central market, garden and bell tower.
+    for (double side : {-1.0, 1.0})
+    {
+        for (double row : {-2.6, 2.6})
+        {
+            m_Scene.Spawn<VillageFacilityActor>(m_CityRoot,
+                                                *this,
+                                                VillageFacilityKind::MarketStall,
+                                                cx + side * 4,
+                                                cy + row,
+                                                0,
+                                                side < 0 ? 3 : 1);
+        }
+    }
+    m_Scene.Spawn<VillageFacilityActor>(
+        m_CityRoot, *this, VillageFacilityKind::Garden, cx, cy + 16);
+    m_Scene.Spawn<VillageFacilityActor>(
+        m_CityRoot, *this, VillageFacilityKind::BellTower, cx - 7, cy + 14);
+    auto& castle = m_Scene.Spawn<CityStructureActor>(
+        m_CityRoot, *this, cx, cy - 12, 12, 9, 205, CityStructureKind::Keep);
+    structure(0, -5.8, 4, 2.5, 0, CityStructureKind::Square);
     // Align each side wall's outward face with the tower and the front wall's end.
-    constexpr double towerOuterX = 9.0 + 3.0 / 2;
-    constexpr double towerFrontY = -10.0 + 3.0 / 2;
-    constexpr double sideWallWidth = 0.65;
-    constexpr double frontWallY = -5.5;
-    constexpr double frontWallDepth = 0.8;
+    constexpr double towerOuterX = 10.5 + 4.5 / 2;
+    constexpr double towerFrontY = -12.0 + 4.5 / 2;
+    constexpr double sideWallWidth = 0.9;
+    constexpr double frontWallY = -4.5;
+    constexpr double frontWallDepth = 1.2;
     constexpr double frontWallOuterY = frontWallY + frontWallDepth / 2;
     constexpr double entranceHalfWidth = 2.45;
     constexpr double frontWallWidth = towerOuterX - entranceHalfWidth;
     for (double side : {-1.0, 1.0})
     {
-        structure(side * 9, -10, 3, 3, 105, CityStructureKind::Tower);
-        structure(side * 6, -10, 5.5, 3, 80, CityStructureKind::Wall);
+        structure(side * 10.5, -12, 4.5, 4.5, 150, CityStructureKind::Tower);
+        structure(side * 7.5, -12, 6, 4.5, 115, CityStructureKind::Wall);
+        structure(side * 3.9, frontWallY, 2.5, 2.5, 92, CityStructureKind::Tower);
         structure(side * (towerOuterX - sideWallWidth / 2),
                   (towerFrontY + frontWallOuterY) / 2,
                   sideWallWidth,
                   frontWallOuterY - towerFrontY,
-                  60,
+                  82,
                   CityStructureKind::Wall);
-        structure(side * 16, -9.5, 0.8, 13, 46, CityStructureKind::Wall);
-        structure(side * 16, 9.5, 0.8, 13, 46, CityStructureKind::Wall);
-        structure(side * 9.5, 16, 13, 0.8, 46, CityStructureKind::Wall);
+        structure(side * LevelOne::CapitalWallExtent, -14, 0.8, 22, 46, CityStructureKind::Wall);
+        structure(side * LevelOne::CapitalWallExtent, 14, 0.8, 22, 46, CityStructureKind::Wall);
+        structure(side * 14, LevelOne::CapitalWallExtent, 22, 0.8, 46, CityStructureKind::Wall);
         structure(side * (entranceHalfWidth + frontWallWidth / 2),
                   frontWallY,
                   frontWallWidth,
                   frontWallDepth,
-                  48,
+                  62,
                   CityStructureKind::Wall);
-        for (double y : {-15.0, 15.0})
+        for (double y : {-24.0, 24.0})
         {
-            structure(side * 15, y, 2.5, 2.5, 74, CityStructureKind::Tower);
+            structure(side * 24, y, 2.5, 2.5, 74, CityStructureKind::Tower);
         }
-        for (double y : {3.0, 10.0})
-        {
-            m_Scene.Spawn<HouseActor>(
-                m_CityRoot, *this, cx + side * 11, cy + y, Color{0.30f, 0.36f, 0.45f});
-        }
-        m_Scene.Spawn<HouseActor>(
-            m_CityRoot, *this, cx + side * 5, cy + 10, Color{0.47f, 0.30f, 0.24f});
     }
-    structure(0, -16, 32, 0.8, 46, CityStructureKind::Wall);
+    structure(0,
+              -LevelOne::CapitalWallExtent,
+              LevelOne::CapitalWallExtent * 2,
+              0.8,
+              46,
+              CityStructureKind::Wall);
     structure(4, -3.5, 0.4, 0.4, 40, CityStructureKind::Sign);
     m_Scene.Spawn<CityStructureActor>(m_CityRoot,
                                       *this,
@@ -340,7 +400,7 @@ void World::InitializeCapital()
                               L"성채 시종",
                               L"로데릭 발테른 / 백작",
                               L"에드윈 발테른"};
-    const Position2D positions[] = {{-14, 2}, {6, 3}, {-6, 3}, {-2, -4}, {3, -4}, {1.5, -3}};
+    const Position2D positions[] = {{-14, 2}, {6, 3}, {-6, 3}, {-2, -4}, {1.4, -6}, {-1.4, -6}};
     const wchar_t* lines[] = {
         L"서쪽 성문을 통과하셨군요. 북쪽 성채 앞 광장으로 가시면 됩니다.",
         L"에르딘에서 올라온 물자가 이 광장에 모입니다. 성채는 북쪽에 있어요.",
@@ -348,15 +408,94 @@ void World::InitializeCapital()
         L"백작의 초대를 받았다면 성채 광장의 이야기 표식에서 E로 도착을 알리세요.",
         L"에르딘의 구조 기록을 들었소. 광장의 이야기 표식에서 다음 의뢰를 확인하시오.",
         L"아버지의 초대를 받으셨군요. 이곳에서 조사와 원정 준비를 진행합니다."};
+    std::array<Position2D, LevelOne::ResidentsPerTown> homes{};
+    homes[0] = {-11, 3};
+    homes[1] = {11, 3};
+    homes[2] = {-11, 10};
+    homes[3] = {11, 10};
+    homes[4] = {-5, 10};
+    homes[5] = {5, 10};
+    int plot = 6;
+    for (double y : {-20.0, 20.0})
+    {
+        for (double x : {-18.0, -12.0, -6.0, 6.0, 12.0, 18.0})
+        {
+            homes[plot++] = {x, y};
+        }
+    }
+    for (double x : {-20.0, 20.0})
+    {
+        for (double y : {-14.0, -8.0, -3.0, 3.0, 9.0, 15.0})
+        {
+            homes[plot++] = {x, y};
+        }
+    }
+    const Color roofs[] = {{0.30f, 0.36f, 0.45f}, {0.47f, 0.30f, 0.24f}, {0.35f, 0.42f, 0.28f}};
+    std::array<HouseActor*, LevelOne::ResidentsPerTown> residences{};
+    for (int house = 0; house < LevelOne::ResidentsPerTown; ++house)
+    {
+        if (house == 4 || house == 5)
+        {
+            continue; // The count and Edwin live in the keep, not separate town houses.
+        }
+        residences[house] = &m_Scene.Spawn<HouseActor>(
+            m_CityRoot, *this, cx + homes[house].x, cy + homes[house].y, roofs[house % 3]);
+    }
     for (int resident = 0; resident < 6; ++resident)
     {
-        m_Scene.Spawn<NPCActor>(m_CityRoot,
-                                *this,
-                                cx + positions[resident].x,
-                                cy + positions[resident].y,
-                                Color{0.35f, 0.42f, 0.57f},
-                                names[resident],
-                                lines[resident],
-                                resident < 4 ? resident % 3 : -1);
+        auto& npc = m_Scene.Spawn<NPCActor>(m_CityRoot,
+                                            *this,
+                                            cx + positions[resident].x,
+                                            cy + positions[resident].y,
+                                            Color{0.35f, 0.42f, 0.57f},
+                                            names[resident],
+                                            lines[resident],
+                                            resident < 4 ? resident % 3 : -1);
+        if (resident >= 4)
+        {
+            npc.AssignCastleResidence(castle, resident);
+        }
+        else
+        {
+            npc.AssignResidence(*residences[resident], "valtern", resident + 1);
+        }
+    }
+    const wchar_t* residents[] = {L"알도 / 석공",
+                                  L"브린 / 방어구 장인",
+                                  L"셀린 / 재봉사",
+                                  L"데릭 / 경비병",
+                                  L"에바 / 약제사",
+                                  L"페른 / 조경사",
+                                  L"길 / 가죽 장인",
+                                  L"헬렌 / 빵집 주인",
+                                  L"이리스 / 도서관 사서",
+                                  L"요한 / 종지기",
+                                  L"키라 / 상단원",
+                                  L"라스 / 목공",
+                                  L"메이 / 도예가",
+                                  L"니콜 / 직조공",
+                                  L"오웬 / 문서 배달부",
+                                  L"페트라 / 광부",
+                                  L"퀸 / 보석상",
+                                  L"로사 / 식료품상",
+                                  L"실라 / 양봉가",
+                                  L"토린 / 제분사",
+                                  L"우나 / 치유사",
+                                  L"베른 / 마구장이",
+                                  L"윌 / 수레 장인",
+                                  L"제나 / 식당 주인"};
+    static_assert(sizeof(residents) / sizeof(residents[0]) == LevelOne::ResidentsPerTown - 6);
+    for (int resident = 6; resident < LevelOne::ResidentsPerTown; ++resident)
+    {
+        auto& npc = m_Scene.Spawn<NPCActor>(
+            m_CityRoot,
+            *this,
+            cx + homes[resident].x,
+            cy + homes[resident].y + 2.5,
+            roofs[resident % 3],
+            residents[resident - 6],
+            L"성벽 안의 이 집이 제 보금자리예요. 시장과 광장을 오가며 하루를 보내고 있습니다.",
+            resident % 3);
+        npc.AssignResidence(*residences[resident], "valtern", resident + 1);
     }
 }

@@ -2,8 +2,11 @@
 #include "WorldActor.h"
 #include "RenderTypes.h"
 #include "TerrainTypes.h"
+#include "NpcLife.h"
 #include <array>
 #include <string>
+
+class HouseActor;
 
 class NPCActor : public WorldActor
 {
@@ -25,20 +28,32 @@ public:
     }
 
     void Interact() override;
+    void AssignResidence(HouseActor& house, const char* village, int number);
+    void AssignCastleResidence(Actor& castle, int recipeIndex);
 
     virtual std::wstring Dialogue() const
     {
-        return line;
+        return line + (residenceId ? L"\n거주지: " + residenceName : L"") +
+               (life.enabled
+                    ? L"\n현재 활동: " + std::wstring(life.traveling ? L"이동 중 · " : L"") +
+                          life.activity + L"\n목적지: " + life.destinationName + L"\n체력 " +
+                          std::to_wstring(static_cast<int>(life.state.health)) + L" · 기력 " +
+                          std::to_wstring(static_cast<int>(life.state.energy)) + L" · 소지금 " +
+                          std::to_wstring(life.state.coins) + L" · 물품 " +
+                          std::to_wstring(life.state.goods)
+                    : L"");
     }
 
     Color coat;
     std::wstring name;
     std::wstring line;
-
-private:
-
-    Position2D m_Home;
-    int m_Patrol;
+    ActorId residenceId = 0;
+    Position2D residence;
+    std::string villageId;
+    int homeNumber = 0;
+    std::wstring residenceName;
+    std::string appearanceId = "NPC_Common";
+    NpcLife life;
 };
 
 class HouseActor : public WorldActor
@@ -47,7 +62,20 @@ public:
 
     HouseActor(World& world, double x, double y, Color roof);
     void Draw(Renderer& renderer) const override;
+    bool CanInteract() const override;
+    void Interact() override;
+    std::wstring InteractionLabel() const override;
+
+    Position2D InteractionPosition() const override
+    {
+        return {X() + 0.5, Y() + 1.65};
+    }
+
     Color roof;
+    ActorId residentId = 0;
+    std::wstring residentName;
+    std::string villageId;
+    int number = 0;
 };
 
 class HearthActor : public WorldActor
