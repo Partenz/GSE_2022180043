@@ -16,7 +16,7 @@
 기존에도 초기화 시 수행됐다. 매 프레임 주로 생성되는 것은 화면 좌표·색상·발광값을 담은 **Instance 데이터**다.
 이 둘을 분리해서 측정해야 한다. 메시 파일 캐시만으로 2,205회의 호출이 줄어들지는 않는다.
 
-현재 `glutTimerFunc(16, ...)`와 버퍼 교환 대기도 FPS에 영향을 준다.
+2026-11-03 GLFW 전환으로 `glutTimerFunc(16, ...)`는 제거되었다. 시뮬레이션은 60Hz이며 렌더링에 별도 소프트웨어 상한은 없다. 기본 VSync와 버퍼 교환 대기는 FPS에 영향을 준다. 현재 분석 절차는 GLFW_MIGRATION.md도 참고한다.
 약 60 FPS라는 사실만으로 GPU가 한계에 도달했다고 판단할 수 없다.
 
 ## 2. 적용한 일괄 렌더링
@@ -124,7 +124,7 @@ render_YYYYMMDD_HHMMSS_mmm_PID_frames_1.csv
 | glyph_misses | 한국어 글리프 캐시 미스; 메시 캐시와 구분 |
 | update_cpu_ms | 직전 표시 이후 World::Update들의 CPU 경과 시간 합계 |
 | draw_cpu_ms | world.Draw 전체 CPU 경과 시간; 큐 작성·정렬·업로드·GL 제출·텍스트 포함 |
-| swap_cpu_ms | glutSwapBuffers CPU 경과 시간; 동기화/대기가 포함될 수 있음 |
+| swap_cpu_ms | glfwSwapBuffers CPU 경과 시간; 동기화/대기가 포함될 수 있음 |
 
 fx_mask 비트: 1=FX enabled, 2=Bloom, 4=Vignette, 8=EdgeBlur, 16=HDR tone map, 32=FX available.
 설정 비트이므로 enabled/available이 꺼져 있으면 나머지 옵션이 켜져 있어도 후처리가 실행되지 않는다.

@@ -1,0 +1,3 @@
+# Preserve the original source-archive bytes and its recorded hashes on every checkout.
+# Upstream also retains its own whitespace; project-authored files keep normal checks.
+SimpleGame/Dependencies/GLFW/glfw-3.4/** -text -whitespace

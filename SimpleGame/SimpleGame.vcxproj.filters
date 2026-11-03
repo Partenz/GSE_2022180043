@@ -242,4 +242,7 @@
     <None Include="..\tools\Prepare-ArtAssets.ps1" />
     <Text Include="..\ART_ASSET_PIPELINE.md" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="..\GLFW_MIGRATION.md" />
+  </ItemGroup>
 </Project>

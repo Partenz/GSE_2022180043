@@ -24,6 +24,9 @@ public:
     static void RecordTextBoundary();
     static void RecordGlyphMiss();
     static void RecordUpdate(double milliseconds);
+    static void RecordLoop(double pollMilliseconds,
+                           unsigned simulationSteps,
+                           double droppedMilliseconds);
     static void RecordDisplay(double drawMilliseconds, double swapMilliseconds);
     static void RecordBatch(size_t instances,
                             size_t referenceRuns,

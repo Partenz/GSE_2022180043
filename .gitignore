@@ -27,4 +27,7 @@
 /Debug/Assets/
 /Release/Assets/
 /tmp/art-loader-validation/
+/tmp/glfw-migration/
+/SimpleGame/Dependencies/GLFW/build/
+/SimpleGame/obj/
 

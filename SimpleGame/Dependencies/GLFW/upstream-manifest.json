@@ -1,0 +1,841 @@
+{
+  "version": "3.4",
+  "archive_sha256": "a133ddc3d3c66143eba9035621db8e0bcf34dba1ee9514a9e23e96afd39fd57a",
+  "files": [
+    {
+      "path": ".editorconfig",
+      "bytes": 1275,
+      "sha256": "499cc346b48da104a8922ee786038a93e5295508465d70af8aa1bf8310d85872"
+    },
+    {
+      "path": ".github/CODEOWNERS",
+      "bytes": 147,
+      "sha256": "de2b101751b4f93b9ad755aeb6d3610eff6e937e645601f967fc936194edc221"
+    },
+    {
+      "path": ".github/workflows/build.yml",
+      "bytes": 4057,
+      "sha256": "b3095a4d7447aef03d26a28a99772b4d33237957477b22db231095be1d8c82d6"
+    },
+    {
+      "path": ".mailmap",
+      "bytes": 384,
+      "sha256": "ed6914588dbbfc8802834cee0acb601ee960edbfaec6f713bd93124702e8395b"
+    },
+    {
+      "path": "CMake/cmake_uninstall.cmake.in",
+      "bytes": 1117,
+      "sha256": "e720f60e30bf9dcd6eafa092d3a8fe9eea48e038ce8a0cd8b41b5fc96ab69faf"
+    },
+    {
+      "path": "CMake/GenerateMappings.cmake",
+      "bytes": 1653,
+      "sha256": "19f7b491f65c7d14f61c9d497af8dc83e4bb4fa9e079f7d56c0028ca17cf55f0"
+    },
+    {
+      "path": "CMake/glfw3.pc.in",
+      "bytes": 440,
+      "sha256": "90616f3779a2d7491e644b61d44a478b7c9cdfa06c3b8cb44c2ef2e515fc8008"
+    },
+    {
+      "path": "CMake/glfw3Config.cmake.in",
+      "bytes": 115,
+      "sha256": "0d266f3f8b0ae324404dc36a8ca8af01b5bf58d15b1ce806e9e318e895e9b755"
+    },
+    {
+      "path": "CMake/i686-w64-mingw32-clang.cmake",
+      "bytes": 596,
+      "sha256": "9cf42de30ad84095801b2dff752df930c692680089d8f47c77f9445cdacece24"
+    },
+    {
+      "path": "CMake/i686-w64-mingw32.cmake",
+      "bytes": 588,
+      "sha256": "f26d94a113c02bba7cded9715bcf51a9d04ba40d497ccffc05b4ef256aa8399f"
+    },
+    {
+      "path": "CMake/Info.plist.in",
+      "bytes": 1297,
+      "sha256": "19fe6a501764fc2f37f998a53d6422c1a64ea16c8e7c844153c617ab4cf6142b"
+    },
+    {
+      "path": "CMake/modules/FindEpollShim.cmake",
+      "bytes": 747,
+      "sha256": "3689ad05d6b6460d2b5313130d3cb474ab195f6698690737582d3ee98cb4c942"
+    },
+    {
+      "path": "CMake/modules/FindOSMesa.cmake",
+      "bytes": 445,
+      "sha256": "0ab39cf837f390904cb4bf68db853346b53fa5d4dc047f554f188b44b4454643"
+    },
+    {
+      "path": "CMake/x86_64-w64-mingw32-clang.cmake",
+      "bytes": 606,
+      "sha256": "7f2ea33c57c8726be2a1dfac703d2a4f7c3993c3345ce5c927f0fa1474fc2083"
+    },
+    {
+      "path": "CMake/x86_64-w64-mingw32.cmake",
+      "bytes": 598,
+      "sha256": "e68df045d9aa039fef4f984a7c8e48cd6ac3df8960adc960f6e45674d3f6cee3"
+    },
+    {
+      "path": "CMakeLists.txt",
+      "bytes": 5951,
+      "sha256": "9febf64a1d8cabfdb77c8cd5812232c65f58b8ad96271ef2975bde5058bdc344"
+    },
+    {
+      "path": "CONTRIBUTORS.md",
+      "bytes": 5328,
+      "sha256": "3a196513663e7dac03434550ee923514fe5d147088ca087af38c0894a6f01bb3"
+    },
+    {
+      "path": "deps/getopt.c",
+      "bytes": 8053,
+      "sha256": "170fbc3e023f7a4499b3407c3633f8d4a2d8bcba9d8f3d90a44cc2316d75378d"
+    },
+    {
+      "path": "deps/getopt.h",
+      "bytes": 2136,
+      "sha256": "17999999aa29bca7239fee8d1c2fc98fb85682dc38d4f793b46e084f777401bd"
+    },
+    {
+      "path": "deps/glad/gl.h",
+      "bytes": 326437,
+      "sha256": "372d175f3d334c59357828f01893fb140605ded6a285bf2977dcb0b9ee3b39ea"
+    },
+    {
+      "path": "deps/glad/gles2.h",
+      "bytes": 81113,
+      "sha256": "fc72c16afbcb8fdf4f6465a0894b6c3148ebf44328363bd69f5ba0d6c2ea8ca7"
+    },
+    {
+      "path": "deps/glad/vulkan.h",
+      "bytes": 336197,
+      "sha256": "e9a5eb14a8cd7d7b5e8d57ab4431e21086d4d8f9f6c8e4958938aee5c9311b2b"
+    },
+    {
+      "path": "deps/linmath.h",
+      "bytes": 14123,
+      "sha256": "6b2d4f919f0d261d261ff89a97d695c034a439cc7d3b00fbc5cd9983b7772e1d"
+    },
+    {
+      "path": "deps/mingw/_mingw_dxhelper.h",
+      "bytes": 3111,
+      "sha256": "f3145fbc30022e781a9836d72bd3a628a45495bda5b48f90983e9ae7ebe94b82"
+    },
+    {
+      "path": "deps/mingw/dinput.h",
+      "bytes": 112560,
+      "sha256": "72316ef3309b6a9b60d16f064a84fc5af6efd84546d69ac557b117bc398e3aab"
+    },
+    {
+      "path": "deps/mingw/xinput.h",
+      "bytes": 7950,
+      "sha256": "4f78d7a9df66252a02342dc874b786ed666f9c32b523ae3734d44d87e09fc0e7"
+    },
+    {
+      "path": "deps/nuklear_glfw_gl2.h",
+      "bytes": 14081,
+      "sha256": "a2f3c9ba984ab12fac2181daf079b7a9ba01cdb7f611d24b3d4d9ead086022ee"
+    },
+    {
+      "path": "deps/nuklear.h",
+      "bytes": 990698,
+      "sha256": "ef5ccb732c1d6733b237c322557b2ce427683b97aece7fd1d923c508a951f35e"
+    },
+    {
+      "path": "deps/stb_image_write.h",
+      "bytes": 71221,
+      "sha256": "cbd5f0ad7a9cf4468affb36354a1d2338034f2c12473cf1a8e32053cb6914a05"
+    },
+    {
+      "path": "deps/tinycthread.c",
+      "bytes": 13065,
+      "sha256": "7c3758f5fa55a7898c1f71ed2222f29711015b1e33ccf2a183b64d79f69b2b0c"
+    },
+    {
+      "path": "deps/tinycthread.h",
+      "bytes": 15660,
+      "sha256": "3d5b4d2ef243b8a90775aa8c8dfead82fc1a0e127acc6ef274d4bce92e86cf6b"
+    },
+    {
+      "path": "deps/wayland/fractional-scale-v1.xml",
+      "bytes": 4636,
+      "sha256": "5941de5d28f427ecdadddc8623a6f6af0a30b0ab4726847236ba7a7652b81316"
+    },
+    {
+      "path": "deps/wayland/idle-inhibit-unstable-v1.xml",
+      "bytes": 4017,
+      "sha256": "c2ac9f002c6669ca6c02eb9b587b8e9108e3ce6deab4a2de58b576f4f864ca38"
+    },
+    {
+      "path": "deps/wayland/pointer-constraints-unstable-v1.xml",
+      "bytes": 15451,
+      "sha256": "92553c58baa04931afcd409a9d947518b70bc986b847ccb1ef74f377779b0b5d"
+    },
+    {
+      "path": "deps/wayland/relative-pointer-unstable-v1.xml",
+      "bytes": 6584,
+      "sha256": "ab4930dd3084f732b6fdd12ee6dbd0a112a758ed8a57b170366391dbeb1a22ff"
+    },
+    {
+      "path": "deps/wayland/viewporter.xml",
+      "bytes": 8232,
+      "sha256": "b327b824ff2799032aa852d9607f8db8f0f672474444812a3b0997d87aa5dd0b"
+    },
+    {
+      "path": "deps/wayland/wayland.xml",
+      "bytes": 144896,
+      "sha256": "053bdb354709893dbfb5cee4ee6fbb3eadb4fed78e6d761bb7dc8f30513d6541"
+    },
+    {
+      "path": "deps/wayland/xdg-activation-v1.xml",
+      "bytes": 9016,
+      "sha256": "d8418be2d5738d50aff788bef1c7574f33f26659aa045447ff2ef9b78c58fe01"
+    },
+    {
+      "path": "deps/wayland/xdg-decoration-unstable-v1.xml",
+      "bytes": 7089,
+      "sha256": "88e2d60f7ca8df5e034b816fb8a4b3f0b2abd6fc07b4ee6ca058a72404ea6904"
+    },
+    {
+      "path": "deps/wayland/xdg-shell.xml",
+      "bytes": 60418,
+      "sha256": "b72112a7a1f9b2ad94ffa59468753ced568d6e7b2069df94a9d437e488b8506e"
+    },
+    {
+      "path": "docs/build.md",
+      "bytes": 16059,
+      "sha256": "da07a05cf8e0def33470e0019d03884d171bb2747533b722ea045bc5a62ceb83"
+    },
+    {
+      "path": "docs/CMakeLists.txt",
+      "bytes": 1775,
+      "sha256": "06b2f868882f3f52323a6d8def8d080a19bd49105e0ccc2f775654a1f8947410"
+    },
+    {
+      "path": "docs/compat.md",
+      "bytes": 15323,
+      "sha256": "20743ee7d948c638735b134f500865663fcab5e18b845382b503b60267aeb195"
+    },
+    {
+      "path": "docs/compile.md",
+      "bytes": 15112,
+      "sha256": "89a99e818aeccbe160bdd01f561917835de63faa9331e770eb5c97224aef8dd0"
+    },
+    {
+      "path": "docs/context.md",
+      "bytes": 12135,
+      "sha256": "32c5031abec3c830cae9526d86c2cbb8e637eed18b3823ed3c67b22305e221cb"
+    },
+    {
+      "path": "docs/CONTRIBUTING.md",
+      "bytes": 15396,
+      "sha256": "0fb453382f72a5f52b5466c7590a3af3a3651dfe4cbf0714747a8a6e33991115"
+    },
+    {
+      "path": "docs/Doxyfile.in",
+      "bytes": 123282,
+      "sha256": "fbae4e1f4957f3c791e31c8dfd72f9fe218100ca968aac6793c8fd78f0ea4d53"
+    },
+    {
+      "path": "docs/DoxygenLayout.xml",
+      "bytes": 2024,
+      "sha256": "63f7f6524859abe88a6dc651bd0f4315f09709b95f4c01513ffd95b8cf20066d"
+    },
+    {
+      "path": "docs/extra.css",
+      "bytes": 6699,
+      "sha256": "cc4b751239feb666bbc559c4dd57ee4d39d8bcdcbfc05415bf0c921fdaee1285"
+    },
+    {
+      "path": "docs/extra.css.map",
+      "bytes": 4593,
+      "sha256": "2ab4634cd612962354be53f8792f65cf79f41a920db749bd4108f5953dd35551"
+    },
+    {
+      "path": "docs/extra.scss",
+      "bytes": 10124,
+      "sha256": "bd726f89a81946cd72b40e027678e36be1459967bfe079b23cca4fdaa56f775e"
+    },
+    {
+      "path": "docs/footer.html",
+      "bytes": 114,
+      "sha256": "f6d711ae0da8bb7b3026afc9eec953aaf821b21a7545a1688a899ff72b8a4b94"
+    },
+    {
+      "path": "docs/header.html",
+      "bytes": 1296,
+      "sha256": "8b774656e8a454101aeba51f2e1b01cb1c2c79a97bcb1b796210ce1d3f1b26c3"
+    },
+    {
+      "path": "docs/input.md",
+      "bytes": 33475,
+      "sha256": "ef5fc2d5259827c216faafe58d3e52ae510432901367d5cb664aa12657ccec61"
+    },
+    {
+      "path": "docs/internal.md",
+      "bytes": 4623,
+      "sha256": "29c6bb8bc77693c3623024141087ac18caf6730d4c34912069bd4e35e6d86052"
+    },
+    {
+      "path": "docs/intro.md",
+      "bytes": 24151,
+      "sha256": "672fa59481892c244dfe0800dd54b73fb2a82324fa8aba6b424003176f778786"
+    },
+    {
+      "path": "docs/main.md",
+      "bytes": 1716,
+      "sha256": "50a438d9563f14d31bbc7ada9b6b2aab4c43086cd357000b004b25778bc94d46"
+    },
+    {
+      "path": "docs/monitor.md",
+      "bytes": 7900,
+      "sha256": "0e9c8f12c10cb3f25d224df7ec09a9492fc0596c9ff9b79031ad1a0623b4a79d"
+    },
+    {
+      "path": "docs/moving.md",
+      "bytes": 20553,
+      "sha256": "2bee1d54f8260a131c4ca45c9e359149341cc52532e1eaef5b33165e6e37f03a"
+    },
+    {
+      "path": "docs/news.md",
+      "bytes": 14931,
+      "sha256": "68feb5c419441e1b96958339481ef0405037f9e8080fccca32acad28e06d205a"
+    },
+    {
+      "path": "docs/quick.md",
+      "bytes": 12464,
+      "sha256": "91b822f451aa797cb2c0f52dcc78344337b11ae3ad790b7c258bc7a13e4f30ad"
+    },
+    {
+      "path": "docs/spaces.svg",
+      "bytes": 110258,
+      "sha256": "406d9bb857b6c34dc6cf8680657dd5693517a0f88adb872d578dd9d2a426443b"
+    },
+    {
+      "path": "docs/SUPPORT.md",
+      "bytes": 460,
+      "sha256": "a2cb51c5fee638dea53afcf9ef9eda013d362096f43f141edddcc118a36b7c8f"
+    },
+    {
+      "path": "docs/vulkan.md",
+      "bytes": 9086,
+      "sha256": "32783c0d7c08b9675bd9dd016aa0d754d4bde9d32428a53e1a35929760fd3948"
+    },
+    {
+      "path": "docs/window.md",
+      "bytes": 60675,
+      "sha256": "9858af9d31ed1e81bfba39be1a79d777cecb7ae5b0c82a2dbc91b9fac5f39ca6"
+    },
+    {
+      "path": "examples/boing.c",
+      "bytes": 19484,
+      "sha256": "af72b91e357111c375cfed2fbea65046d4de482ce45f57543193293d66e37dad"
+    },
+    {
+      "path": "examples/CMakeLists.txt",
+      "bytes": 3774,
+      "sha256": "406f32fee29c1b8619e012e90d722615fa34596d3a90d4ef98a7e3f43f893add"
+    },
+    {
+      "path": "examples/gears.c",
+      "bytes": 9945,
+      "sha256": "c6a17b26ad109edf29c2ff4a52e42d485918975fa5b28f3cdcfad27c518af013"
+    },
+    {
+      "path": "examples/glfw.icns",
+      "bytes": 27988,
+      "sha256": "6c5b3c6de39b60cb8f2e436cbc92696c173920a742c5743e5bc7c6ea530c141d"
+    },
+    {
+      "path": "examples/glfw.ico",
+      "bytes": 21630,
+      "sha256": "482c37e78efe2938596694df6fcf2e08af908cbe323f8c3f92e50f47eabcbbb4"
+    },
+    {
+      "path": "examples/glfw.rc",
+      "bytes": 53,
+      "sha256": "b7955c4d9c842cdd47f5901991499f456924b9f83054fe10922e43cb53f5da89"
+    },
+    {
+      "path": "examples/heightmap.c",
+      "bytes": 16086,
+      "sha256": "274a9fa2b01de015aeb56c20c326977961daf33a1e3d96808df1c73eed049f1b"
+    },
+    {
+      "path": "examples/offscreen.c",
+      "bytes": 4854,
+      "sha256": "b0045893c1fd328c630c5a70ae739987edffb29150166d4043aaca96b41e5134"
+    },
+    {
+      "path": "examples/particles.c",
+      "bytes": 35989,
+      "sha256": "2c3e568a224659e043088195d589cb2aa59362ce9f00abc62d1dc654a8329a80"
+    },
+    {
+      "path": "examples/sharing.c",
+      "bytes": 7146,
+      "sha256": "c9134b8ab59641e02dac4cd5b5cb997fae457114ba016c80268000bc2736c5af"
+    },
+    {
+      "path": "examples/splitview.c",
+      "bytes": 15210,
+      "sha256": "81f226d5dfe88463e71a3ba9eb556186f3167666605517ac46a4f0dc80d2f231"
+    },
+    {
+      "path": "examples/triangle-opengl.c",
+      "bytes": 5131,
+      "sha256": "f85f7d6fb102f61c37cb170d933475c91673cddedb908568d6dce6155f56bc50"
+    },
+    {
+      "path": "examples/triangle-opengles.c",
+      "bytes": 5264,
+      "sha256": "cfe8f3b8a107aab0ae3e2373b9a0dec7d1fa322c36800072b45aafe23d9d6106"
+    },
+    {
+      "path": "examples/wave.c",
+      "bytes": 11894,
+      "sha256": "297f2956469c62b48510c93cdaaa141c9ba7cda99b1dae85584a7346cc808ee2"
+    },
+    {
+      "path": "examples/windows.c",
+      "bytes": 3157,
+      "sha256": "fa4b48497617e737f78c7ee2b4337d3c6c1832bf66466f803cd87712b2742fcd"
+    },
+    {
+      "path": "include/GLFW/glfw3.h",
+      "bytes": 241826,
+      "sha256": "aa370985f6b493bbe0358a36ab49f5780a6397c0209c6d98a62143dea595b73c"
+    },
+    {
+      "path": "include/GLFW/glfw3native.h",
+      "bytes": 21201,
+      "sha256": "40035881fdc02a9ab265c2086338f749a0411e1c15b68fada678fa34e8bd8958"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 904,
+      "sha256": "149704059b5d0bf551637e50042dd4de9c2cae921021f6636298911e3a5f9462"
+    },
+    {
+      "path": "README.md",
+      "bytes": 25748,
+      "sha256": "a055751aef88c5d95a688ca6d2446e84e9d289729976923676df08d990256455"
+    },
+    {
+      "path": "src/CMakeLists.txt",
+      "bytes": 13945,
+      "sha256": "2cb9fd73457e14a751f12fac3556c576fcffb54e25c462b5aeb7fe76d4d94aae"
+    },
+    {
+      "path": "src/cocoa_init.m",
+      "bytes": 24776,
+      "sha256": "0ce5d37c469a75599257309d3a8d8775d6d1fbc3efa0c99152a77a172069fe1f"
+    },
+    {
+      "path": "src/cocoa_joystick.h",
+      "bytes": 1849,
+      "sha256": "88fb37c0b8bbfea19343e75cfa7090eef7bed67c93bcd789af356ee6c2401210"
+    },
+    {
+      "path": "src/cocoa_joystick.m",
+      "bytes": 15740,
+      "sha256": "eddd49dc3862a4e16be208c36e540f52fe7f987acf315c4d969eaa6ec32f09b0"
+    },
+    {
+      "path": "src/cocoa_monitor.m",
+      "bytes": 19638,
+      "sha256": "6659a015ce51ca44f0cde5335b8c4e2baacf3a492cccaa883db10a7829a8263f"
+    },
+    {
+      "path": "src/cocoa_platform.h",
+      "bytes": 12920,
+      "sha256": "b4d608d7fe69fe147ba600aee4700a9e0b40be225ae9abd698f711fdbf944320"
+    },
+    {
+      "path": "src/cocoa_time.c",
+      "bytes": 1890,
+      "sha256": "a0094a28331172292a7c506935ee01adb0184d18e89e038ea471094781dd0ce4"
+    },
+    {
+      "path": "src/cocoa_time.h",
+      "bytes": 1378,
+      "sha256": "596db814eaead6d4cf304fa6ae30688362ce98c9ee551eb3871c3cc166876804"
+    },
+    {
+      "path": "src/cocoa_window.m",
+      "bytes": 60250,
+      "sha256": "1c280c56aae81d656f736acb69d3a35b8ac55db234665203df953560dd085a78"
+    },
+    {
+      "path": "src/context.c",
+      "bytes": 25670,
+      "sha256": "839a96ff1dcc712129f9bcb9522b8d459b9d6a9b8d029ce32c729c523b9ea012"
+    },
+    {
+      "path": "src/egl_context.c",
+      "bytes": 29593,
+      "sha256": "933150523fa2cf24e8f3e7cd279b0d8308635f769e052f035e4088c4ebc83ccf"
+    },
+    {
+      "path": "src/glfw.rc.in",
+      "bytes": 771,
+      "sha256": "14f50b28f6d801c6a99549376face170970023ac139a33e4555affecfebe24f1"
+    },
+    {
+      "path": "src/glx_context.c",
+      "bytes": 23690,
+      "sha256": "e04e784373d59a3f3b08e3de15c8fbfef61c22b9325a2f3d9922a21cc4dd504e"
+    },
+    {
+      "path": "src/init.c",
+      "bytes": 14504,
+      "sha256": "61ac2188518cae852bc2bfe0c0f2363dad365f8166099a3aa78a3c9ff8504654"
+    },
+    {
+      "path": "src/input.c",
+      "bytes": 41395,
+      "sha256": "f5efbc7ec6a38a6c462cd2311dbe51616a4810c4dc8d1a2f735195e5cf72c753"
+    },
+    {
+      "path": "src/internal.h",
+      "bytes": 35817,
+      "sha256": "cc6e93eac5b9957c99bc90e95c34d62f184395345de33e554ab77c23a1148ae0"
+    },
+    {
+      "path": "src/linux_joystick.c",
+      "bytes": 12404,
+      "sha256": "4e9b95479d3df624d3a5de2b9d708f418cf7e0870c5f05ff2f1a1f88ec84e608"
+    },
+    {
+      "path": "src/linux_joystick.h",
+      "bytes": 2322,
+      "sha256": "af4e596d0ed1e7eed2699b6567d6ed46157f7c9887bfef15aad5ca15b2a17590"
+    },
+    {
+      "path": "src/mappings.h",
+      "bytes": 256981,
+      "sha256": "66808cb6f704c7d963a7bae65c02a082f9bb2b5a854d033ce4bd57e22368433f"
+    },
+    {
+      "path": "src/mappings.h.in",
+      "bytes": 5280,
+      "sha256": "4fba82df496c86a2364733716f214e5f73fbc40376a93e667cda9d877e085c79"
+    },
+    {
+      "path": "src/monitor.c",
+      "bytes": 15194,
+      "sha256": "1671bbe37502419f08b8072e80a13a78494feea6c008ccb2727ebd44a43afd6a"
+    },
+    {
+      "path": "src/nsgl_context.m",
+      "bytes": 11919,
+      "sha256": "a0d683795265b18cd183be6a185742e44b866ee80c21d7fcc4ad4363c16d2832"
+    },
+    {
+      "path": "src/null_init.c",
+      "bytes": 14437,
+      "sha256": "041b02232d5378e9a3ac3fd12da1e91f8276ef1459303e2094ee820e675a3dd1"
+    },
+    {
+      "path": "src/null_joystick.c",
+      "bytes": 1753,
+      "sha256": "5da9465db10034b81b87c3722328bff7dfc3b4a94670cce71672b7d464fd6820"
+    },
+    {
+      "path": "src/null_joystick.h",
+      "bytes": 1424,
+      "sha256": "ccd7bec0a32632b0fc81d1c085bba3b89e01a9dc4b6b28cde9ea394909fc700d"
+    },
+    {
+      "path": "src/null_monitor.c",
+      "bytes": 5178,
+      "sha256": "12face8cf2462b5590d8f1ac5502184e0246696f5d5b117dddca3dfbb5658759"
+    },
+    {
+      "path": "src/null_platform.h",
+      "bytes": 11827,
+      "sha256": "a93596d5f503d0378de4c347f55d0cd63aad471022a09e3c474f516416520c0e"
+    },
+    {
+      "path": "src/null_window.c",
+      "bytes": 18608,
+      "sha256": "244c6843b93298f97066a5d40324286b9a2de240200ead019470b0e8846595d9"
+    },
+    {
+      "path": "src/osmesa_context.c",
+      "bytes": 11935,
+      "sha256": "2bb65aa05606a7bb652ee59fb481c45abb223795163fe9c57d808de3e082b09b"
+    },
+    {
+      "path": "src/platform.c",
+      "bytes": 6566,
+      "sha256": "117f5e8698eb4f028d7f80ae594fd2b2eb141f55c6122a6c24fd45d1b90209bc"
+    },
+    {
+      "path": "src/platform.h",
+      "bytes": 6421,
+      "sha256": "14498e12db44b36f695d5cacd2ca2763fd6d6c4d2c5ef3fdcfa103e79d54b49b"
+    },
+    {
+      "path": "src/posix_module.c",
+      "bytes": 1816,
+      "sha256": "e78e668d01a15695b1d44da660daf8c0fd1696cce1c9b5cca0a2e4e41d67dbe1"
+    },
+    {
+      "path": "src/posix_poll.c",
+      "bytes": 3044,
+      "sha256": "0432a56fef57a1cd39bee3c0c5120e17991ff8aa56ce8ce39ff1bdac425ce02a"
+    },
+    {
+      "path": "src/posix_poll.h",
+      "bytes": 1292,
+      "sha256": "4aaeb5ddcc8e8b617463d07d769264d359c8c508a5a9cc9a02b4b49f8dadb3a5"
+    },
+    {
+      "path": "src/posix_thread.c",
+      "bytes": 3245,
+      "sha256": "898502d86490e8c2e401a3de7a63e7c9566aa99333d676c5c4aaca69b35022b3"
+    },
+    {
+      "path": "src/posix_thread.h",
+      "bytes": 1674,
+      "sha256": "10e4679442f9650ec2f423572537a0326e972b8f0c02cfb5fb76c3cd107733cd"
+    },
+    {
+      "path": "src/posix_time.c",
+      "bytes": 2206,
+      "sha256": "548431aa62bc3ead2a82c1f049fd53659b7a92c8702abaa9d9176a0583edadb2"
+    },
+    {
+      "path": "src/posix_time.h",
+      "bytes": 1489,
+      "sha256": "eccea70e4ada8f6c0fcca9eeb5de01781d2422d28bfe63e795aeb74a7400125c"
+    },
+    {
+      "path": "src/vulkan.c",
+      "bytes": 11947,
+      "sha256": "5948e9f0b347640473d23f7dfd94cea82375149639f2cbd288491747312d3a33"
+    },
+    {
+      "path": "src/wgl_context.c",
+      "bytes": 27071,
+      "sha256": "48c2cad35265f7311146182ec4ad811f551929cb6847ef3a0653abbedec88bf8"
+    },
+    {
+      "path": "src/win32_init.c",
+      "bytes": 28467,
+      "sha256": "48d72f04c500d0c0b2e91444429e141972f81ae03072f6d28b26222ac06983c1"
+    },
+    {
+      "path": "src/win32_joystick.c",
+      "bytes": 26711,
+      "sha256": "b9c95eed4eeed6eb64864fa031349de83e3421ab7a6c3dcd86cf80fd6b1ad8b1"
+    },
+    {
+      "path": "src/win32_joystick.h",
+      "bytes": 1870,
+      "sha256": "41cd05e7477314241c5aca9b840682a4ba4b82c358d401612ab83e5bce167c39"
+    },
+    {
+      "path": "src/win32_module.c",
+      "bytes": 1822,
+      "sha256": "58f0b4a96584b6ad582e90974b07ecbe9ed8d402cadbe54383afbb0ba37d6a0b"
+    },
+    {
+      "path": "src/win32_monitor.c",
+      "bytes": 16993,
+      "sha256": "4645c2972d8dbf9e11e287b05333f6db585615541217e3dd5d61e9f9fca32e97"
+    },
+    {
+      "path": "src/win32_platform.h",
+      "bytes": 25101,
+      "sha256": "f7b39efe79c9731762c9dd9848431e795a66fccc871d7ae72930c5e1aeed7c4c"
+    },
+    {
+      "path": "src/win32_thread.c",
+      "bytes": 3085,
+      "sha256": "92ee8a23a6a729c2cff69975d2dfc46d019a2be0494d17b705495cd3042dcd36"
+    },
+    {
+      "path": "src/win32_thread.h",
+      "bytes": 1956,
+      "sha256": "cefdd801463eb6901e3ebae02b8204e87e44bd06b2bdc562794dc890886ecc97"
+    },
+    {
+      "path": "src/win32_time.c",
+      "bytes": 1911,
+      "sha256": "16c54578192e06205a0dbe675ffc93f73df1d971ace8e81ad2a0ba868c99c4e6"
+    },
+    {
+      "path": "src/win32_time.h",
+      "bytes": 1703,
+      "sha256": "dabfeb7478945930cb6c4ded23cfe76f6e6577b68523c5d8ac2acb1b63b35b21"
+    },
+    {
+      "path": "src/win32_window.c",
+      "bytes": 81112,
+      "sha256": "863d05bc961acab390e7d4329ced8a2d36f9b10106b9258376d2f72b0cac297f"
+    },
+    {
+      "path": "src/window.c",
+      "bytes": 35148,
+      "sha256": "c102fd119fd7423ca0cebd17c1fba722d7fe149ef689f09962f6ff79c82dd289"
+    },
+    {
+      "path": "src/wl_init.c",
+      "bytes": 45024,
+      "sha256": "56f0d25a4e665f959749427c7c90498f414c9f515403671027e2da6a0000f77d"
+    },
+    {
+      "path": "src/wl_monitor.c",
+      "bytes": 8627,
+      "sha256": "47161326acd583a0787a37927535ffdbe03561923f40a316d9f02b40c28ec16b"
+    },
+    {
+      "path": "src/wl_platform.h",
+      "bytes": 34576,
+      "sha256": "fb13b006ad8e13df67a8c267e880324f6f131e1d5cba8b072061e91efa30ee71"
+    },
+    {
+      "path": "src/wl_window.c",
+      "bytes": 102422,
+      "sha256": "62e33d84a5f1ebc7d06979194aea50351a9a8d396b27f20e894fc693ed3a117f"
+    },
+    {
+      "path": "src/x11_init.c",
+      "bytes": 70476,
+      "sha256": "4c091f59628d3221c6fc2fb3e1451b6147dc86118fa371f06984915581e735e8"
+    },
+    {
+      "path": "src/x11_monitor.c",
+      "bytes": 20136,
+      "sha256": "cd1c15c5fc684a58472ded4cbad3509f383c6d6611b4437d8469b54feedbdaab"
+    },
+    {
+      "path": "src/x11_platform.h",
+      "bytes": 44741,
+      "sha256": "c35ff50d31c47eee88a7613b8ff47611d6bd892657545b6d44b1911dc7b7466a"
+    },
+    {
+      "path": "src/x11_window.c",
+      "bytes": 106290,
+      "sha256": "7c5a60a507767c5b311437a74e85e547914df631be4f74fa75746063762019da"
+    },
+    {
+      "path": "src/xkb_unicode.c",
+      "bytes": 22943,
+      "sha256": "57ddc9155229a445c1f6e1542fe3ddce8d4ad0c5d5f7f0c3da476d58fb5f650c"
+    },
+    {
+      "path": "src/xkb_unicode.h",
+      "bytes": 1288,
+      "sha256": "b80f53223f42108f4ff0fc51cb8e94c2c9b3ba87888760842958bf43bd4cd19a"
+    },
+    {
+      "path": "tests/allocator.c",
+      "bytes": 4060,
+      "sha256": "ba47b24ca0b7ba726a7d569193b20ca5a327565822d95153f43bdb4490594663"
+    },
+    {
+      "path": "tests/clipboard.c",
+      "bytes": 3749,
+      "sha256": "bcc02b93f9a1c24852d61293462fd5b35788d6fd95ba7ad126814c0c0413643f"
+    },
+    {
+      "path": "tests/CMakeLists.txt",
+      "bytes": 3920,
+      "sha256": "48bb98f181c322edcdbbf042c3e7155f35fa2df63c52c3c282becedc94f6c9d0"
+    },
+    {
+      "path": "tests/cursor.c",
+      "bytes": 14433,
+      "sha256": "92775d738667d2c20670290d28d24e31c7732d14ec6e6e178479d0ea23345f34"
+    },
+    {
+      "path": "tests/empty.c",
+      "bytes": 3442,
+      "sha256": "032d34ef13846b9085835e24991ceeaf8ca5f15805e719046f20c15d5b37f56b"
+    },
+    {
+      "path": "tests/events.c",
+      "bytes": 22545,
+      "sha256": "46a03ef7319a480bcb44c94d46fa972a3ae5be92207c1f7929a49c9b19088147"
+    },
+    {
+      "path": "tests/gamma.c",
+      "bytes": 5739,
+      "sha256": "d4b02113c1f7fb228c89cab0a8f4aa3318c4efc4a760b41faedb78ec9008d5d7"
+    },
+    {
+      "path": "tests/glfwinfo.c",
+      "bytes": 40892,
+      "sha256": "7b69f85cd6faa52ab634935d41af61ad1c42e7999f868f56edf27627239304c3"
+    },
+    {
+      "path": "tests/icon.c",
+      "bytes": 3919,
+      "sha256": "40810afa5cc1e028fb1d7abe0605747e1e68d425cb637e58e8a32386cf67ff13"
+    },
+    {
+      "path": "tests/iconify.c",
+      "bytes": 8696,
+      "sha256": "13ca9438a2ce9c54cdb31818332d5011f9fcef74bff385823e58da4fa57a14d3"
+    },
+    {
+      "path": "tests/inputlag.c",
+      "bytes": 9233,
+      "sha256": "35d8acbc34d4c442b5103f1a50dfce252f56d877bb2571d730174f14be825918"
+    },
+    {
+      "path": "tests/joysticks.c",
+      "bytes": 10852,
+      "sha256": "4bd58d025ba162be5ae71cee06e4e3f7fff5a357744883e908bddafed13f74d5"
+    },
+    {
+      "path": "tests/monitors.c",
+      "bytes": 7748,
+      "sha256": "927b8a8a3f8a23504c4e9d461ac573a29fc96e0388157894b6bd511b9c2efa03"
+    },
+    {
+      "path": "tests/msaa.c",
+      "bytes": 6165,
+      "sha256": "852e9fa3cb894bb56eedb4c63561c7b0727324283055108fdea2acc3f89caf1e"
+    },
+    {
+      "path": "tests/reopen.c",
+      "bytes": 6756,
+      "sha256": "fe964410853c70005c14449e1332c24a2187cff778c640b10ca9014fd2fb3046"
+    },
+    {
+      "path": "tests/tearing.c",
+      "bytes": 7183,
+      "sha256": "f276f5d79028b06dd3e65070dd3b4ee00c2e5f2082ce8a9999c55578059c6996"
+    },
+    {
+      "path": "tests/threads.c",
+      "bytes": 4076,
+      "sha256": "8eefc5d07cec781f8b35b078e8ffaac8123f16baa9e18e29072e6d0886594fdc"
+    },
+    {
+      "path": "tests/timeout.c",
+      "bytes": 2828,
+      "sha256": "bde218af0154f83545e317d26b60d8bd7bde0b36996d45c08968bd14106e864b"
+    },
+    {
+      "path": "tests/title.c",
+      "bytes": 2112,
+      "sha256": "c1f9119f0aa60194d868bc4c28d12b9775ae68af31cec6a488499af699fd5a3d"
+    },
+    {
+      "path": "tests/triangle-vulkan.c",
+      "bytes": 81355,
+      "sha256": "ba266a21cda9334faff25fbb0d4474c1600dc2ff41a1af57658be82802b1f443"
+    },
+    {
+      "path": "tests/window.c",
+      "bytes": 18678,
+      "sha256": "3938a271fa24b19232fb2995e43a0c9ed631eaaaa3b10ca2059dc557553bc4ca"
+    }
+  ]
+}

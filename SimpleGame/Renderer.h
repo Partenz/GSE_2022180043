@@ -8,6 +8,7 @@
 #include "ArtLibrary.h"
 #include <string>
 #include <utility>
+#include <tuple>
 #include <vector>
 #include "Dependencies/glew.h"
 #include "RenderTypes.h"
@@ -121,7 +122,7 @@ private:
         float advance = 0;
     };
 
-    const Glyph& GetGlyph(wchar_t character, bool large);
+    const Glyph& GetGlyph(wchar_t character, bool large, bool ascii = false);
     std::vector<std::wstring> WrapText(const std::wstring& text, float maxWidth, bool large);
     void BindInstances(size_t firstInstance);
     static Point TransformPoint(const Instance& instance, Point local);
@@ -152,5 +153,5 @@ private:
     PostProcessing m_Post;
     std::vector<Instance> m_Instances;
     size_t m_InstanceCapacity = 0;
-    std::map<std::pair<wchar_t, bool>, Glyph> m_Glyphs;
+    std::map<std::tuple<wchar_t, bool, bool>, Glyph> m_Glyphs;
 };

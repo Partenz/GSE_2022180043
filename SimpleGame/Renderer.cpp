@@ -2,7 +2,6 @@
 #include "Renderer.h"
 #include "RenderProfiler.h"
 #include "RuntimePaths.h"
-#include "Dependencies/freeglut.h"
 #include <Windows.h>
 #include <algorithm>
 #include <cmath>
@@ -436,19 +435,27 @@ void Renderer::Text(float x, float y, const std::string& text, Color color, bool
     }
     RenderProfiler::RecordTextBoundary();
     Flush();
-    // The bundled bitmap font requires a compatibility context.
+    // ASCII shares the cached GDI/GL display-list mechanism used for Korean text.
     glUseProgram(0);
     glColor4f(color.r, color.g, color.b, color.a);
     glWindowPos2f(x, m_Height - y);
     for (unsigned char c : text)
     {
-        glutBitmapCharacter(large ? GLUT_BITMAP_HELVETICA_18 : GLUT_BITMAP_HELVETICA_12, c);
+        const Glyph& glyph = GetGlyph(static_cast<wchar_t>(c), large, true);
+        if (glyph.list)
+        {
+            glCallList(glyph.list);
+        }
+        else
+        {
+            glBitmap(0, 0, 0, 0, glyph.advance, 0, nullptr);
+        }
     }
 }
 
-const Renderer::Glyph& Renderer::GetGlyph(wchar_t character, bool large)
+const Renderer::Glyph& Renderer::GetGlyph(wchar_t character, bool large, bool ascii)
 {
-    const auto key = std::make_pair(character, large);
+    const auto key = std::make_tuple(character, large, ascii);
     const auto found = m_Glyphs.find(key);
     if (found != m_Glyphs.end())
     {
@@ -460,11 +467,11 @@ const Renderer::Glyph& Renderer::GetGlyph(wchar_t character, bool large)
     glyph.advance = large ? 20.0f : 16.0f;
     const HDC dc = wglGetCurrentDC();
     // Use the Windows font, without downloading or bundling font files.
-    const HFONT font = CreateFontW(large ? -20 : -16,
+    const HFONT font = CreateFontW(ascii ? (large ? -18 : -12) : (large ? -20 : -16),
                                    0,
                                    0,
                                    0,
-                                   large ? FW_BOLD : FW_NORMAL,
+                                   large && !ascii ? FW_BOLD : FW_NORMAL,
                                    FALSE,
                                    FALSE,
                                    FALSE,
@@ -473,7 +480,7 @@ const Renderer::Glyph& Renderer::GetGlyph(wchar_t character, bool large)
                                    CLIP_DEFAULT_PRECIS,
                                    ANTIALIASED_QUALITY,
                                    DEFAULT_PITCH | FF_DONTCARE,
-                                   L"Malgun Gothic");
+                                   ascii ? L"Arial" : L"Malgun Gothic");
     if (dc && font)
     {
         const HGDIOBJ previous = SelectObject(dc, font);

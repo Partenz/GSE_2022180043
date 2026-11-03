@@ -19,7 +19,8 @@ namespace
         "y,zoom,chunks,draw_calls,world_draws,post_draws,ui_draws,flushes,empty_flushes,text_"
         "barriers,instances,triangle_instances,quad_instances,ellipse_instances,reference_geometry_"
         "draws,instance_upload_bytes,instance_buffer_reallocs,useful_vertices,submitted_vertices,"
-        "glyph_misses,update_cpu_ms,draw_cpu_ms,swap_cpu_ms\n";
+        "glyph_misses,update_cpu_ms,draw_cpu_ms,swap_cpu_ms,event_poll_cpu_ms,simulation_steps,"
+        "simulation_dropped_ms\n";
 
     struct Frame
     {
@@ -37,6 +38,9 @@ namespace
         std::uint64_t submittedVertices = 0;
         std::uint64_t glyphMisses = 0;
         double updateMs = 0;
+        double pollMs = 0;
+        double droppedMs = 0;
+        unsigned simulationSteps = 0;
         double drawMs = 0;
         double swapMs = 0;
         bool batching = true;
@@ -66,6 +70,9 @@ namespace
         std::uint64_t minDraws = 0;
         std::uint64_t maxDraws = 0;
         double pendingUpdateMs = 0;
+        double pendingPollMs = 0;
+        double pendingDroppedMs = 0;
+        unsigned pendingSimulationSteps = 0;
         unsigned part = 0;
         std::filesystem::path prefix;
         std::ofstream csv;
@@ -135,7 +142,8 @@ namespace
 #else
             state.events << "build=Release ";
 #endif
-            state.events << "compiled=" << __DATE__ << ' ' << __TIME__ << " schema=1 timer_ms=16\n";
+            state.events << "compiled=" << __DATE__ << ' ' << __TIME__
+                         << " schema=2 backend=GLFW update_hz=60\n";
             for (GLenum key : {GL_VENDOR, GL_RENDERER, GL_VERSION})
             {
                 const auto* value = glGetString(key);
@@ -169,6 +177,11 @@ void RenderProfiler::BeginFrame()
     state.frame = Frame{};
     state.frame.updateMs = state.pendingUpdateMs;
     state.pendingUpdateMs = 0;
+    state.frame.pollMs = state.pendingPollMs;
+    state.frame.droppedMs = state.pendingDroppedMs;
+    state.frame.simulationSteps = state.pendingSimulationSteps;
+    state.pendingPollMs = state.pendingDroppedMs = 0;
+    state.pendingSimulationSteps = 0;
     if (!state.started)
     {
         state.windowStart = Clock::now();
@@ -200,8 +213,8 @@ void RenderProfiler::EndFrame()
                   << f.textBarriers << ',' << f.instances << ',' << f.kinds[0] << ',' << f.kinds[1]
                   << ',' << f.kinds[2] << ',' << f.referenceRuns << ',' << f.uploadBytes << ','
                   << f.reallocs << ',' << f.usefulVertices << ',' << f.submittedVertices << ','
-                  << f.glyphMisses << ',' << f.updateMs << ',' << f.drawMs << ',' << f.swapMs
-                  << '\n';
+                  << f.glyphMisses << ',' << f.updateMs << ',' << f.drawMs << ',' << f.swapMs << ','
+                  << f.pollMs << ',' << f.simulationSteps << ',' << f.droppedMs << '\n';
         if (state.frameId % FramesPerFile == 0)
         {
             state.csv.close();
@@ -277,6 +290,16 @@ void RenderProfiler::RecordGlyphMiss()
 void RenderProfiler::RecordUpdate(double milliseconds)
 {
     State().pendingUpdateMs += milliseconds;
+}
+
+void RenderProfiler::RecordLoop(double pollMilliseconds,
+                                unsigned simulationSteps,
+                                double droppedMilliseconds)
+{
+    auto& state = State();
+    state.pendingPollMs += pollMilliseconds;
+    state.pendingSimulationSteps += simulationSteps;
+    state.pendingDroppedMs += droppedMilliseconds;
 }
 
 void RenderProfiler::RecordDisplay(double drawMilliseconds, double swapMilliseconds)

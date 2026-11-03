@@ -11,3 +11,13 @@
 - No runtime DLL, package manager, or network access is required.
 
 Other dependencies already in this directory retain their existing notices.
+
+## GLFW 3.4
+
+Complete unmodified upstream source and zlib/libpng license: `GLFW/glfw-3.4/`.
+Source provenance, archive hash and build instructions: `GLFW/README.md`.
+Per-file SHA-256: `GLFW/upstream-manifest.json`. The application statically links the bundled Windows source project; no GLFW runtime DLL is required.
+
+## GLEW runtime copies
+
+Existing repository DLLs are also packaged at `GLEW/bin/Win32` and `GLEW/bin/x64` for reproducible deployment. See `GLEW/README.md`. Existing header copyright/license notices remain intact.

@@ -1,0 +1,108 @@
+{
+  "scope": "Static source/package/architecture/project checks only; no build, game run, or measured performance claim",
+  "upstreamFiles": 167,
+  "sourceFilesBuilt": 21,
+  "configurations": [
+    "Debug/Win32",
+    "Release/Win32",
+    "Debug/x64",
+    "Release/x64"
+  ],
+  "runtimes": [
+    {
+      "file": "SimpleGame/Dependencies/GLEW/bin/Win32/glew32.dll",
+      "machine": "14c",
+      "sha256": "8c7805a05a321fab37a31822ea2d2a6997ddfd130cf0a09a54a428d6e6995700"
+    },
+    {
+      "file": "SimpleGame/Dependencies/GLEW/bin/x64/glew32.dll",
+      "machine": "8664",
+      "sha256": "eabb3dfec3a95f0282f10f5ba4b633e681aa5aff19995cad069e6e954a9cea12"
+    }
+  ],
+  "evaluatedBuildConfigurations": [
+    {
+      "kind": "app",
+      "config": "Debug",
+      "platform": "Win32",
+      "toolset": "v145",
+      "runtime": "MultiThreadedDebugDLL",
+      "optimization": "Disabled",
+      "basicRuntimeChecks": "EnableFastChecks"
+    },
+    {
+      "kind": "app",
+      "config": "Debug",
+      "platform": "x64",
+      "toolset": "v145",
+      "runtime": "MultiThreadedDebugDLL",
+      "optimization": "Disabled",
+      "basicRuntimeChecks": "EnableFastChecks"
+    },
+    {
+      "kind": "app",
+      "config": "Release",
+      "platform": "Win32",
+      "toolset": "v145",
+      "runtime": "MultiThreadedDLL",
+      "optimization": "MaxSpeed",
+      "basicRuntimeChecks": "Default"
+    },
+    {
+      "kind": "app",
+      "config": "Release",
+      "platform": "x64",
+      "toolset": "v145",
+      "runtime": "MultiThreadedDLL",
+      "optimization": "MaxSpeed",
+      "basicRuntimeChecks": "Default"
+    },
+    {
+      "kind": "library",
+      "config": "Debug",
+      "platform": "Win32",
+      "toolset": "v145",
+      "runtime": "MultiThreadedDebugDLL",
+      "optimization": "MaxSpeed",
+      "basicRuntimeChecks": "Default"
+    },
+    {
+      "kind": "library",
+      "config": "Debug",
+      "platform": "x64",
+      "toolset": "v145",
+      "runtime": "MultiThreadedDebugDLL",
+      "optimization": "MaxSpeed",
+      "basicRuntimeChecks": "Default"
+    },
+    {
+      "kind": "library",
+      "config": "Release",
+      "platform": "Win32",
+      "toolset": "v145",
+      "runtime": "MultiThreadedDLL",
+      "optimization": "MaxSpeed",
+      "basicRuntimeChecks": "Default"
+    },
+    {
+      "kind": "library",
+      "config": "Release",
+      "platform": "x64",
+      "toolset": "v145",
+      "runtime": "MultiThreadedDLL",
+      "optimization": "MaxSpeed",
+      "basicRuntimeChecks": "Default"
+    }
+  ],
+  "checks": [
+    "unmodified complete upstream package",
+    "21 Windows/static GLFW sources",
+    "matching DLL architectures",
+    "four solution mappings and project reference",
+    "no FreeGLUT application references",
+    "OpenGL 3.3 compatibility",
+    "focus/repeat/framebuffer/exit paths present",
+    "35-column profiling schema"
+  ],
+  "passed": true
+}
