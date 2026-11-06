@@ -93,6 +93,7 @@ void Renderer::Begin(Color background)
                           (effects.vignette ? 4U : 0U) | (effects.edgeBlur ? 8U : 0U) |
                           (effects.toneMapping ? 16U : 0U) | (m_Post.Available() ? 32U : 0U);
     RenderProfiler::RecordContext(m_Width, m_Height, mask, effects.exposure);
+    m_InstanceBase = 0;
     m_Instances.clear();
     if (m_Post.BeginScene())
     {
@@ -320,6 +321,7 @@ void Renderer::Flush()
     }
     glBindTexture(GL_TEXTURE_BUFFER, 0);
     glBindVertexArray(0);
+    m_InstanceBase += m_Instances.size();
     m_Instances.clear();
 }
 
@@ -340,6 +342,7 @@ void Renderer::ToggleBatching()
 
 void Renderer::FadeOccluder(size_t firstInstance, Point topLeft, Point bottomRight, float opacity)
 {
+    firstInstance = firstInstance > m_InstanceBase ? firstInstance - m_InstanceBase : 0;
     // Transform cached triangles only for this query; never modify shared mesh vertices.
     const Point center = {(topLeft.x + bottomRight.x) * 0.5f, (topLeft.y + bottomRight.y) * 0.5f};
     const Point half = {(bottomRight.x - topLeft.x) * 0.5f, (bottomRight.y - topLeft.y) * 0.5f};
@@ -718,8 +721,12 @@ bool Renderer::DrawArtAsset(const ArtDrawRequest& request)
         glClearDepth(1);
         glClear(GL_DEPTH_BUFFER_BIT);
     }
+    ArtDrawRequest model = request;
+    model.fadeOccluder = request.fadeOccluder && m_ArtOcclusion && !m_TopDownView;
+    model.fadeTopLeft = m_ArtFadeTopLeft;
+    model.fadeBottomRight = m_ArtFadeBottomRight;
     const bool drawn =
-        m_ArtLibrary->Draw(request, m_Width, m_Height, m_TopDownView, m_Post.Capturing());
+        m_ArtLibrary->Draw(model, m_Width, m_Height, m_TopDownView, m_Post.Capturing());
     glBindVertexArray(0);
     glUseProgram(0);
     glDepthMask(oldMask);

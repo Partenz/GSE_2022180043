@@ -48,6 +48,52 @@ void CityStructureActor::Interact()
 
 void CityStructureActor::Draw(Renderer& r) const
 {
+    const char* asset = nullptr;
+    float width = static_cast<float>(m_Width);
+    float depth = static_cast<float>(m_Depth);
+    float height = m_Height / 32.0f;
+    float yaw = 3.14159265f;
+    if (m_Kind == CityStructureKind::Wall)
+    {
+        asset = "ENV_VAL_Wall_4m";
+        height = (m_Height + 10) / 32.0f;
+        if (!m_CrenellationsAlongX)
+        {
+            std::swap(width, depth);
+            yaw = 1.57079633f;
+        }
+        // The 4m wall body has a 4.1m cap. Join bodies, not only overhanging caps.
+        width *= 4.1f / 4.0f;
+    }
+    else if (m_Kind == CityStructureKind::Tower)
+    {
+        asset = "ENV_VAL_Tower_Square";
+        height = (m_Height + 35) / 32.0f;
+    }
+    else if (m_Kind == CityStructureKind::Keep)
+    {
+        asset = "ENV_VAL_Keep_Hall";
+        height = (m_Height + 60) / 32.0f;
+    }
+    else if (m_Kind == CityStructureKind::Sign)
+    {
+        asset = "ENV_ROAD_Signpost";
+        width = 1.3f;
+        depth = 0.18f;
+        height = 1.6f;
+    }
+    if (asset && m_World.DrawEnvironment(r, asset, X(), Y(), width, depth, height, yaw, true))
+    {
+        if (m_Kind == CityStructureKind::Sign)
+        {
+            const Point label = m_World.Project(X(), Y(), 60);
+            r.Text(label.x - 38 * m_World.m_Zoom,
+                   label.y,
+                   X() < LevelOne::CapitalX - 25 ? L"발테른 성도 →" : L"발테른 성채",
+                   {0.92f, 0.82f, 0.62f});
+        }
+        return;
+    }
     const float zoom = m_World.m_Zoom;
     auto at = [&](double x, double y, float height = 0)
     {

@@ -413,8 +413,12 @@ void VillageSiteActor::Draw(Renderer& r) const
     }
     else
     {
-        r.Line({p.x, p.y}, {p.x, p.y - 30 * z}, 4 * z, {0.4f, 0.3f, 0.18f});
-        r.Rect(p.x - 20 * z, p.y - 32 * z, 40 * z, 14 * z, {0.48f, 0.36f, 0.22f});
+        if (!m_World.DrawEnvironment(
+                r, "ENV_ROAD_Signpost", X(), Y(), 1.2f, 0.18f, 1.3f, 3.14159265f, true))
+        {
+            r.Line({p.x, p.y}, {p.x, p.y - 30 * z}, 4 * z, {0.4f, 0.3f, 0.18f});
+            r.Rect(p.x - 20 * z, p.y - 32 * z, 40 * z, 14 * z, {0.48f, 0.36f, 0.22f});
+        }
         if (site == 1)
         {
             for (int i = 0; i < m_World.m_Village.prey; ++i)

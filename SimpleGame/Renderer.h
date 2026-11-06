@@ -71,6 +71,14 @@ public:
 
     void ToggleBatching();
     bool DrawArtAsset(const ArtDrawRequest& request);
+
+    void SetArtOcclusion(bool enabled, Point topLeft = {}, Point bottomRight = {})
+    {
+        m_ArtOcclusion = enabled;
+        m_ArtFadeTopLeft = topLeft;
+        m_ArtFadeBottomRight = bottomRight;
+    }
+
     void ReloadArtAssets();
     bool DrawObjModel(Point origin,
                       float zoom,
@@ -94,10 +102,11 @@ public:
               float maxWidth = 0);
     int TextLines(const std::wstring& text, float maxWidth, bool large = false);
 
-    // Opaque instance marker; do not Flush before fading the marked group.
+    // Monotonic marker: GLB draws may flush earlier primitives in the same actor.
+    // Already submitted primitives cannot be faded; GLB occlusion is handled before drawing.
     size_t GeometryMark() const
     {
-        return m_Instances.size();
+        return m_InstanceBase + m_Instances.size();
     }
 
     void FadeOccluder(size_t firstInstance, Point topLeft, Point bottomRight, float opacity);
@@ -138,6 +147,9 @@ private:
     GLint m_MeshVertices = -1;
     GLint m_TopDownUniform = -1;
     bool m_TopDownView = false;
+    bool m_ArtOcclusion = false;
+    Point m_ArtFadeTopLeft{};
+    Point m_ArtFadeBottomRight{};
     float m_PrimitiveHeight = 0;
     bool m_Batching = true;
     // Owners precede their borrowers so cached GL resources outlive post-processing.
@@ -152,6 +164,7 @@ private:
     int m_ModelDepthHeight = 0;
     PostProcessing m_Post;
     std::vector<Instance> m_Instances;
+    size_t m_InstanceBase = 0;
     size_t m_InstanceCapacity = 0;
     std::map<std::tuple<wchar_t, bool, bool>, Glyph> m_Glyphs;
 };

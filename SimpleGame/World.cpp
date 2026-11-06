@@ -688,8 +688,59 @@ void World::Diamond(Renderer& r, double x, double y, float radius, Color color)
               color);
 }
 
+bool World::DrawEnvironment(Renderer& r,
+                            const char* asset,
+                            double x,
+                            double y,
+                            float width,
+                            float depth,
+                            float height,
+                            float yaw,
+                            bool stretch,
+                            float elevation)
+{
+    ArtDrawRequest model;
+    model.asset = asset;
+    model.origin = Project(x, y);
+    model.zoom = m_Zoom;
+    model.fitWidth = width;
+    model.fitDepth = depth;
+    model.fitHeight = height;
+    model.yaw = yaw;
+    model.stretchToFit = stretch;
+    model.groundCentered = true;
+    model.fadeOccluder = true;
+    model.heightOffset = elevation;
+    return r.DrawArtAsset(model);
+}
+
 void World::DrawProp(Renderer& r, double x, double y, Prop prop, float tint)
 {
+    const auto variant = Hash(static_cast<Coord>(std::floor(x)), static_cast<Coord>(std::floor(y)));
+    const char* asset = nullptr;
+    float width = 1.0f;
+    float height = 0;
+    if (prop == Prop::Tree)
+    {
+        asset = variant % 3 ? "ENV_EDL_Tree_Oak_A" : "ENV_EDL_Tree_Pine_A";
+        width = 1.8f;
+        height = 3.0f + (tint - 1) * 0.5f;
+    }
+    else if (prop == Prop::Rock)
+    {
+        const char* rocks[] = {"ENV_EDL_Rock_00", "ENV_EDL_Rock_01", "ENV_EDL_Rock_02"};
+        asset = rocks[variant % 3];
+    }
+    else if (prop == Prop::Pillar)
+    {
+        asset = "ENV_SIL_Ruined_Pillar";
+        width = 0.8f;
+        height = 1.7f;
+    }
+    if (asset && DrawEnvironment(r, asset, x, y, width, width, height))
+    {
+        return;
+    }
     const Point p = Project(x, y);
     const float z = m_Zoom;
     r.Ellipse(Offset(p, 13 * z, 3 * z), 25 * z, 10 * z, {0.07f, 0.12f, 0.11f, 0.22f});
@@ -747,6 +798,35 @@ void World::DrawObject(Renderer& r, Coord tileX, Coord tileY, Prop prop, double 
     const float z = m_Zoom;
     const bool used = ObjectUsed(tileX, tileY);
     const Color gold = {0.90f, 0.73f, 0.43f};
+    const char* asset = prop == Prop::Herb ? (used ? "ENV_EDL_Bush_Green" : "ENV_EDL_Bush_Harvest")
+                        : prop == Prop::Lore   ? "ENV_SIL_Ruined_Pillar"
+                        : prop == Prop::Shrine ? "ENV_SIL_Primal_Altar"
+                                               : nullptr;
+    const float modelHeight = prop == Prop::Herb   ? (used ? 0.2f : 0.7f)
+                              : prop == Prop::Lore ? 1.7f
+                                                   : 0.7f;
+    const float footprint = prop == Prop::Shrine ? 1.0f : 0.8f;
+    if (asset && DrawEnvironment(r, asset, x, y, footprint, footprint, modelHeight, 0, true))
+    {
+        if (!used)
+        {
+            const Point marker = Project(x, y, modelHeight * 32 + 12 + std::sin(m_Time * 2) * 2);
+            r.Polygon({Offset(marker, 0, -3 * z),
+                       Offset(marker, 3 * z, 0),
+                       Offset(marker, 0, 3 * z),
+                       Offset(marker, -3 * z, 0)},
+                      {gold.r, gold.g, gold.b, 0.85f});
+        }
+        else if (prop == Prop::Shrine)
+        {
+            const Point flame = Project(x, y, modelHeight * 32);
+            r.Polygon({Offset(flame, -5 * z, 0),
+                       Offset(flame, 0, (-14 + std::sin(m_Time * 5) * 2) * z),
+                       Offset(flame, 6 * z, 0)},
+                      Glow({1, 0.77f, 0.30f}, 5));
+        }
+        return;
+    }
     auto at = [&](float dx, float dy)
     {
         return Offset(p, dx * z, dy * z);
@@ -834,6 +914,29 @@ void World::DrawObject(Renderer& r, Coord tileX, Coord tileY, Prop prop, double 
 
 void World::DrawHouse(Renderer& r, const HouseActor& h)
 {
+    const char* asset = h.villageId == "valtern" ? "ENV_VAL_Townhouse"
+                        : h.number % 2           ? "ENV_ERD_House_Timber_A"
+                                                 : "ENV_ERD_House_Timber_B";
+    if (h.villageId != "valtern")
+    {
+        if (h.residentName.find(L"대장장이") != std::wstring::npos)
+        {
+            asset = "ENV_ERD_Smithy";
+        }
+        else if (h.residentName.find(L"약초") != std::wstring::npos)
+        {
+            asset = "ENV_ERD_Herbalist";
+        }
+        else if (h.residentName.find(L"여관") != std::wstring::npos)
+        {
+            asset = "ENV_ERD_Inn_Lantern";
+        }
+    }
+    // Authored doors face -Y; village entrances and interaction points are on +Y.
+    if (DrawEnvironment(r, asset, h.X(), h.Y(), 2.7f, 2.3f, 3.0f, 3.14159265f, true))
+    {
+        return;
+    }
     const float z = m_Zoom;
     auto at = [&](double dx, double dy, float height)
     {
@@ -930,16 +1033,23 @@ void World::DrawPerson(Renderer& r, double x, double y, Color coat, bool player)
 
 void World::DrawHearth(Renderer& r, const HearthActor& hearth)
 {
-    const Point p = Project(hearth.X(), hearth.Y());
+    Point p = Project(hearth.X(), hearth.Y());
     const float z = m_Zoom;
     // No ground-space glow rings: the HDR flame becomes the bloom source.
-    Diamond(r, hearth.X(), hearth.Y(), 0.6f, {0.42f, 0.43f, 0.35f});
-    r.Rect(p.x - 4 * z, p.y - 34 * z, 8 * z, 32 * z, {0.30f, 0.28f, 0.22f});
-    r.Polygon({Offset(p, -14 * z, -32 * z),
-               Offset(p, 14 * z, -32 * z),
-               Offset(p, 8 * z, -23 * z),
-               Offset(p, -8 * z, -23 * z)},
-              {0.34f, 0.29f, 0.20f});
+    if (DrawEnvironment(r, "ENV_ERD_Campfire_Unlit", hearth.X(), hearth.Y(), 1.2f, 1.2f))
+    {
+        p.y += 27 * z;
+    }
+    else
+    {
+        Diamond(r, hearth.X(), hearth.Y(), 0.6f, {0.42f, 0.43f, 0.35f});
+        r.Rect(p.x - 4 * z, p.y - 34 * z, 8 * z, 32 * z, {0.30f, 0.28f, 0.22f});
+        r.Polygon({Offset(p, -14 * z, -32 * z),
+                   Offset(p, 14 * z, -32 * z),
+                   Offset(p, 8 * z, -23 * z),
+                   Offset(p, -8 * z, -23 * z)},
+                  {0.34f, 0.29f, 0.20f});
+    }
     const float flicker = std::sin(m_Time * 7) * 3 * z;
     r.Polygon({Offset(p, -10 * z, -32 * z),
                Offset(p, -5 * z, -45 * z),

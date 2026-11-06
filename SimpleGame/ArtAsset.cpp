@@ -254,9 +254,20 @@ namespace Art
                             "Texture/transparent materials require a future material backend");
                 }
                 int role = -1;
+                float environmentEmission = 0;
                 if (material && material->name)
                 {
                     const std::string name = material->name;
+                    // The authored environment uses flat colors for lamp glass and embers.
+                    // Supply radiance once at load; existing HDR/Bloom handles the glow.
+                    if (node.mesh->name && std::string(node.mesh->name).rfind("ENV_", 0) == 0 &&
+                        material->emissive_factor[0] == 0 && material->emissive_factor[1] == 0 &&
+                        material->emissive_factor[2] == 0)
+                    {
+                        environmentEmission = name == "LP_ember"   ? 4.0f
+                                              : name == "LP_glass" ? 2.0f
+                                                                   : 0;
+                    }
                     const char* names[] = {"LP_skin", "LP_hair", "LP_cloth", "LP_trim"};
                     for (int i = 0; i < 4; ++i)
                     {
@@ -297,6 +308,7 @@ namespace Art
                                                 ? material->emissive_strength.emissive_strength
                                                 : 1)
                                      : 0;
+                        output.emission[c] += output.color[c] * environmentEmission;
                     }
                     output.joints[0] = static_cast<std::uint32_t>(n);
                     if (skin)

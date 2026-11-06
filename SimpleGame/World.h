@@ -161,6 +161,16 @@ private:
     Point Project(double x, double y, float height = 0.0f) const;
     void Diamond(Renderer& r, double x, double y, float radius, Color color);
     void DrawProp(Renderer& r, double x, double y, Prop prop, float tint);
+    bool DrawEnvironment(Renderer& r,
+                         const char* asset,
+                         double x,
+                         double y,
+                         float width,
+                         float depth,
+                         float height = 0,
+                         float yaw = 0,
+                         bool stretch = false,
+                         float elevation = 0);
     void DrawObject(Renderer& r, Coord tileX, Coord tileY, Prop prop, double x, double y);
     void DrawHouse(Renderer& r, const HouseActor& house);
     void DrawPerson(Renderer& r, double x, double y, Color coat, bool player);

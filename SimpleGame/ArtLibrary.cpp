@@ -222,6 +222,8 @@ struct ArtLibrary::State
     std::uint64_t frame = 0;
     size_t draws = 0;
     size_t poseBytes = 0;
+    size_t environmentDraws = 0;
+    size_t fadeDepthDraws = 0;
     std::map<std::string, Entry> entries;
     std::map<std::string, Recipe> recipes;
     std::map<std::filesystem::path, std::shared_ptr<GpuAsset>> cache;
@@ -421,9 +423,12 @@ void ArtLibrary::BeginFrame()
             }
         }
         RenderProfiler::Event("art_window frames=120 draws=" + std::to_string(state.draws) +
+                              " environment_draws=" + std::to_string(state.environmentDraws) +
+                              " fade_depth_draws=" + std::to_string(state.fadeDepthDraws) +
                               " pose_upload_bytes=" + std::to_string(state.poseBytes) +
                               " cached_files=" + std::to_string(state.cache.size()));
         state.draws = state.poseBytes = 0;
+        state.environmentDraws = state.fadeDepthDraws = 0;
     }
 }
 
@@ -478,29 +483,67 @@ bool ArtLibrary::Draw(
             poses.push_back(&model->PoseFor(request, donor, state.frame));
             models.push_back(std::move(model));
         }
-        float scale = request.scale;
-        if (request.fitWidth > 0 || request.fitDepth > 0)
+        auto minimum = models.front()->asset.minimum;
+        auto maximum = models.front()->asset.maximum;
+        for (const auto& model : models)
         {
-            float factor = (std::numeric_limits<float>::max)();
-            for (const auto& model : models)
+            for (int axis = 0; axis < 3; ++axis)
             {
-                const auto& asset = model->asset;
-                if (request.fitWidth > 0)
-                {
-                    factor =
-                        (std::min)(factor,
-                                   request.fitWidth /
-                                       (std::max)(0.001f, asset.maximum[0] - asset.minimum[0]));
-                }
-                if (request.fitDepth > 0)
-                {
-                    factor =
-                        (std::min)(factor,
-                                   request.fitDepth /
-                                       (std::max)(0.001f, asset.maximum[2] - asset.minimum[2]));
-                }
+                minimum[axis] = (std::min)(minimum[axis], model->asset.minimum[axis]);
+                maximum[axis] = (std::max)(maximum[axis], model->asset.maximum[axis]);
             }
-            scale *= factor;
+        }
+        // Fit in local game axes before yaw. Heights and footprints are independently controllable.
+        const float extents[] = {
+            maximum[0] - minimum[0], maximum[2] - minimum[2], maximum[1] - minimum[1]};
+        const float targets[] = {request.fitWidth, request.fitDepth, request.fitHeight};
+        float scale[] = {request.scale, request.scale, request.scale};
+        float factor = (std::numeric_limits<float>::max)();
+        bool fitted = false;
+        for (int axis = 0; axis < 3; ++axis)
+        {
+            if (targets[axis] > 0)
+            {
+                const float fit = targets[axis] / (std::max)(0.001f, extents[axis]);
+                scale[axis] *= fit;
+                factor = (std::min)(factor, fit);
+                fitted = true;
+            }
+        }
+        if (!request.stretchToFit && fitted)
+        {
+            std::fill_n(scale, 3, request.scale * factor);
+        }
+        const float offset[] = {request.groundCentered ? -(minimum[0] + maximum[0]) * 0.5f : 0,
+                                request.groundCentered ? (minimum[2] + maximum[2]) * 0.5f : 0,
+                                request.groundCentered ? -minimum[1] : 0};
+        float opacity = request.opacity;
+        if (request.fadeOccluder && !topDown)
+        {
+            Point low{(std::numeric_limits<float>::max)(), (std::numeric_limits<float>::max)()};
+            Point high{-low.x, -low.y};
+            const float c = std::cos(request.yaw);
+            const float s = std::sin(request.yaw);
+            for (int corner = 0; corner < 8; ++corner)
+            {
+                const float x = ((corner & 1 ? maximum[0] : minimum[0]) + offset[0]) * scale[0];
+                const float y = (-(corner & 2 ? maximum[2] : minimum[2]) + offset[1]) * scale[1];
+                const float h = ((corner & 4 ? maximum[1] : minimum[1]) + offset[2]) * scale[2];
+                const float rx = c * x - s * y;
+                const float ry = s * x + c * y;
+                const Point p{request.origin.x + (rx - ry) * 32 * request.zoom,
+                              request.origin.y +
+                                  ((rx + ry) * 16 - h * 32 - request.heightOffset) * request.zoom};
+                low.x = (std::min)(low.x, p.x);
+                low.y = (std::min)(low.y, p.y);
+                high.x = (std::max)(high.x, p.x);
+                high.y = (std::max)(high.y, p.y);
+            }
+            if (high.x >= request.fadeTopLeft.x && low.x <= request.fadeBottomRight.x &&
+                high.y >= request.fadeTopLeft.y && low.y <= request.fadeBottomRight.y)
+            {
+                opacity *= 0.20f;
+            }
         }
         glUseProgram(state.program);
         auto uniform = [&](const char* name)
@@ -518,8 +561,9 @@ bool ArtLibrary::Draw(
         glUniform2f(uniform("u_Origin"), request.origin.x, request.origin.y);
         glUniform1f(uniform("u_Zoom"), request.zoom);
         glUniform1f(uniform("u_Yaw"), request.yaw);
-        glUniform1f(uniform("u_Scale"), scale);
-        glUniform1f(uniform("u_Opacity"), request.opacity);
+        glUniform3fv(uniform("u_Scale"), 1, scale);
+        glUniform3fv(uniform("u_ModelOffset"), 1, offset);
+        glUniform1f(uniform("u_Opacity"), opacity);
         glUniform1f(uniform("u_Height"), request.heightOffset);
         glUniform1i(uniform("u_TopDown"), topDown);
         glUniform1i(uniform("u_Linear"), linear);
@@ -546,9 +590,28 @@ bool ArtLibrary::Draw(
             }
             glBindTexture(GL_TEXTURE_BUFFER, model->poseTexture);
             glBindVertexArray(model->vao);
+            // Resolve the nearest surface first so faded closed meshes do not accumulate alpha.
+            if (opacity < 0.99f && request.fadeOccluder && !topDown)
+            {
+                glColorMask(GL_FALSE, GL_FALSE, GL_FALSE, GL_FALSE);
+                RenderProfiler::DrawArrays(
+                    GL_TRIANGLES, 0, static_cast<GLsizei>(model->asset.vertices.size()));
+                glColorMask(GL_TRUE, GL_TRUE, GL_TRUE, GL_TRUE);
+                glDepthFunc(GL_EQUAL);
+                ++state.draws;
+                ++state.fadeDepthDraws;
+            }
             RenderProfiler::DrawArrays(
                 GL_TRIANGLES, 0, static_cast<GLsizei>(model->asset.vertices.size()));
+            if (request.fadeOccluder && !topDown)
+            {
+                glDepthFunc(GL_LESS);
+            }
             ++state.draws;
+            if (request.asset.rfind("ENV_", 0) == 0)
+            {
+                ++state.environmentDraws;
+            }
         }
         glBindVertexArray(0);
         glBindTexture(GL_TEXTURE_BUFFER, 0);

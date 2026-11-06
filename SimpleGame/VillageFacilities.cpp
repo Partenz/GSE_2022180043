@@ -31,6 +31,54 @@ VillageFacilityActor::VillageFacilityActor(
 
 void VillageFacilityActor::Draw(Renderer& r) const
 {
+    if (m_Kind == VillageFacilityKind::MarketStall)
+    {
+        if (m_World.DrawEnvironment(r,
+                                    "ENV_ERD_Market_Stall",
+                                    X(),
+                                    Y(),
+                                    2.7f,
+                                    1.8f,
+                                    2.4f,
+                                    3.14159265f + m_QuarterTurns * 1.57079633f,
+                                    true))
+        {
+            return;
+        }
+    }
+    else if (m_Kind == VillageFacilityKind::BellTower)
+    {
+        const bool ruined = m_World.m_Story.quest >= 3;
+        if (m_World.DrawEnvironment(r,
+                                    ruined ? "ENV_ERD_BellTower_Ruined"
+                                           : "ENV_ERD_BellTower_Intact",
+                                    X(),
+                                    Y(),
+                                    3.0f,
+                                    3.0f,
+                                    ruined ? 3.0f : 9.1f,
+                                    3.14159265f,
+                                    true))
+        {
+            if (m_World.m_Village.festivalSupported)
+            {
+                for (int lamp = 0; lamp < 5; ++lamp)
+                {
+                    m_World.DrawEnvironment(r,
+                                            "ENV_ERD_Festival_Lantern",
+                                            X() - 1 + lamp * 0.5,
+                                            Y() + 1.5,
+                                            0.22f,
+                                            0.22f,
+                                            0.35f,
+                                            0,
+                                            true,
+                                            24);
+                }
+            }
+            return;
+        }
+    }
     const float z = m_World.m_Zoom;
     auto at = [&](double x, double y, float h = 0)
     {
@@ -128,6 +176,27 @@ void VillageFacilityActor::Draw(Renderer& r) const
         // Low boundary rails leave the central entrance open.
         for (int side : {-1, 1})
         {
+            const double length = 4.8 * scale;
+            const int segments = static_cast<int>(std::ceil(length / 2.0));
+            const float span = static_cast<float>(length / segments);
+            bool modeledFence = true;
+            for (int segment = 0; segment < segments; ++segment)
+            {
+                modeledFence = m_World.DrawEnvironment(r,
+                                                       "ENV_ERD_Fence_2m",
+                                                       X() + side * 2.35 * scale,
+                                                       Y() - length / 2 + (segment + 0.5) * span,
+                                                       span,
+                                                       0.10f,
+                                                       0.56f,
+                                                       1.57079633f,
+                                                       true) &&
+                               modeledFence;
+            }
+            if (modeledFence)
+            {
+                continue;
+            }
             r.Line(at(side * 2.35 * scale, -2.4 * scale, 12),
                    at(side * 2.35 * scale, 2.4 * scale, 12),
                    2 * z,
@@ -139,7 +208,18 @@ void VillageFacilityActor::Draw(Renderer& r) const
                 r.Line(at(side * 2.35 * scale, y), at(side * 2.35 * scale, y, 18), 3 * z, wood);
             }
         }
-        box(1.6 * scale, 2.0 * scale, 0.4, 0.35, 0, 12, wood);
+        if (!m_World.DrawEnvironment(r,
+                                     "ENV_ERD_Crate",
+                                     X() + 1.8 * scale,
+                                     Y() + 2.15 * scale,
+                                     0.4f,
+                                     0.35f,
+                                     0.375f,
+                                     0,
+                                     true))
+        {
+            box(1.6 * scale, 2.0 * scale, 0.4, 0.35, 0, 12, wood);
+        }
     }
     else if (m_Kind == VillageFacilityKind::TowerSquare)
     {

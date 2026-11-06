@@ -158,20 +158,6 @@ void PropActor::Draw(Renderer& renderer) const
     }
     else
     {
-        if (prop == Prop::Rock)
-        {
-            ArtDrawRequest model;
-            model.asset = "ENV_EDL_Rock_00";
-            model.origin = m_World.Project(X(), Y());
-            model.zoom = m_World.m_Zoom;
-            model.fitWidth = 1.0f;
-            model.fitDepth = 1.0f;
-            model.instance = Id();
-            if (renderer.DrawArtAsset(model))
-            {
-                return;
-            }
-        }
         m_World.DrawProp(renderer, X(), Y(), prop, tint);
     }
 }

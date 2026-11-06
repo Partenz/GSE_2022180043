@@ -16,6 +16,13 @@ struct ArtDrawRequest
     float heightOffset = 0;
     float fitWidth = 0;
     float fitDepth = 0;
+    float fitHeight = 0;
+    // Environment modules fit their existing footprint; characters keep uniform scale/origin.
+    bool stretchToFit = false;
+    bool groundCentered = false;
+    bool fadeOccluder = false;
+    Point fadeTopLeft{};
+    Point fadeBottomRight{};
     std::uint64_t instance = 0;
     Art::AnimationPlayer animation;
 };

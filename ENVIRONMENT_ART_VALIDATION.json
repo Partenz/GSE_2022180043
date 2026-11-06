@@ -1,0 +1,480 @@
+{
+  "scope": "Source references, authored GLB bounds/materials and packaging hooks; no C++/GLSL compilation or runtime verification",
+  "referencedAssets": 26,
+  "catalogAssets": 42,
+  "assets": [
+    {
+      "id": "ENV_EDL_Tree_Oak_A",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_EDL_Tree_Oak_A.glb",
+      "triangles": 440,
+      "minimum": [
+        -1.7055668830871582,
+        -0.007730113808065653,
+        -1.6688542366027832
+      ],
+      "maximum": [
+        1.8120360374450684,
+        4.599999904632568,
+        1.5136089324951172
+      ]
+    },
+    {
+      "id": "ENV_EDL_Tree_Pine_A",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_EDL_Tree_Pine_A.glb",
+      "triangles": 160,
+      "minimum": [
+        -1.25,
+        -0.006185067351907492,
+        -1.2186598777770996
+      ],
+      "maximum": [
+        1.1262110471725464,
+        4.900000095367432,
+        1.2186598777770996
+      ]
+    },
+    {
+      "id": "ENV_EDL_Rock_00",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_EDL_Rock_00.glb",
+      "triangles": 42,
+      "minimum": [
+        -0.6757266521453857,
+        -0.07999999821186066,
+        -0.5362103581428528
+      ],
+      "maximum": [
+        0.75,
+        0.9200000166893005,
+        0.5362103581428528
+      ]
+    },
+    {
+      "id": "ENV_EDL_Rock_01",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_EDL_Rock_01.glb",
+      "triangles": 48,
+      "minimum": [
+        -1.0199999809265137,
+        -0.10000000149011612,
+        -0.7200000286102295
+      ],
+      "maximum": [
+        1.0199999809265137,
+        1.2599999904632568,
+        0.7200000286102295
+      ]
+    },
+    {
+      "id": "ENV_EDL_Rock_02",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_EDL_Rock_02.glb",
+      "triangles": 42,
+      "minimum": [
+        -1.1622498035430908,
+        -0.11999999731779099,
+        -0.867685854434967
+      ],
+      "maximum": [
+        1.2899999618530273,
+        1.600000023841858,
+        0.867685854434967
+      ]
+    },
+    {
+      "id": "ENV_SIL_Ruined_Pillar",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_SIL_Ruined_Pillar.glb",
+      "triangles": 56,
+      "minimum": [
+        -0.4000000059604645,
+        0,
+        -0.4000000059604645
+      ],
+      "maximum": [
+        0.4000000059604645,
+        1.6799999475479126,
+        0.4000000059604645
+      ]
+    },
+    {
+      "id": "ENV_EDL_Bush_Green",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_EDL_Bush_Green.glb",
+      "triangles": 126,
+      "minimum": [
+        -0.822693407535553,
+        -0.15000000596046448,
+        -0.5878880023956299
+      ],
+      "maximum": [
+        0.7775840163230896,
+        1.0499999523162842,
+        0.7805942893028259
+      ]
+    },
+    {
+      "id": "ENV_EDL_Bush_Harvest",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_EDL_Bush_Harvest.glb",
+      "triangles": 126,
+      "minimum": [
+        -0.9188133478164673,
+        -0.15000000596046448,
+        -0.742807149887085
+      ],
+      "maximum": [
+        1.0093672275543213,
+        1.0499999523162842,
+        0.7393945455551147
+      ]
+    },
+    {
+      "id": "ENV_SIL_Primal_Altar",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_SIL_Primal_Altar.glb",
+      "triangles": 180,
+      "minimum": [
+        -1.25,
+        0,
+        -1.25
+      ],
+      "maximum": [
+        1.25,
+        0.9375,
+        1.25
+      ]
+    },
+    {
+      "id": "ENV_VAL_Townhouse",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_VAL_Townhouse.glb",
+      "triangles": 428,
+      "minimum": [
+        -2.2013680934906006,
+        0,
+        -2.1500000953674316
+      ],
+      "maximum": [
+        2.2013680934906006,
+        5.815000057220459,
+        2.555000066757202
+      ]
+    },
+    {
+      "id": "ENV_ERD_House_Timber_A",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_House_Timber_A.glb",
+      "triangles": 428,
+      "minimum": [
+        -2.102267026901245,
+        0,
+        -1.899999976158142
+      ],
+      "maximum": [
+        2.102267026901245,
+        4.315000057220459,
+        2.305000066757202
+      ]
+    },
+    {
+      "id": "ENV_ERD_House_Timber_B",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_House_Timber_B.glb",
+      "triangles": 428,
+      "minimum": [
+        -2.3997082710266113,
+        0,
+        -2.0999999046325684
+      ],
+      "maximum": [
+        2.3997082710266113,
+        4.514999866485596,
+        2.505000114440918
+      ]
+    },
+    {
+      "id": "ENV_ERD_Smithy",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_Smithy.glb",
+      "triangles": 464,
+      "minimum": [
+        -2.3997082710266113,
+        0,
+        -2.1500000953674316
+      ],
+      "maximum": [
+        2.3997082710266113,
+        4.514999866485596,
+        3.2249999046325684
+      ]
+    },
+    {
+      "id": "ENV_ERD_Herbalist",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_Herbalist.glb",
+      "triangles": 548,
+      "minimum": [
+        -2.0032155513763428,
+        0,
+        -1.8499994277954102
+      ],
+      "maximum": [
+        2.0032155513763428,
+        4.315000057220459,
+        2.255000114440918
+      ]
+    },
+    {
+      "id": "ENV_ERD_Inn_Lantern",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_Inn_Lantern.glb",
+      "triangles": 524,
+      "minimum": [
+        -2.896251916885376,
+        0,
+        -2.4000000953674316
+      ],
+      "maximum": [
+        3.365000009536743,
+        4.914999961853027,
+        2.805000066757202
+      ]
+    },
+    {
+      "id": "ENV_ERD_Campfire_Unlit",
+      "sources": [
+        "World.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_Campfire_Unlit.glb",
+      "triangles": 300,
+      "minimum": [
+        -0.9991858601570129,
+        -0.009999999776482582,
+        -0.9108452200889587
+      ],
+      "maximum": [
+        0.9991858601570129,
+        0.33000001311302185,
+        0.9108452200889587
+      ]
+    },
+    {
+      "id": "ENV_VAL_Wall_4m",
+      "sources": [
+        "CityActors.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_VAL_Wall_4m.glb",
+      "triangles": 264,
+      "minimum": [
+        -2.049999952316284,
+        0,
+        -0.5799999833106995
+      ],
+      "maximum": [
+        2.049999952316284,
+        3.9700000286102295,
+        0.5799999833106995
+      ]
+    },
+    {
+      "id": "ENV_VAL_Tower_Square",
+      "sources": [
+        "CityActors.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_VAL_Tower_Square.glb",
+      "triangles": 192,
+      "minimum": [
+        -1.774999976158142,
+        0,
+        -1.774999976158142
+      ],
+      "maximum": [
+        1.774999976158142,
+        5.875,
+        1.774999976158142
+      ]
+    },
+    {
+      "id": "ENV_VAL_Keep_Hall",
+      "sources": [
+        "CityActors.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_VAL_Keep_Hall.glb",
+      "triangles": 500,
+      "minimum": [
+        -3.8739423751831055,
+        0,
+        -2.999999761581421
+      ],
+      "maximum": [
+        3.8739423751831055,
+        8.164999961853027,
+        3.0999999046325684
+      ]
+    },
+    {
+      "id": "ENV_ROAD_Signpost",
+      "sources": [
+        "CityActors.cpp",
+        "VillageActors.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ROAD_Signpost.glb",
+      "triangles": 36,
+      "minimum": [
+        -0.4000000059604645,
+        0,
+        -0.08774351328611374
+      ],
+      "maximum": [
+        0.699999988079071,
+        1.899999976158142,
+        0.08774351328611374
+      ]
+    },
+    {
+      "id": "ENV_ERD_Market_Stall",
+      "sources": [
+        "VillageFacilities.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_Market_Stall.glb",
+      "triangles": 384,
+      "minimum": [
+        -1.5,
+        0,
+        -0.8500000238418579
+      ],
+      "maximum": [
+        1.5,
+        2.75,
+        0.949999988079071
+      ]
+    },
+    {
+      "id": "ENV_ERD_BellTower_Ruined",
+      "sources": [
+        "VillageFacilities.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_BellTower_Ruined.glb",
+      "triangles": 220,
+      "minimum": [
+        -2.162916421890259,
+        0,
+        -1.5
+      ],
+      "maximum": [
+        2.162916421890259,
+        4.585286617279053,
+        1.9375
+      ]
+    },
+    {
+      "id": "ENV_ERD_BellTower_Intact",
+      "sources": [
+        "VillageFacilities.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_BellTower_Intact.glb",
+      "triangles": 260,
+      "minimum": [
+        -1.5,
+        0,
+        -1.5499999523162842
+      ],
+      "maximum": [
+        1.5,
+        7.090000152587891,
+        1.5499999523162842
+      ]
+    },
+    {
+      "id": "ENV_ERD_Festival_Lantern",
+      "sources": [
+        "VillageFacilities.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_Festival_Lantern.glb",
+      "triangles": 136,
+      "minimum": [
+        -0.25999999046325684,
+        0.11999999731779099,
+        -0.25999999046325684
+      ],
+      "maximum": [
+        0.25999999046325684,
+        0.7382702827453613,
+        0.25999999046325684
+      ]
+    },
+    {
+      "id": "ENV_ERD_Fence_2m",
+      "sources": [
+        "VillageFacilities.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_Fence_2m.glb",
+      "triangles": 48,
+      "minimum": [
+        -1.100000023841858,
+        0,
+        -0.06499999761581421
+      ],
+      "maximum": [
+        1.100000023841858,
+        1.399999976158142,
+        0.06499999761581421
+      ]
+    },
+    {
+      "id": "ENV_ERD_Crate",
+      "sources": [
+        "VillageFacilities.cpp"
+      ],
+      "glb": "Art/LowPolyWorld/Environment/GLB/ENV_ERD_Crate.glb",
+      "triangles": 48,
+      "minimum": [
+        -0.44999998807907104,
+        0,
+        -0.375
+      ],
+      "maximum": [
+        0.44999998807907104,
+        0.8600000143051147,
+        0.46000003814697266
+      ]
+    }
+  ],
+  "buildRun": false,
+  "gameRun": false,
+  "fpsMeasured": false,
+  "errors": []
+}

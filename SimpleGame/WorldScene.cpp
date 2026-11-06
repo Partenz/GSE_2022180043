@@ -280,6 +280,7 @@ void World::Draw(Renderer& r)
     RenderProfiler::RecordWorld(m_CameraX, m_CameraY, m_Zoom, m_Chunks.size());
     traceStage("begin_world");
     r.Begin({0.12f, 0.20f, 0.19f});
+    r.SetArtOcclusion(false);
     traceStage("terrain");
     m_Scene.Draw(r, RenderLayer::Terrain);
     traceStage("ground_effects");
@@ -307,8 +308,10 @@ void World::Draw(Renderer& r)
             if (&actor == m_Player)
             {
                 playerDrawn = true;
+                r.SetArtOcclusion(true, topLeft, bottomRight);
             }
         });
+    r.SetArtOcclusion(false);
     traceStage("post_processing");
     r.FinishWorld();
     DrawQuestDirection(r);
