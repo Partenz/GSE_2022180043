@@ -27,6 +27,7 @@ public:
     void Zoom(int direction);
     void ReturnHome();
     void Interact();
+    void TriggerTestDeath();
     void StartNextLife();
     void ToggleAttackRange();
     bool LoadGame(bool storyCheckpoint = false);
@@ -81,6 +82,8 @@ private:
     bool m_TopDownPass = false;
     Point m_TopDownCenter{};
     static constexpr double MiniMapHalfExtent = 15.0;
+    static constexpr float MiniMapTop = 38.0f;
+    static constexpr float MiniMapBottomPadding = 32.0f;
     WorldSession m_Session;
     bool m_ProfilingSceneLogged = false;
     bool m_SaveAllowed = false;
@@ -113,9 +116,12 @@ private:
     void AdvanceStory();
     void FailStory(const std::wstring& reason);
     void DrawStoryHUD(Renderer& r);
+    void DrawQuestTracker(Renderer& r, const StoryQuest& quest) const;
+    std::wstring StoryQuestProgress(const StoryQuest& quest) const;
     void DrawQuestDirection(Renderer& r);
     bool QuestNavigationTarget(Position2D& target, std::wstring& label);
-    void DrawMiniMap(Renderer& r);
+    float MiniMapSize() const;
+    void DrawMiniMap(Renderer& r, float size);
     bool HitStoryDragon(double x, double y, float damage);
     friend class StoryActor;
     VillageState m_Village;

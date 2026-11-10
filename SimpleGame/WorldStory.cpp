@@ -17,6 +17,21 @@ namespace
         return quest == 8 ? 0 : quest == 9 ? 5 : quest == 13 ? 11 : 15;
     }
 
+    int RequiredEvidence(int quest)
+    {
+        return quest == 15 ? 4 : 3;
+    }
+
+    int RequiredCombatKills(int quest)
+    {
+        return quest == 28 ? 3 : 2;
+    }
+
+    int RequiredBallistaHits(const StoryState& story)
+    {
+        return story.support == 1 ? 2 : 3;
+    }
+
     const wchar_t* EvidenceName(int quest, int index)
     {
         static const wchar_t* clues[] = {L"북서쪽을 향한 지붕의 그을음",
@@ -295,7 +310,7 @@ void World::StoryInteract(int marker)
         {
             const int evidence = EvidenceOffset(m_Story.quest) + bit;
             m_Story.evidence |= 1ULL << evidence;
-            const int need = m_Story.quest == 15 ? 4 : 3;
+            const int need = RequiredEvidence(m_Story.quest);
             m_ObjectTitle = EvidenceName(m_Story.quest, bit);
             m_ObjectMessage = L"조사 기록 +10점 · " +
                               std::to_wstring(StoryBits(m_Story.objectiveMask) * 10) + L"/" +
@@ -341,7 +356,7 @@ void World::StoryInteract(int marker)
     }
     else if (q.task == StoryTask::Combat)
     {
-        ready = m_Story.combatKills >= (m_Story.quest == 28 ? 3 : 2) &&
+        ready = m_Story.combatKills >= RequiredCombatKills(m_Story.quest) &&
                 (m_Story.quest != 6 || ((m_Story.objectiveMask & 1) &&
                                         std::hypot(m_Player->X() - LevelOne::CastleCourtX,
                                                    m_Player->Y() - LevelOne::CastleCourtY) < 4.0));
@@ -364,7 +379,7 @@ void World::StoryInteract(int marker)
             m_Story.ballistaCooldown = 4;
             ++m_Story.combatKills;
             Notify(L"발리스타가 날개 관절에 명중했습니다.");
-            if (m_Story.combatKills >= (m_Story.support == 1 ? 2 : 3))
+            if (m_Story.combatKills >= RequiredBallistaHits(m_Story))
             {
                 AdvanceStory();
             }
@@ -599,6 +614,89 @@ void World::UpdateStory(float dt)
     }
 }
 
+std::wstring World::StoryQuestProgress(const StoryQuest& quest) const
+{
+    auto count = [](const wchar_t* label, int current, int required)
+    {
+        return std::wstring(label) + L" " + std::to_wstring((std::min)(current, required)) + L"/" +
+               std::to_wstring(required);
+    };
+    const int stage = m_Story.quest;
+    const int objectives = StoryBits(m_Story.objectiveMask);
+    std::wstring progress;
+    switch (quest.task)
+    {
+    case StoryTask::Festival:
+        progress = count(L"주민 대화", StoryBits(m_Story.festivalTalkMask), 3) + L" · 축제 기부 " +
+                   (m_Village.festivalSupported ? L"완료" : L"미완료");
+        break;
+    case StoryTask::Rescue:
+        progress = count(L"필수 구조", objectives, 4);
+        break;
+    case StoryTask::Evidence:
+        progress = count(L"필수 조사", objectives, RequiredEvidence(stage));
+        break;
+    case StoryTask::Retreat:
+        progress = count(L"철수 신호", objectives, 3);
+        break;
+    case StoryTask::Combat:
+        progress = count(L"적 처치", m_Story.combatKills, RequiredCombatKills(stage));
+        if (stage == 6)
+        {
+            progress += L" · 레벤하임 경유 ";
+            progress += (m_Story.objectiveMask & 1) ? L"완료" : L"미완료";
+        }
+        break;
+    case StoryTask::Dragon:
+        if (stage == 30)
+        {
+            progress = count(L"발리스타 명중", m_Story.combatKills, RequiredBallistaHits(m_Story));
+        }
+        else
+        {
+            progress = L"아르카디온 체력 " +
+                       std::to_wstring(static_cast<int>(std::ceil(m_Story.dragonHealth))) + L"/100";
+        }
+        break;
+    case StoryTask::Visit:
+    case StoryTask::Choice:
+        break;
+    }
+    if (quest.limit > 0)
+    {
+        if (!progress.empty())
+        {
+            progress += L"\n";
+        }
+        const float seconds = (std::max)(0.0f, quest.limit - m_Story.elapsed);
+        progress += L"남은 시간 " + std::to_wstring(static_cast<int>(std::ceil(seconds))) + L"초";
+    }
+    return progress;
+}
+
+void World::DrawQuestTracker(Renderer& r, const StoryQuest& quest) const
+{
+    const float miniMapSize = MiniMapSize();
+    const float y = miniMapSize > 0 ? MiniMapTop + miniMapSize + MiniMapBottomPadding + 12 : 14;
+    const float width = (std::min)(320.0f, m_Width * 0.46f);
+    const float x = m_Width - width - 20;
+    const float textWidth = (std::max)(1.0f, width - 28);
+    const std::wstring title = L"퀘스트 · " + std::wstring(quest.name);
+    std::wstring text = quest.objective;
+    const std::wstring progress = StoryQuestProgress(quest);
+    if (!progress.empty())
+    {
+        text += L"\n" + progress;
+    }
+    const float bodyY = y + 25 + r.TextLines(title, textWidth) * 24.0f;
+    const float height = bodyY - y + (r.TextLines(text, textWidth) - 1) * 24.0f + 14;
+    const Color gold{0.94f, 0.8f, 0.45f};
+    r.Rect(x, y, width, height, {0.07f, 0.11f, 0.14f, 0.94f});
+    r.Rect(x, y, 3, height, gold);
+    r.Text(x + 14, y + 23, title, gold, false, textWidth);
+    r.Text(x + 14, bodyY, text, {0.9f, 0.88f, 0.8f}, false, textWidth);
+}
+
 void World::DrawStoryHUD(Renderer& r)
 {
     if (!m_Story.failed && (m_Dialog != 0 || !m_ObjectMessage.empty() || m_Player->progress.dead))
@@ -609,23 +707,19 @@ void World::DrawStoryHUD(Renderer& r)
     const auto& q = MainQuest(m_Story.quest);
     if (!m_ShowStory && !m_Story.failed)
     {
-        r.Text(340, 145, L"J 이야기 · " + std::wstring(q.name), gold);
+        if (m_Story.quest < 39 && !m_ShowVillageLedger)
+        {
+            DrawQuestTracker(r, q);
+        }
         return;
     }
     std::wstring text = q.objective + std::wstring(L"\n목표 좌표 X ") +
                         std::to_wstring(static_cast<int>(q.x)) + L" / Y " +
                         std::to_wstring(static_cast<int>(q.y));
-    text += L"\n단계 목표 " + std::to_wstring(StoryBits(m_Story.objectiveMask)) + L" · 전투 처치 " +
-            std::to_wstring(m_Story.combatKills);
-    if (m_Story.quest == 0)
+    const std::wstring progress = StoryQuestProgress(q);
+    if (!progress.empty())
     {
-        text += L" · 축제 대화 " + std::to_wstring(StoryBits(m_Story.festivalTalkMask)) + L"/3";
-    }
-    if (q.limit > 0)
-    {
-        text += L" · 남은 시간 " +
-                std::to_wstring(static_cast<int>((std::max)(0.0f, q.limit - m_Story.elapsed))) +
-                L"초";
+        text += L"\n" + progress;
     }
     text += L"\n명성 " + std::to_wstring(m_Story.reputation) + L" · 질서 " +
             std::to_wstring(m_Story.orderReputation) + L" · 인간적 " +
@@ -633,10 +727,9 @@ void World::DrawStoryHUD(Renderer& r)
     text += L"\n구조 " + std::to_wstring(m_Story.civiliansRescued) + L"/6 · 정찰대 " +
             std::to_wstring(static_cast<int>(m_Story.scoutSurvivalRate)) + L"% · 토벌대 " +
             std::to_wstring(static_cast<int>(m_Story.armySurvivalRate)) + L"%";
-    if (m_Story.quest >= 30 && m_Story.quest <= 32)
+    if (m_Story.quest >= 31 && m_Story.quest <= 32)
     {
-        text += L"\n고룡 방어/체력 " + std::to_wstring(static_cast<int>(m_Story.dragonHealth)) +
-                L" · 주황색 노출 시 자동 공격";
+        text += L"\n주황색 노출 시 자동 공격";
     }
     text += L"\nE 조사·작전 수행 / 4·5·6 선택 / J 닫기";
     if (m_Story.quest >= 27)

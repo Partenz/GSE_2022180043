@@ -279,6 +279,14 @@ void World::DamagePlayer(float amount)
     }
 }
 
+void World::TriggerTestDeath()
+{
+    if (!m_Story.failed)
+    {
+        Die();
+    }
+}
+
 void World::Die()
 {
     if (m_Player->progress.dead)
@@ -287,6 +295,7 @@ void World::Die()
     }
 
     // Latch death before publishing the record: one death creates exactly one NPC.
+    m_Player->progress.health = 0.0f;
     m_Player->progress.dead = true;
     m_Moving = false;
     auto& npc = m_Scene.Spawn<LegacyNPC>(m_LegacyRoot, *this);
@@ -332,6 +341,8 @@ void World::StartNextLife()
         return;
     }
 
+    const Position2D deathSite = m_Player->WorldPosition();
+    const int previousGeneration = m_Session.generation;
     ++m_Session.generation;
     m_Player->progress.level = 1;
     m_Player->progress.experience = 0;
@@ -354,7 +365,11 @@ void World::StartNextLife()
     m_Player->SetWorldPosition(0, 2.5);
     m_CameraX = 0;
     m_CameraY = 2.5;
-    Notify(L"새로운 삶이 시작되었습니다. 이전 삶의 전승자는 사망한 장소에서 기다립니다.");
+    std::wostringstream notice;
+    notice << L"새로운 삶이 시작되었습니다.\n제" << previousGeneration
+           << L"대 삶의 전승자 위치 · X " << std::fixed << std::setprecision(1) << deathSite.x
+           << L" / Y " << deathSite.y;
+    Notify(notice.str());
     m_SaveRequested = true;
 }
 
@@ -431,11 +446,6 @@ void World::PrepareCombat(float dt)
 
 std::wstring World::TutorialGoal() const
 {
-    if (m_Story.quest < 39)
-    {
-        return L"이야기: " + std::wstring(MainQuest(m_Story.quest).name) +
-               L"\nJ로 목표와 위치 확인";
-    }
     if (m_Level.cleared)
     {
         return L"레벨 1 완료 · 남은 아이템을 모으고 세계를 탐험하세요.";
@@ -531,9 +541,8 @@ void World::DrawCombatHUD(Renderer& r)
     }
     const Color ink = {0.91f, 0.88f, 0.78f};
     const Color gold = {0.94f, 0.76f, 0.42f};
-    const std::wstring goal = TutorialGoal();
-    const int goalLines = r.TextLines(goal, 272);
-    const float footer = 338.0f + goalLines * 24.0f + 20;
+    const std::wstring goal = m_Story.quest >= 39 ? TutorialGoal() : std::wstring{};
+    const float footer = goal.empty() ? 338.0f : 358.0f + r.TextLines(goal, 272) * 24.0f;
     r.Rect(20, 170, 302, footer - 154, {0.08f, 0.14f, 0.14f, 0.94f});
     r.Text(34, 193, L"여정 · 성장과 전투", gold, true);
     const std::wstring hp = L"체력 " +
@@ -571,7 +580,10 @@ void World::DrawCombatHUD(Renderer& r)
     ranges << std::fixed << std::setprecision(1) << L"사거리 " << m_Player->progress.AttackRange()
            << L" · 흡수 " << m_Player->progress.MagnetRange() << L" · V 표시";
     r.Text(34, 310, ranges.str(), ink);
-    r.Text(34, 338, goal, gold, false, 272);
+    if (!goal.empty())
+    {
+        r.Text(34, 338, goal, gold, false, 272);
+    }
     r.Text(34,
            footer,
            LevelOne::IsSafe(m_Player->X(), m_Player->Y()) ? L"안전 구역 · 회복 중 · 공격 중지"

@@ -254,7 +254,7 @@ const StoryQuest& MainQuest(int index)
          StoryTask::Visit,
          0},
         {L"하늘의 아르카디온",
-         L"발리스타 지점 E로 날개 관절 3회 사격; 붉은 공격 범위 회피",
+         L"발리스타 지점에서 E로 날개 관절 사격 · 붉은 공격 범위 회피",
          L"날개가 꺾이며 아르카디온이 분화구에 내려앉습니다.",
          LevelOne::BossX - 3,
          0,

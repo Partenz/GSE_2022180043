@@ -60,7 +60,7 @@ namespace
         ClearInput();
     }
 
-    void Key(GLFWwindow* window, int key, int, int action, int)
+    void Key(GLFWwindow* window, int key, int, int action, int mods)
     {
         if (key < 0 || key > GLFW_KEY_LAST || action == GLFW_REPEAT)
         {
@@ -169,6 +169,12 @@ namespace
             glfwSwapInterval(vsync ? 1 : 0);
             RenderProfiler::Event(std::string("window backend=GLFW swap_interval=") +
                                   (vsync ? "1" : "0") + " update_hz=60 render_cap=none");
+            break;
+        case GLFW_KEY_F12:
+            if ((mods & GLFW_MOD_SHIFT) != 0)
+            {
+                world.TriggerTestDeath();
+            }
             break;
         }
     }
@@ -313,6 +319,7 @@ int main()
               << "V: range | C: grid | R: home | P: pause | Enter: next life | Esc: exit\n"
               << "F1-F6: post FX | [ / ]: exposure | F7: batching | F8: reload Art\n"
               << "F9: save | F10: new world (archives previous saves) | F11: VSync on/off\n"
+              << "Shift+F12: test death (autosaved) | Enter: start next life\n"
               << "Simulation: fixed 60 Hz | Rendering: no software cap; VSync on by default\n"
               << "Detailed frame CPU/update/draw/swap/events counters: exe/Logs\n";
     glfwSetFramebufferSizeCallback(window, Resize);

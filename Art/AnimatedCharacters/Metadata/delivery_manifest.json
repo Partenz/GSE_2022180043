@@ -134,13 +134,13 @@
     },
     {
       "path": "Monsters/Arcadion_Rigged.blend",
-      "bytes": 5009123,
-      "sha256": "3d5714ff5dffa2073a87af4e45f3ebe90e42568f201cba1dba517fc6cf687abd"
+      "bytes": 4992723,
+      "sha256": "7129d804e9cbd87ad6573d8c8f066dc620557fa90e32e522d423c05ebc509762"
     },
     {
       "path": "Monsters/Arcadion_Rigged.glb",
-      "bytes": 4800376,
-      "sha256": "18029087c75f3c9cd42c1b3f5da6ecc8740b093f8a95827f0cd52f815caa343d"
+      "bytes": 4819320,
+      "sha256": "df9c0a517f7ee84787ccd2c9ef8dad6c71ce943507295f674c1a806462c9c233"
     },
     {
       "path": "Monsters/AshGuardian.blend",

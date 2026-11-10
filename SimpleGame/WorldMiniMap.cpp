@@ -5,14 +5,27 @@
 #include <cmath>
 #include <functional>
 
-void World::DrawMiniMap(Renderer& r)
+float World::MiniMapSize() const
+{
+    if (m_Width < 800 || m_Height < 550)
+    {
+        return 0;
+    }
+    // Keep space for the quest tracker and the bottom controls in short windows.
+    return m_Story.quest < 39 ? std::clamp(m_Height - 470.0f, 160.0f, 240.0f) : 240.0f;
+}
+
+void World::DrawMiniMap(Renderer& r, float size)
 {
     const auto started = std::chrono::steady_clock::now();
-    constexpr float size = 240;
-    constexpr float unit = size / (2 * MiniMapHalfExtent);
+    const float unit = size / (2 * MiniMapHalfExtent);
     const float left = m_Width - size - 28;
-    const float top = 38;
-    r.Rect(left - 8, top - 24, size + 16, size + 56, {0.07f, 0.10f, 0.12f, 0.96f});
+    const float top = MiniMapTop;
+    r.Rect(left - 8,
+           top - 24,
+           size + 16,
+           size + 24 + MiniMapBottomPadding,
+           {0.07f, 0.10f, 0.12f, 0.96f});
     r.Flush();
 
     const double cameraX = m_CameraX;
@@ -98,7 +111,7 @@ void World::DrawMiniMap(Renderer& r)
     }
     r.Text(left, top - 7, L"월드 카메라 · 탑뷰", {0.90f, 0.85f, 0.69f});
     r.Text(left + size - 14, top - 7, "N", {0.76f, 0.87f, 0.87f});
-    r.Text(left, top + size + 19, L"실제 월드 · 위에서 내려다보기", {0.89f, 0.77f, 0.51f});
+    r.Text(left, top + size + 19, L"위에서 내려다보기", {0.89f, 0.77f, 0.51f});
     static auto nextLog = std::chrono::steady_clock::time_point{};
     if (started >= nextLog)
     {

@@ -1,6 +1,7 @@
 #include "stdafx.h"
 #include "World.h"
 #include <algorithm>
+#include <cmath>
 
 LegacyNPC::LegacyNPC(World& world) : NPCActor(world, 0, 0, {0.38f, 0.55f, 0.65f}, L"", L"")
 {
@@ -23,14 +24,26 @@ std::wstring LegacyNPC::Dialogue() const
 
 void LegacyNPC::Draw(Renderer& renderer) const
 {
-    const bool collector = record.objectsUsed + record.pickups > record.kills * 2;
-    m_World.DrawPerson(renderer,
-                       X(),
-                       Y(),
-                       collector ? Color{0.38f, 0.55f, 0.65f} : Color{0.53f, 0.45f, 0.65f},
-                       false);
-    const Point mark = m_World.Project(X(), Y(), 54);
     const float z = m_World.m_Zoom;
+    ArtDrawRequest model;
+    model.asset = "file:LowPolyWorld/NPC/LegacySpirit/LegacySpirit";
+    model.origin = m_World.Project(X(), Y());
+    model.zoom = z;
+    model.yaw = 2.0f;
+    model.opacity = 0.89f;
+    model.heightOffset = 9.0f + 2.5f * std::sin(m_World.m_Time * 1.8f + generation * 0.61f);
+    float markerHeight = model.heightOffset + 69.0f;
+    if (!renderer.DrawArtAsset(model))
+    {
+        const bool collector = record.objectsUsed + record.pickups > record.kills * 2;
+        m_World.DrawPerson(renderer,
+                           X(),
+                           Y(),
+                           collector ? Color{0.38f, 0.55f, 0.65f} : Color{0.53f, 0.45f, 0.65f},
+                           false);
+        markerHeight = 54.0f;
+    }
+    const Point mark = m_World.Project(X(), Y(), markerHeight);
     renderer.Polygon({{mark.x, mark.y - 6 * z},
                       {mark.x + 5 * z, mark.y},
                       {mark.x, mark.y + 6 * z},

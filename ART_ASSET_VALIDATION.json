@@ -1,9 +1,9 @@
 {
   "validation": "Source GLB data, packaged bytes, catalog and donor rest-skeleton checks; no C++ build or rendering",
-  "glbFiles": 136,
+  "glbFiles": 137,
   "skins": 52,
   "clips": 175,
-  "triangles": 259252,
+  "triangles": 260298,
   "retargetedParts": 39,
   "cgltfSha256": "e378a21c084bf1f288bb799de827bb26906efb024255f1ecf1705ea13f11c6ec",
   "errors": [],

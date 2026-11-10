@@ -317,10 +317,10 @@ void World::Draw(Renderer& r)
     DrawQuestDirection(r);
     // The minimap traverses the same graph. Run it between complete traversals,
     // never from HUDActor::Draw while the UI traversal scope is still active.
-    if (m_Width >= 800 && m_Height >= 550)
+    if (const float miniMapSize = MiniMapSize(); miniMapSize > 0)
     {
         traceStage("minimap");
-        DrawMiniMap(r);
+        DrawMiniMap(r, miniMapSize);
     }
     traceStage("ui");
     m_Scene.Draw(r, RenderLayer::UI);
