@@ -581,10 +581,12 @@ bool ArtLibrary::Draw(
             if (model->uploadedRevision != pose.revision)
             {
                 glBindBuffer(GL_TEXTURE_BUFFER, model->poseBuffer);
-                glBufferSubData(GL_TEXTURE_BUFFER,
-                                0,
-                                pose.matrices.size() * sizeof(Art::Matrix),
-                                pose.matrices.data());
+                // The same mesh can draw several residents in a frame. Give each upload
+                // fresh storage so the CPU need not wait for the previous draw to read it.
+                glBufferData(GL_TEXTURE_BUFFER,
+                             pose.matrices.size() * sizeof(Art::Matrix),
+                             pose.matrices.data(),
+                             GL_STREAM_DRAW);
                 model->uploadedRevision = pose.revision;
                 state.poseBytes += pose.matrices.size() * sizeof(Art::Matrix);
             }

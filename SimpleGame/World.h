@@ -161,7 +161,7 @@ private:
     void UseObject(Coord x, Coord y, Prop prop);
     const Tile& GetTile(Coord x, Coord y);
     static Color GroundColor(const Tile& tile);
-    Color GroundCorner(Coord x, Coord y);
+    void PrepareGroundCorners(const TerrainChunkActor& chunk);
     void Stream();
     bool Walkable(double x, double y);
     Point Project(double x, double y, float height = 0.0f) const;

@@ -91,33 +91,58 @@ void World::DrawMiniMap(Renderer& r, float size)
         glClearDepth(1);
         glClear(GL_DEPTH_BUFFER_BIT);
         r.Rect(left, top, size, size, {0.14f, 0.20f, 0.14f});
-        auto visible = [&](const Actor& actor)
+        m_Scene.Draw(r, RenderLayer::Terrain, [&](const Actor& actor)
         {
-            if (dynamic_cast<const WorldEffectsActor*>(&actor))
-            {
-                return true; // Global effects are positioned from gameplay, not their root anchor.
-            }
-            const double margin = dynamic_cast<const TerrainChunkActor*>(&actor) ? 16.0 : 8.0;
-            return std::abs(actor.X() - m_CameraX) <= MiniMapHalfExtent + margin &&
-                   std::abs(actor.Y() - m_CameraY) <= MiniMapHalfExtent + margin;
-        };
-        // Exactly the same live actors and Draw methods as the main world view.
-        // UI is excluded to avoid recursion. No simulation update or streaming occurs here.
-        m_Scene.Draw(r, RenderLayer::Terrain, visible);
-        m_Scene.Draw(r, RenderLayer::GroundEffects, visible);
+            return std::abs(actor.X() - m_CameraX) <= MiniMapHalfExtent + TerrainChunkSize &&
+                   std::abs(actor.Y() - m_CameraY) <= MiniMapHalfExtent + TerrainChunkSize;
+        });
         r.SetPrimitiveHeight(32);
-        m_Scene.Draw(r, RenderLayer::World, visible);
+        for (const auto* actor : m_Scene.FindAll<Actor>())
+        {
+            if (!actor->drawable || actor->layer != RenderLayer::World || !actor->IsVisible())
+            {
+                continue;
+            }
+            const auto position = actor->WorldPosition();
+            const auto half = actor->drawHalfSize;
+            if (std::abs(position.x - m_CameraX) > MiniMapHalfExtent + half.x ||
+                std::abs(position.y - m_CameraY) > MiniMapHalfExtent + half.y)
+            {
+                continue;
+            }
+            const Point p = Project(position.x, position.y);
+            if (const auto* house = dynamic_cast<const HouseActor*>(actor))
+            {
+                r.Rect(p.x - half.x * unit, p.y - half.y * unit,
+                       2 * half.x * unit, 2 * half.y * unit, house->roof);
+            }
+            else if (half.x > 0 && half.y > 0)
+            {
+                r.Rect(p.x - half.x * unit, p.y - half.y * unit,
+                       2 * half.x * unit, 2 * half.y * unit, {0.54f, 0.49f, 0.39f});
+            }
+            else if (dynamic_cast<const NPCActor*>(actor))
+            {
+                r.Ellipse(p, 2, 2, {0.85f, 0.74f, 0.51f});
+            }
+            else if (dynamic_cast<const Enemy*>(actor) || dynamic_cast<const StoryActor*>(actor))
+            {
+                r.Ellipse(p, 3, 3, {0.89f, 0.40f, 0.25f});
+            }
+        }
+        if (m_Player->IsVisible())
+        {
+            r.Ellipse(m_TopDownCenter, 4, 4, {0.54f, 0.86f, 0.98f});
+        }
         r.Flush();
     }
-    r.Text(left, top - 7, L"월드 카메라 · 탑뷰", {0.90f, 0.85f, 0.69f});
+    r.Text(left, top - 7, L"미니맵", {0.90f, 0.85f, 0.69f});
     r.Text(left + size - 14, top - 7, "N", {0.76f, 0.87f, 0.87f});
-    r.Text(left, top + size + 19, L"위에서 내려다보기", {0.89f, 0.77f, 0.51f});
     static auto nextLog = std::chrono::steady_clock::time_point{};
     if (started >= nextLog)
     {
         nextLog = started + std::chrono::seconds(10);
-        RenderProfiler::Event("minimap mode=live_scene_camera projection=orthographic_top_down "
-                              "shared_actor_draw=1 shared_mesh=1 depth=height extent=30 cpu_ms=" +
+        RenderProfiler::Event("minimap mode=terrain_and_markers extent=30 cpu_ms=" +
                               std::to_string(std::chrono::duration<double, std::milli>(
                                                  std::chrono::steady_clock::now() - started)
                                                  .count()));

@@ -274,9 +274,12 @@
   <Target Name="PrepareArtAssets" AfterTargets="Build">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\tools\Prepare-ArtAssets.ps1&quot; -ArtRoot &quot;$(ProjectDir)..\Art&quot; -OutputRoot &quot;$(TargetDir)Assets&quot;" />
   </Target>
-  <Target Name="CopyArcadionObj" AfterTargets="Build">
+  <Target Name="CopyArcadionObj" AfterTargets="Build"
+          Condition="Exists('$(ProjectDir)Models\Arcadion\Arcadion.obj') And Exists('$(ProjectDir)Models\Arcadion\Arcadion.mtl')">
     <ItemGroup>
-      <ArcadionModel Include="$(ProjectDir)Models\Arcadion\Arcadion.obj;$(ProjectDir)Models\Arcadion\Arcadion.mtl;$(ProjectDir)Models\Arcadion\export_manifest.json" />
+      <ArcadionModel Include="$(ProjectDir)Models\Arcadion\Arcadion.obj;$(ProjectDir)Models\Arcadion\Arcadion.mtl" />
+      <ArcadionModel Include="$(ProjectDir)Models\Arcadion\export_manifest.json"
+                     Condition="Exists('$(ProjectDir)Models\Arcadion\export_manifest.json')" />
     </ItemGroup>
     <MakeDir Directories="$(TargetDir)Models\Arcadion" />
     <Copy SourceFiles="@(ArcadionModel)" DestinationFolder="$(TargetDir)Models\Arcadion" SkipUnchangedFiles="true" />

@@ -96,17 +96,30 @@ double World::RoadDistance(double x, double y) const
         distance = (std::min)(distance, std::abs(localY + 18.0));
         distance = (std::min)(distance, std::abs(localY - 22.0));
     }
-    if (std::hypot(x, y) <= LevelOne::SafeRadius)
+    if (x >= -30 && x <= 26 && y >= -20 && y <= 17)
     {
-        // Cross streets and a circular promenade connect every residential district.
-        distance = (std::min)(distance, std::abs(std::hypot(x, y) - 14.0) * 3.0);
-        distance = (std::min)(distance, std::abs(std::hypot(x, y) - 22.0) * 3.0);
-        distance = (std::min)(distance, std::abs(std::abs(x) - 14.0));
-        distance = (std::min)(distance, std::abs(std::abs(y) - 13.0));
-        if (std::abs(x) < LevelOne::SafeRadius)
+        using Point = LevelOne::MapPoint;
+        struct Lane
         {
-            distance = (std::min)(distance, std::abs(std::abs(y) - 6.0));
+            Point start;
+            Point end;
+        };
+        // Lanes branch from the forest road and the garden road into residential plots.
+        static constexpr Lane lanes[] = {
+            {{-23, -8.4}, {-13, -8.1}}, {{-13, -8.1}, {0, -7.2}},
+            {{0, -7.2}, {12, -8.1}}, {{12, -8.1}, {22.5, -7.5}},
+            {{-18, -16.3}, {-10, -17.7}}, {{-10, -17.7}, {0, -18}},
+            {{0, -18}, {12, -16.7}}, {{12, -16.7}, {18.5, -16.4}},
+            {{-25.5, 11.2}, {-15, 12.1}}, {{-15, 12.1}, {-9, 14}},
+            {{-9, 14}, {0, 12.8}}, {{0, 12.8}, {8, 13.8}},
+            {{8, 13.8}, {15, 15}}, {{15, 15}, {20.5, 13.3}}};
+        double distanceSquared = distance * distance;
+        for (const auto& lane : lanes)
+        {
+            distanceSquared = (std::min)(
+                distanceSquared, LevelOne::SegmentDistanceSquared(x, y, lane.start, lane.end));
         }
+        distance = std::sqrt(distanceSquared);
     }
     if (y >= LevelOne::ForestBoundaryY - 4 && y <= LevelOne::GardenY + 4)
     {
@@ -140,7 +153,7 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
         // Keep an open arena connected to the main road, independent of the seed.
         return tile;
     }
-    else if (distance > LevelOne::SafeRadius + 2.0 && roadDistance > 2.8 &&
+    else if (!LevelOne::InErdin(x, y, 2.0) && roadDistance > 2.8 &&
              Noise(x * 0.045, y * 0.045) < 0.28)
     {
         tile.ground = Ground::Water;
@@ -151,7 +164,7 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
     }
 
     if (tile.ground != Ground::Water && tile.ground != Ground::Path &&
-        distance > LevelOne::SafeRadius + 1.0 && roadDistance > 2.8 && !arena && !workplace &&
+        !LevelOne::InErdin(x, y, 1.0) && roadDistance > 2.8 && !arena && !workplace &&
         !LevelOne::InCapital(x, y, 2.0))
     {
         const double forest = Noise(x * 0.09 + 43.0, y * 0.09 - 17.0);
@@ -220,8 +233,7 @@ Tile World::Generate(Coord x, Coord y) const
     }
     else
     {
-        if (std::hypot(static_cast<double>(x), static_cast<double>(y)) <
-                LevelOne::SafeRadius + 1.0 ||
+        if (LevelOne::InErdin(x, y, 1.0) ||
             std::hypot(static_cast<double>(x) - LevelOne::BossX, static_cast<double>(y)) < 6.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::HuntingX, static_cast<double>(y)) < 3.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::ForestBoundaryX,
@@ -335,45 +347,39 @@ Color World::GroundColor(const Tile& tile)
     return Shade(color, tile.tint);
 }
 
-Color World::GroundCorner(Coord x, Coord y)
+void World::PrepareGroundCorners(const TerrainChunkActor& chunk)
 {
-    const Coord cx = ChunkAt(static_cast<double>(x));
-    const Coord cy = ChunkAt(static_cast<double>(y));
-    GetTile(x, y);
-    Chunk& chunk = *m_Scene.Get<Chunk>(m_Chunks.at({cx, cy}));
-
-    if (!chunk.colorsReady)
+    if (chunk.colorsReady)
     {
-        // Sample the same four tiles on both sides of a chunk boundary. The
-        // palette is immutable for this seed, so reuse it until the chunk unloads.
-        for (int row = 0; row <= ChunkSize; ++row)
-        {
-            for (int col = 0; col <= ChunkSize; ++col)
-            {
-                const Coord wx = cx * ChunkSize + col;
-                const Coord wy = cy * ChunkSize + row;
-                Color color = {0, 0, 0};
-
-                for (int dy : {-1, 0})
-                {
-                    for (int dx : {-1, 0})
-                    {
-                        const Color sample = GroundColor(GetTile(wx + dx, wy + dy));
-                        color.r += sample.r * 0.25f;
-                        color.g += sample.g * 0.25f;
-                        color.b += sample.b * 0.25f;
-                    }
-                }
-
-                chunk.groundCorners[row * (ChunkSize + 1) + col] = color;
-            }
-        }
-
-        chunk.colorsReady = true;
+        return;
     }
 
-    return chunk.groundCorners[static_cast<size_t>(y - cy * ChunkSize) * (ChunkSize + 1) +
-                               static_cast<size_t>(x - cx * ChunkSize)];
+    // Sample the same four tiles on both sides of a chunk boundary.
+    for (int row = 0; row <= ChunkSize; ++row)
+    {
+        for (int col = 0; col <= ChunkSize; ++col)
+        {
+            Color color = {0, 0, 0};
+            for (int dy : {-1, 0})
+            {
+                for (int dx : {-1, 0})
+                {
+                    const int x = col + dx;
+                    const int y = row + dy;
+                    const bool local = x >= 0 && x < ChunkSize && y >= 0 && y < ChunkSize;
+                    const Tile& tile = local ? chunk.tiles[y * ChunkSize + x]
+                                             : GetTile(chunk.cx * ChunkSize + x,
+                                                       chunk.cy * ChunkSize + y);
+                    const Color sample = GroundColor(tile);
+                    color.r += sample.r * 0.25f;
+                    color.g += sample.g * 0.25f;
+                    color.b += sample.b * 0.25f;
+                }
+            }
+            chunk.groundCorners[row * (ChunkSize + 1) + col] = color;
+        }
+    }
+    chunk.colorsReady = true;
 }
 
 void World::Stream()
@@ -1075,6 +1081,10 @@ void World::DrawTerrain(Renderer& r, const TerrainChunkActor& chunk)
     {
         return;
     }
+    if (!m_TopDownPass)
+    {
+        PrepareGroundCorners(chunk);
+    }
     for (Coord y = chunk.cy * ChunkSize; y < (chunk.cy + 1) * ChunkSize; ++y)
     {
         for (Coord x = chunk.cx * ChunkSize; x < (chunk.cx + 1) * ChunkSize; ++x)
@@ -1092,15 +1102,24 @@ void World::DrawTerrain(Renderer& r, const TerrainChunkActor& chunk)
             {
                 continue;
             }
-            const Tile& tile = GetTile(x, y);
+            const auto row = static_cast<size_t>(y - chunk.cy * ChunkSize);
+            const auto col = static_cast<size_t>(x - chunk.cx * ChunkSize);
+            const Tile& tile = chunk.tiles[row * ChunkSize + col];
+            if (m_TopDownPass)
+            {
+                const float size = 32 * m_Zoom;
+                r.Rect(p.x - size / 2, p.y - size / 2, size, size, GroundColor(tile));
+                continue;
+            }
+            const auto corner = row * (ChunkSize + 1) + col;
             r.GradientQuad({Project(worldX - 0.5, worldY - 0.5),
                             Project(worldX + 0.5, worldY - 0.5),
                             Project(worldX + 0.5, worldY + 0.5),
                             Project(worldX - 0.5, worldY + 0.5)},
-                           {GroundCorner(x, y),
-                            GroundCorner(x + 1, y),
-                            GroundCorner(x + 1, y + 1),
-                            GroundCorner(x, y + 1)});
+                           {chunk.groundCorners[corner],
+                            chunk.groundCorners[corner + 1],
+                            chunk.groundCorners[corner + ChunkSize + 2],
+                            chunk.groundCorners[corner + ChunkSize + 1]});
             const auto h = Hash(x, y);
             if (tile.ground == Ground::Water && h % 3 == 0)
             {

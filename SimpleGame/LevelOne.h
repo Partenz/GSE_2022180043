@@ -1,4 +1,5 @@
 #pragma once
+#include <algorithm>
 #include <cmath>
 
 // Level-specific encounter rules only. Actors and character growth live elsewhere.
@@ -11,8 +12,8 @@ struct LevelOne
     static constexpr double WalkSpeed = 3.5;
     static constexpr double RunSpeed = 6.0;
     static constexpr double TownTravelSeconds = 20.0;
-    static constexpr double SafeRadius = 23.0;
-    static constexpr double FacilityScale = SafeRadius / 14.5;
+    static constexpr double ErdinEastExitX = 23.0;
+    static constexpr double FacilityScale = 23.0 / 14.5;
     static constexpr double GardenWidth = 4.8 * FacilityScale;
     static constexpr double GardenDepth = 5.0 * FacilityScale;
     static constexpr double MarketX = 8.0;
@@ -36,12 +37,60 @@ struct LevelOne
     static constexpr double CapitalWallExtent = 25.0;
     // Twenty seconds of normal walking from Erdin's edge to Valtern's west gate.
     static constexpr double CapitalX =
-        SafeRadius + WalkSpeed * TownTravelSeconds + CapitalWallExtent;
+        ErdinEastExitX + WalkSpeed * TownTravelSeconds + CapitalWallExtent;
     static constexpr double CapitalY = 0.0;
     static constexpr double CapitalExtent = 27.5;
     static constexpr double CastleCourtX = CapitalX;
     static constexpr double CastleCourtY = CapitalY - 4.0;
-    static constexpr double InvitationWaypointX = (SafeRadius + CapitalX - CapitalWallExtent) / 2;
+    static constexpr double InvitationWaypointX =
+        (ErdinEastExitX + CapitalX - CapitalWallExtent) / 2;
+
+    struct MapPoint
+    {
+        double x;
+        double y;
+    };
+
+    static constexpr MapPoint ErdinBoundary[] = {
+        {-29, -7}, {-25, -16}, {-20, -24}, {-8, -27}, {7, -25}, {21, -24},
+        {25, -13}, {ErdinEastExitX, 0}, {24, 13}, {15, 18}, {3, 17},
+        {-11, 19}, {-23, 16}, {-28, 10}, {-26, 2}};
+
+    static double SegmentDistanceSquared(double x, double y, MapPoint start, MapPoint end)
+    {
+        const double dx = end.x - start.x;
+        const double dy = end.y - start.y;
+        const double t = std::clamp(((x - start.x) * dx + (y - start.y) * dy) /
+                                        (dx * dx + dy * dy),
+                                    0.0, 1.0);
+        const double offsetX = x - (start.x + t * dx);
+        const double offsetY = y - (start.y + t * dy);
+        return offsetX * offsetX + offsetY * offsetY;
+    }
+
+    static bool InErdin(double x, double y, double margin = 0.0)
+    {
+        if (x < -29 - margin || x > 25 + margin || y < -27 - margin || y > 19 + margin)
+        {
+            return false;
+        }
+        bool inside = false;
+        MapPoint start = ErdinBoundary[sizeof(ErdinBoundary) / sizeof(ErdinBoundary[0]) - 1];
+        for (const MapPoint end : ErdinBoundary)
+        {
+            if (margin > 0 && SegmentDistanceSquared(x, y, start, end) < margin * margin)
+            {
+                return true;
+            }
+            if ((start.y > y) != (end.y > y) &&
+                x < start.x + (y - start.y) * (end.x - start.x) / (end.y - start.y))
+            {
+                inside = !inside;
+            }
+            start = end;
+        }
+        return inside;
+    }
 
     static bool InCapital(double x, double y, double margin = 0.0)
     {
@@ -51,13 +100,13 @@ struct LevelOne
 
     static bool OnInvitationRoute(double x, double y)
     {
-        return x >= SafeRadius && x <= CapitalX - CapitalWallExtent &&
+        return x >= ErdinEastExitX && x <= CapitalX - CapitalWallExtent &&
                std::abs(y - CapitalY) < 12.0;
     }
 
     static bool IsSafe(double x, double y, double margin = 0.0)
     {
-        return std::hypot(x, y) < SafeRadius + margin ||
+        return InErdin(x, y, margin) ||
                std::hypot(x - GardenX, y - GardenY) < GardenClearRadius + margin ||
                InCapital(x, y, margin);
     }

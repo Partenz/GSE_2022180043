@@ -116,8 +116,8 @@ public:
     std::int64_t cx;
     std::int64_t cy;
     std::array<Tile, TerrainChunkSize * TerrainChunkSize> tiles;
-    std::array<Color, (TerrainChunkSize + 1) * (TerrainChunkSize + 1)> groundCorners = {};
-    bool colorsReady = false;
+    mutable std::array<Color, (TerrainChunkSize + 1) * (TerrainChunkSize + 1)> groundCorners = {};
+    mutable bool colorsReady = false;
 };
 
 class WorldEffectsActor : public WorldActor

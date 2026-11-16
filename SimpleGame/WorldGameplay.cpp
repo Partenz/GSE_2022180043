@@ -10,7 +10,6 @@
 
 namespace
 {
-    constexpr double SafeRadius = LevelOne::SafeRadius;
     constexpr double BossX = LevelOne::BossX;
     constexpr double BossY = LevelOne::BossY;
     constexpr int BossKills = LevelOne::BossKills;
@@ -501,7 +500,16 @@ void World::DrawCombatGround(Renderer& r)
         }
     };
 
-    circle(0, 0, SafeRadius, {0.91f, 0.74f, 0.41f, 0.55f});
+    const auto& boundary = LevelOne::ErdinBoundary;
+    auto previous = boundary[sizeof(boundary) / sizeof(boundary[0]) - 1];
+    for (const auto vertex : boundary)
+    {
+        r.Line(Project(previous.x, previous.y),
+               Project(vertex.x, vertex.y),
+               1.5f * m_Zoom,
+               {0.91f, 0.74f, 0.41f, 0.55f});
+        previous = vertex;
+    }
     circle(LevelOne::GardenX,
            LevelOne::GardenY,
            LevelOne::GardenClearRadius,

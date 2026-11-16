@@ -615,9 +615,7 @@ bool Renderer::DrawObjModel(Point origin,
         }
         if (!m_ArcadionModel)
         {
-            std::cerr << "[Model] Arcadion OBJ/MTL or shaders unavailable. Copy Models and Shaders "
-                         "beside executable.\n";
-            RenderProfiler::Event("obj model=Arcadion unavailable=1 procedural_fallback=disabled");
+            RenderProfiler::Event("obj model=Arcadion unavailable=1");
         }
     }
     if (!m_ArcadionModel)

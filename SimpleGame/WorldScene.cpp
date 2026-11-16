@@ -66,37 +66,15 @@ void World::InitializeScene()
                 side < 0 ? 0 : 2);
         }
     }
-    // Thirty individual plots, with central facilities and the cardinal roads kept clear.
-    const Position2D homes[] = {{-4, -3},
-                                {3, -13},
-                                {-5, 2},
-                                {-8, -3},
-                                {-11, -3},
-                                {7, -5},
-                                {11, -5},
-                                {-4, -9},
-                                {4, -9},
-                                {-7, -9},
-                                {7, -9},
-                                {-4, 9},
-                                {4, 9},
-                                {-7, 9},
-                                {7, 9},
-                                {-12, -16},
-                                {-6, -16},
-                                {16, -13},
-                                {6, -16},
-                                {12, -16},
-                                {-12, 16},
-                                {-6, 16},
-                                {6, 16},
-                                {12, 16},
-                                {-17, -8},
-                                {-18, 3},
-                                {-17, 8},
-                                {17, -8},
-                                {18, 3},
-                                {17, 8}};
+    // Keep the address order stable: saved resident schedules are keyed by address.
+    const Position2D homes[] = {
+        {-5, -3.5}, {16.5, -3.7}, {-4.5, 8.7}, {-10, -4}, {-5.5, -11.5},
+        {-15.5, -3.4}, {-20.6, -3.8}, {21.6, -3.6}, {16.5, -11.4},
+        {4.5, 10.4}, {9.4, 10}, {-11, -12.1}, {5.1, -11.8},
+        {-16.6, -11.4}, {-21.5, -12.5}, {-17.2, -20.4}, {-11.3, -21.5},
+        {-5.6, -21.9}, {5.4, -21.5}, {11.3, -21}, {17.3, -20.4},
+        {-9.7, 9.8}, {-14.6, 8.2}, {-19.5, 8.4}, {-24.6, 7.5},
+        {-25.4, -3.3}, {14.5, 10.8}, {19.8, 9.7}, {10.7, -12.3}, {21.5, -12.2}};
     static_assert(sizeof(homes) / sizeof(homes[0]) == LevelOne::ResidentsPerTown);
     const Color roofs[] = {
         {0.46f, 0.24f, 0.19f}, {0.29f, 0.36f, 0.38f}, {0.48f, 0.34f, 0.22f}, {0.35f, 0.42f, 0.28f}};
@@ -114,44 +92,26 @@ void World::InitializeScene()
 
     struct Neighbor
     {
-        double x;
-        double y;
         const wchar_t* name;
         const wchar_t* line;
     };
 
     const Neighbor neighbors[] = {
-        {-8,
-         -5,
-         L"도란 / 대장장이",
+        {L"도란 / 대장장이",
          L"사냥꾼의 날붙이를 손보고 있습니다. 부러진 쇠도 다시 벼리면 쓸모가 있지요."},
-        {-11,
-         -5,
-         L"세라 / 목수",
+        {L"세라 / 목수",
          L"집과 길이 늘어나니 손이 모자라네요. 사람들이 돌아와 살 자리를 만들고 있어요."},
-        {7,
-         -5,
-         L"루카 / 제빵사",
+        {L"루카 / 제빵사",
          L"내일 먹을 빵을 굽고 있어요. 따뜻한 냄새가 나면 잠시 쉬어 가세요."},
-        {11,
-         -5,
-         L"미렌 / 여관지기",
+        {L"미렌 / 여관지기",
          L"동쪽 주거지는 여행자들이 머무는 곳이에요. 광장 모닥불까지 길이 이어져 있어요."},
-        {-4,
-         7,
-         L"하린 / 약초상",
+        {L"하린 / 약초상",
          L"북쪽 텃밭의 약초를 말리고 있어요. 회복 약초는 중앙 시장에서 거래할 수 있어요."},
-        {4,
-         7,
-         L"벤 / 마구장이",
+        {L"벤 / 마구장이",
          L"사냥터로 떠나기 전에 장비를 확인하세요. 동쪽 길을 따라가면 사냥꾼들을 만날 수 있어요."},
-        {-4,
-         -7,
-         L"오린 / 직조공",
+        {L"오린 / 직조공",
          L"겨울을 견딜 옷을 짜고 있어요. 돌아올 사람의 몫도 남겨 둡니다."},
-        {4,
-         -7,
-         L"레아 / 기록 수습생",
+        {L"레아 / 기록 수습생",
          L"마을의 이야기를 모으고 있어요. 누군가의 하루가 잊히지 않았으면 좋겠어요."}};
     for (int resident = 0; resident < 8; ++resident)
     {
@@ -201,7 +161,7 @@ void World::InitializeScene()
     m_Scene.Spawn<HearthActor>(m_VillageRoot, *this);
     InitializeCapital();
     RenderProfiler::Event(
-        "settlements layout=residential_v2 residents_per_town=" +
+        "settlements layout=branched_streets residents_per_town=" +
         std::to_string(LevelOne::ResidentsPerTown) +
         " edge_to_gate_tiles=" + std::to_string(LevelOne::WalkSpeed * LevelOne::TownTravelSeconds) +
         " walking_seconds=" + std::to_string(LevelOne::TownTravelSeconds) + " running_seconds=" +
@@ -254,8 +214,8 @@ void World::Draw(Renderer& r)
     {
         RenderProfiler::Event("world_seed=" + std::to_string(m_Session.seed));
         RenderProfiler::Event(
-            "village layout=residential_v2 radius=23 area_ratio_from_v1=2.516 houses=30 "
-            "citizens=5 ambient_residents=25 streets=cross_ring facilities=detailed_v2");
+            "village layout=branched_streets houses=30 "
+            "citizens=5 ambient_residents=25 facilities=detailed_v2");
         RenderProfiler::Event(
             "village facilities_parts=" + std::to_string(m_Scene.Count<VillageFacilityActor>()) +
             " garden_beds=" + std::to_string(LevelOne::GardenRows * 2) +

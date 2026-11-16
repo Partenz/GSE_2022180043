@@ -6,7 +6,6 @@
 #include <chrono>
 #include <cmath>
 #include <limits>
-#include <map>
 #include <queue>
 
 namespace
@@ -195,7 +194,7 @@ void NpcLife::SelectDestination(NPCActor& actor, World& world)
             destination = {LevelOne::HuntingX, 0};
             break;
         case NpcJob::Miner:
-            destination = capital ? Position2D{cx + 21, cy - 17} : Position2D{-20, -3};
+            destination = capital ? Position2D{cx + 21, cy - 17} : Position2D{-20, -1};
             break;
         case NpcJob::Scholar:
             destination = capital ? Position2D{cx - 6, cy + 6} : Position2D{-3, 4};
@@ -309,16 +308,26 @@ bool NpcLife::Travel(NPCActor& actor, World& world, float dt)
                 }
             }
         }
+        const int side = extent * 2 + 1;
+        const auto index = [&](Cell cell)
+        {
+            return (cell.second - centerY + extent) * side + cell.first - centerX + extent;
+        };
+        const Cell unvisited{centerX - extent - 1, centerY};
+        std::vector<Cell> previous(side * side, unvisited);
+        // Cache cell-center collision checks for this search. Midpoints still check each edge.
+        std::vector<signed char> walkable(side * side, -1);
         std::queue<Cell> open;
-        std::map<Cell, Cell> previous;
+        size_t visited = 0;
         if (foundStart)
         {
             open.push(start);
-            previous[start] = start;
+            previous[index(start)] = start;
+            ++visited;
         }
         Cell goal = start;
         double best = (std::numeric_limits<double>::max)();
-        while (!open.empty() && previous.size() <= LevelOne::CitizenNavigationCellLimit)
+        while (!open.empty())
         {
             const Cell cell = open.front();
             open.pop();
@@ -336,14 +345,27 @@ bool NpcLife::Travel(NPCActor& actor, World& world, float dt)
             for (const Cell step : {Cell{1, 0}, Cell{-1, 0}, Cell{0, 1}, Cell{0, -1}})
             {
                 const Cell next{cell.first + step.first, cell.second + step.second};
-                if (!inside(next) || previous.count(next) ||
-                    !world.Walkable(next.first, next.second) ||
-                    !world.Walkable((cell.first + next.first) * 0.5,
-                                    (cell.second + next.second) * 0.5))
+                if (!inside(next))
                 {
                     continue;
                 }
-                previous[next] = cell;
+                const int nextIndex = index(next);
+                if (previous[nextIndex] != unvisited)
+                {
+                    continue;
+                }
+                auto& isWalkable = walkable[nextIndex];
+                if (isWalkable < 0)
+                {
+                    isWalkable = world.Walkable(next.first, next.second);
+                }
+                if (!isWalkable || !world.Walkable((cell.first + next.first) * 0.5,
+                                                   (cell.second + next.second) * 0.5))
+                {
+                    continue;
+                }
+                previous[nextIndex] = cell;
+                ++visited;
                 open.push(next);
             }
         }
@@ -356,7 +378,7 @@ bool NpcLife::Travel(NPCActor& actor, World& world, float dt)
                 m_Arrival = destination;
             }
             m_Route.push_back(m_Arrival);
-            for (Cell cell = goal; cell != start; cell = previous.at(cell))
+            for (Cell cell = goal; cell != start; cell = previous[index(cell)])
             {
                 m_Route.push_back(
                     {static_cast<double>(cell.first), static_cast<double>(cell.second)});
@@ -369,7 +391,7 @@ bool NpcLife::Travel(NPCActor& actor, World& world, float dt)
             std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started)
                 .count();
         RenderProfiler::Event(
-            "npc_path key=" + state.key + " visited=" + std::to_string(previous.size()) +
+            "npc_path key=" + state.key + " visited=" + std::to_string(visited) +
             " waypoints=" + std::to_string(m_Route.size()) + " cpu_ms=" + std::to_string(ms));
     }
     while (!m_Route.empty())
