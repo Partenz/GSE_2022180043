@@ -1,6 +1,8 @@
 #pragma once
 #include "WorldActor.h"
 
+class NPCActor;
+
 class Enemy : public WorldActor
 {
 public:
@@ -16,4 +18,9 @@ public:
     bool boss = false;
     bool fast = false;
     int species = 0; // wolf, boar, spine wolf, spider, wyvern, lizard, fire eater
+
+private:
+
+    NPCActor* FindNpcTarget(double searchRadius) const;
+    ActorId m_TargetId = 0;
 };

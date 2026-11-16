@@ -10,6 +10,25 @@ Enemy::Enemy(World& world) : WorldActor(world)
     tickEnabled = true;
 }
 
+NPCActor* Enemy::FindNpcTarget(double searchRadius) const
+{
+    NPCActor* target = nullptr;
+    for (auto* npc : m_World.m_Scene.FindAll<NPCActor>())
+    {
+        if (!npc->IsVisible() || (!npc->life.enabled && !dynamic_cast<CitizenActor*>(npc)))
+        {
+            continue;
+        }
+        const double distance = std::hypot(npc->X() - X(), npc->Y() - Y());
+        if (distance < searchRadius && m_World.ClearShot(X(), Y(), npc->X(), npc->Y()))
+        {
+            target = npc;
+            searchRadius = distance;
+        }
+    }
+    return target;
+}
+
 void Enemy::Update(float dt)
 {
     UpdateVisual(dt);
@@ -18,10 +37,12 @@ void Enemy::Update(float dt)
         return;
     }
     auto& enemy = *this;
-    const bool safe = LevelOne::IsSafe(m_World.m_Player->X(), m_World.m_Player->Y());
+    const auto& player = *m_World.m_Player;
+    const double playerDistance = std::hypot(X() - player.X(), Y() - player.Y());
+    const bool playerSafe = LevelOne::IsSafe(player.X(), player.Y());
+    auto* npc = FindNpcTarget(playerSafe ? 6.0 : (std::min)(6.0, playerDistance));
     if (m_World.m_Level.cleared ||
-        (!boss && (std::hypot(X() - m_World.m_Player->X(), Y() - m_World.m_Player->Y()) > 22.0 ||
-                   !m_World.HasNavigationPath(X(), Y()))))
+        (!boss && (playerDistance > 22.0 || (!npc && !m_World.HasNavigationPath(X(), Y())))))
     {
         Destroy();
         return;
@@ -61,13 +82,35 @@ void Enemy::Update(float dt)
 
     enemy.hitFlash = (std::max)(0.0f, enemy.hitFlash - dt);
     enemy.attackTimer -= dt;
-    const double distance =
-        std::hypot(enemy.X() - m_World.m_Player->X(), enemy.Y() - m_World.m_Player->Y());
-    if (safe || distance > 22.0 || m_World.m_Level.cleared)
+    if (!npc && (playerSafe || playerDistance > 22.0))
     {
+        m_TargetId = 0;
         enemy.windup = 0.0f;
         return;
     }
+
+    const Actor& target = npc ? static_cast<const Actor&>(*npc) : static_cast<const Actor&>(player);
+    const Position2D offset{target.X() - X(), target.Y() - Y()};
+    const double distance = std::hypot(offset.x, offset.y);
+    if (m_TargetId != target.Id())
+    {
+        if (m_TargetId != 0 || npc)
+        {
+            enemy.windup = 0.0f;
+        }
+        m_TargetId = target.Id();
+    }
+    const auto damageTarget = [&](float amount)
+    {
+        if (npc)
+        {
+            npc->TakeDamage(amount);
+        }
+        else
+        {
+            m_World.DamagePlayer(amount);
+        }
+    };
 
     if (enemy.boss && enemy.windup > 0.0f)
     {
@@ -75,10 +118,9 @@ void Enemy::Update(float dt)
         if (enemy.windup <= 0.0f)
         {
             if (distance < 2.6 &&
-                m_World.ClearShot(
-                    enemy.X(), enemy.Y(), m_World.m_Player->X(), m_World.m_Player->Y()))
+                m_World.ClearShot(X(), Y(), target.X(), target.Y()))
             {
-                m_World.DamagePlayer(24.0f);
+                damageTarget(24.0f);
             }
             enemy.attackTimer = enemy.health < enemy.maxHealth * 0.5f ? 2.2f : 3.2f;
         }
@@ -89,7 +131,6 @@ void Enemy::Update(float dt)
     }
     else
     {
-        const Point direction = m_World.FlowDirection(enemy.X(), enemy.Y());
         const float speed = enemy.boss                                                     ? 1.25f
                             : enemy.species == 1 && distance < 5 && enemy.attackTimer <= 0 ? 3.8f
                             : enemy.species == 2                                           ? 2.8f
@@ -97,18 +138,28 @@ void Enemy::Update(float dt)
                                                                                            : 1.45f;
         if (distance > (enemy.boss ? 1.6 : 0.65))
         {
-            const double nx = enemy.X() + direction.x * speed * dt;
-            const double ny = enemy.Y() + direction.y * speed * dt;
-            if (!LevelOne::IsSafe(nx, ny))
+            if (npc)
             {
-                m_World.MoveUnit(enemy, direction.x * speed * dt, direction.y * speed * dt);
+                const double step = (std::min)(static_cast<double>(speed * dt),
+                                               distance - (boss ? 1.6 : 0.65));
+                m_World.MoveUnit(enemy, offset.x / distance * step, offset.y / distance * step);
+            }
+            else
+            {
+                const Point direction = m_World.FlowDirection(X(), Y());
+                const double dx = direction.x * speed * dt;
+                const double dy = direction.y * speed * dt;
+                if (LevelOne::IsSafe(X(), Y()) || !LevelOne::IsSafe(X() + dx, Y() + dy))
+                {
+                    m_World.MoveUnit(enemy, dx, dy);
+                }
             }
         }
-        if (!enemy.boss && distance < 0.85 && enemy.attackTimer <= 0.0f &&
-            m_World.ClearShot(enemy.X(), enemy.Y(), m_World.m_Player->X(), m_World.m_Player->Y()))
+        if (!enemy.boss && std::hypot(X() - target.X(), Y() - target.Y()) < 0.85 &&
+            enemy.attackTimer <= 0.0f && m_World.ClearShot(X(), Y(), target.X(), target.Y()))
         {
-            m_World.DamagePlayer(enemy.species == 6 ? 18.0f : enemy.fast ? 12.0f : 9.0f);
-            if (enemy.species == 3)
+            damageTarget(enemy.species == 6 ? 18.0f : enemy.fast ? 12.0f : 9.0f);
+            if (!npc && enemy.species == 3)
             {
                 m_World.m_Story.slowSeconds = 3;
             }
@@ -116,10 +167,6 @@ void Enemy::Update(float dt)
         }
     }
 
-    if (m_World.m_Player->progress.dead)
-    {
-        return;
-    }
 }
 
 void Enemy::Draw(Renderer& r) const
@@ -129,15 +176,15 @@ void Enemy::Draw(Renderer& r) const
     const Point p = m_World.Project(enemy.X(), enemy.Y());
     const float z = m_World.m_Zoom;
     const float scale = z * (enemy.boss ? 1.75f : 1.0f);
-    const float facing =
-        (m_World.m_Player->X() - enemy.X()) - (m_World.m_Player->Y() - enemy.Y()) < 0 ? -1.0f
-                                                                                      : 1.0f;
+    const auto* target = m_World.m_Scene.Get(m_TargetId);
+    const float facing = target && (target->X() - X()) < (target->Y() - Y()) ? -1.0f : 1.0f;
     const float phase =
         m_World.m_Time * (enemy.fast ? 11.0f : 6.0f) + static_cast<float>(enemy.Id() % 97) * 0.37f;
     const double distance =
         std::hypot(enemy.X() - m_World.m_Player->X(), enemy.Y() - m_World.m_Player->Y());
-    const bool chasing = distance > (enemy.boss ? 1.6 : 0.65) && distance < 22.0 &&
-                         !LevelOne::IsSafe(m_World.m_Player->X(), m_World.m_Player->Y()) &&
+    const bool chasing = target && target->IsVisible() &&
+                         std::hypot(target->X() - X(), target->Y() - Y()) >
+                             (enemy.boss ? 1.6 : 0.65) &&
                          enemy.windup <= 0.0f;
     const float stride = chasing ? std::sin(phase) * 2.0f : 0.0f;
     const float breathing = std::sin(phase * 0.5f) * 0.6f;

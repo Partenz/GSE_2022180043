@@ -24,10 +24,11 @@ public:
 
     bool CanInteract() const override
     {
-        return true;
+        return IsVisible();
     }
 
     void Interact() override;
+    virtual void TakeDamage(float amount);
     void AssignResidence(HouseActor& house, const char* village, int number);
     void AssignCastleResidence(Actor& castle, int recipeIndex);
 
@@ -54,6 +55,10 @@ public:
     std::wstring residenceName;
     std::string appearanceId = "NPC_Common";
     NpcLife life;
+
+private:
+
+    bool m_Essential = false;
 };
 
 class HouseActor : public WorldActor

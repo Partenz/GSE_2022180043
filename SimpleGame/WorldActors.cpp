@@ -54,6 +54,20 @@ void NPCActor::Interact()
     ++m_World.m_Player->progress.life.conversations;
 }
 
+void NPCActor::TakeDamage(float amount)
+{
+    life.state.health = (std::max)(m_Essential ? 1.0f : 0.0f, life.state.health - amount);
+    if (life.state.health == 0.0f)
+    {
+        SetVisible(false);
+        if (m_World.m_Dialog == Id())
+        {
+            m_World.m_Dialog = 0;
+        }
+        m_World.m_SaveRequested = true;
+    }
+}
+
 void NPCActor::AssignResidence(HouseActor& house, const char* village, int number)
 {
     residenceId = house.Id();
@@ -81,6 +95,7 @@ void NPCActor::AssignResidence(HouseActor& house, const char* village, int numbe
 
 void NPCActor::AssignCastleResidence(Actor& castle, int recipeIndex)
 {
+    m_Essential = true;
     residenceId = castle.Id();
     residence = castle.WorldPosition();
     villageId = "valtern";

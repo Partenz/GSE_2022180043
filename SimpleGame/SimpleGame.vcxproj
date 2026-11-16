@@ -274,15 +274,54 @@
   <Target Name="PrepareArtAssets" AfterTargets="Build">
     <Exec Command="powershell.exe -NoProfile -ExecutionPolicy Bypass -File &quot;$(ProjectDir)..\tools\Prepare-ArtAssets.ps1&quot; -ArtRoot &quot;$(ProjectDir)..\Art&quot; -OutputRoot &quot;$(TargetDir)Assets&quot;" />
   </Target>
-  <Target Name="CopyArcadionObj" AfterTargets="Build"
-          Condition="Exists('$(ProjectDir)Models\Arcadion\Arcadion.obj') And Exists('$(ProjectDir)Models\Arcadion\Arcadion.mtl')">
-    <ItemGroup>
-      <ArcadionModel Include="$(ProjectDir)Models\Arcadion\Arcadion.obj;$(ProjectDir)Models\Arcadion\Arcadion.mtl" />
-      <ArcadionModel Include="$(ProjectDir)Models\Arcadion\export_manifest.json"
-                     Condition="Exists('$(ProjectDir)Models\Arcadion\export_manifest.json')" />
+  <PropertyGroup>
+    <ArcadionModelDir>$(ProjectDir)Models\Arcadion</ArcadionModelDir>
+    <ArcadionBlend>$(ProjectDir)..\Art\Arcadion\GameReady\Arcadion_GameReady.blend</ArcadionBlend>
+    <ArcadionExporter>$(ProjectDir)..\tools\export_arcadion_obj.py</ArcadionExporter>
+    <ArcadionExportDir>$(IntDir)Arcadion</ArcadionExportDir>
+  </PropertyGroup>
+  <Target Name="ExportArcadionObj"
+          Condition="!Exists('$(ArcadionModelDir)\Arcadion.obj') Or !Exists('$(ArcadionModelDir)\Arcadion.mtl')"
+          Inputs="$(ArcadionBlend);$(ArcadionExporter)"
+          Outputs="$(ArcadionExportDir)\Arcadion.obj;$(ArcadionExportDir)\Arcadion.mtl;$(ArcadionExportDir)\export_manifest.json">
+    <ItemGroup Condition="'$(BlenderExecutable)' == ''">
+      <InstalledBlender Include="$(ProgramW6432)\Blender Foundation\Blender *\blender.exe" />
     </ItemGroup>
-    <MakeDir Directories="$(TargetDir)Models\Arcadion" />
-    <Copy SourceFiles="@(ArcadionModel)" DestinationFolder="$(TargetDir)Models\Arcadion" SkipUnchangedFiles="true" />
+    <PropertyGroup Condition="'$(BlenderExecutable)' == ''">
+      <InstalledBlenderPaths>@(InstalledBlender->Reverse())</InstalledBlenderPaths>
+      <BlenderExecutable>$([System.Text.RegularExpressions.Regex]::Match('$(InstalledBlenderPaths)', '^[^;]+').Value)</BlenderExecutable>
+    </PropertyGroup>
+    <Exec Condition="'$(BlenderExecutable)' == ''" Command="where.exe blender.exe 2&gt;nul"
+          ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="Low">
+      <Output TaskParameter="ConsoleOutput" ItemName="BlenderOnPath" />
+    </Exec>
+    <PropertyGroup Condition="'$(BlenderExecutable)' == ''">
+      <BlenderPathMatches>@(BlenderOnPath)</BlenderPathMatches>
+      <BlenderExecutable>$([System.Text.RegularExpressions.Regex]::Match('$(BlenderPathMatches)', '^[^;]+').Value)</BlenderExecutable>
+    </PropertyGroup>
+    <Exec WorkingDirectory="$(ProjectDir)"
+          Condition="'$(BlenderExecutable)' != ''"
+          Command="&quot;$(BlenderExecutable)&quot; --background --factory-startup &quot;$(ArcadionBlend)&quot; --python-exit-code 1 --python &quot;$(ArcadionExporter)&quot; -- &quot;$(ArcadionExportDir)&quot;"
+          IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="ArcadionExportExitCode" />
+    </Exec>
+    <Error Condition="'$(BlenderExecutable)' != '' And '$(ArcadionExportExitCode)' != '0'"
+           Text="Arcadion OBJ export failed. Check the Blender output above." />
+    <Message Condition="'$(BlenderExecutable)' == ''" Importance="High"
+             Text="Skipping Arcadion OBJ export because Blender was not found." />
+  </Target>
+  <Target Name="CopyArcadionObj" AfterTargets="Build" DependsOnTargets="ExportArcadionObj">
+    <PropertyGroup>
+      <ArcadionModelDir Condition="!Exists('$(ArcadionModelDir)\Arcadion.obj') Or !Exists('$(ArcadionModelDir)\Arcadion.mtl')">$(ArcadionExportDir)</ArcadionModelDir>
+    </PropertyGroup>
+    <ItemGroup Condition="Exists('$(ArcadionModelDir)\Arcadion.obj') And Exists('$(ArcadionModelDir)\Arcadion.mtl')">
+      <ArcadionModel Include="$(ArcadionModelDir)\Arcadion.obj;$(ArcadionModelDir)\Arcadion.mtl" />
+      <ArcadionModel Include="$(ArcadionModelDir)\export_manifest.json"
+                     Condition="Exists('$(ArcadionModelDir)\export_manifest.json')" />
+    </ItemGroup>
+    <MakeDir Condition="'@(ArcadionModel)' != ''" Directories="$(TargetDir)Models\Arcadion" />
+    <Copy Condition="'@(ArcadionModel)' != ''" SourceFiles="@(ArcadionModel)"
+          DestinationFolder="$(TargetDir)Models\Arcadion" SkipUnchangedFiles="true" />
   </Target>
   <Target Name="CopyMonitoringDashboard" AfterTargets="Build">
     <MakeDir Directories="$(TargetDir)Monitoring" />

@@ -1,0 +1,35 @@
+{
+  "source": "C:\\Users\\user\\Desktop\\TUK Korea\\게임소프트웨어공학\\fix0_NPC\\Art\\Arcadion\\GameReady\\Arcadion_GameReady.blend",
+  "source_sha256": "5362454a3a677a5b20746ef975bcd273a639aa28ec0c33c7f1b543ae967267f8",
+  "triangles": 77955,
+  "vertices": 72274,
+  "normals": 233865,
+  "materials": {
+    "material_0": "Amber iris",
+    "material_1": "Ancient horn / charred ivory",
+    "material_2": "Breath preparation / chest heat",
+    "material_3": "Dragon scale / crimson 0",
+    "material_4": "Dragon scale / crimson 1",
+    "material_5": "Dragon scale / crimson 2",
+    "material_6": "Dragon scale / crimson 3",
+    "material_7": "Faint heat below the scales",
+    "material_8": "Fang and talon / aged bone",
+    "material_9": "Healed scar tissue",
+    "material_10": "Mouth interior",
+    "material_11": "Obsidian crimson / pebbled living skin",
+    "material_12": "Vertical pupil and nostril",
+    "material_13": "Wing membrane / dark oxblood"
+  },
+  "bounds_min": [
+    -27.499309539794922,
+    0.1866578310728073,
+    -24.7283992767334
+  ],
+  "bounds_max": [
+    27.5006160736084,
+    17.617097854614258,
+    13.057726860046387
+  ],
+  "axes": "Y-up, front +Z",
+  "animations": false
+}

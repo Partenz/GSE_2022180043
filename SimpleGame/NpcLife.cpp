@@ -213,7 +213,8 @@ void NpcLife::SelectDestination(NPCActor& actor, World& world)
             std::vector<const NPCActor*> recipients;
             for (const auto* other : world.m_Scene.FindAll<NPCActor>())
             {
-                if (other != &actor && other->residenceId && other->villageId == actor.villageId &&
+                if (other != &actor && other->IsVisible() && other->residenceId &&
+                    other->villageId == actor.villageId &&
                     other->homeNumber)
                 {
                     recipients.push_back(other);
@@ -535,7 +536,7 @@ void NpcLife::Complete(NPCActor& actor, World& world)
             {
                 for (auto* patient : world.m_Scene.FindAll<NPCActor>())
                 {
-                    if (patient != &actor && patient->life.enabled &&
+                    if (patient != &actor && patient->IsVisible() && patient->life.enabled &&
                         patient->villageId == actor.villageId &&
                         std::hypot(patient->X() - actor.X(), patient->Y() - actor.Y()) < 4)
                     {
@@ -569,7 +570,7 @@ void NpcLife::Complete(NPCActor& actor, World& world)
 
 void NpcLife::Update(NPCActor& actor, World& world, float dt)
 {
-    if (!enabled || dt <= 0)
+    if (!enabled || state.health <= 0 || dt <= 0)
     {
         return;
     }
@@ -629,6 +630,7 @@ void NpcLife::Update(NPCActor& actor, World& world, float dt)
 void NpcLife::Restore(NPCActor& actor, const NpcLifeState& saved)
 {
     state = saved;
+    actor.SetVisible(state.health > 0);
     actor.SetWorldPosition(state.x, state.y);
     actor.visualAnimation.Play("Idle");
     m_Route.clear();

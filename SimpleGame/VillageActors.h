@@ -11,6 +11,7 @@ public:
     void Update(float dt) override;
     void Draw(Renderer& renderer) const override;
     void Interact() override;
+    void TakeDamage(float amount) override;
     std::wstring InteractionLabel() const override;
     CitizenState state;
     void RefreshDialogue();

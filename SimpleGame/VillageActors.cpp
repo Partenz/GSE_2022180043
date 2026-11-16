@@ -53,6 +53,12 @@ void CitizenActor::RestoreState(const CitizenState& saved)
     RefreshDialogue();
 }
 
+void CitizenActor::TakeDamage(float amount)
+{
+    state.health = (std::max)(1.0f, state.health - amount);
+    RefreshDialogue();
+}
+
 void CitizenActor::ChangeAction(CitizenAction action)
 {
     if (state.action == static_cast<int>(action))
