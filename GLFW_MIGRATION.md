@@ -40,7 +40,7 @@ Debug와 x86도 같은 솔루션 구성으로 선택한다. `v145` 고정 설정
 | x86 | `Debug/`, `Release/` |
 | GLFW 정적 라이브러리 | `SimpleGame/Dependencies/GLFW/build/<Platform>/<Configuration>/glfw3.lib` |
 
-GLFW/게임 중간 파일은 프로젝트·아키텍처·구성별로 분리했다. GLFW Debug는 /MDd, Release는 /MD이며 창·입력 처리 코드가 Debug에서 과도하게 느려지지 않도록 양쪽 모두 GLFW 소스에 최적화를 적용한다. 게임 자체 Debug/Release 최적화 정책은 유지한다.
+GLFW와 게임의 중간 파일은 프로젝트·아키텍처·구성별로 분리한다. 두 프로젝트 모두 Debug와 Release에서 `/MD`와 `/O2`를 사용한다. Debug는 PDB를 생성하고 `assert()`를 활성화한다. 게임 Debug에는 `/Zo`를 적용해 최적화된 코드의 디버깅 정보를 보강한다. 최적화로 인해 일부 지역 변수와 줄 단위 실행이 원본 소스와 다르게 보일 수 있다.
 
 오래된 FreeGLUT 실행 파일을 그대로 실행하는 대신 변경 후 반드시 다시 빌드해야 한다. FreeGLUT DLL을 새 빌드에 복사할 필요는 없다.
 

@@ -26,18 +26,18 @@
       "config": "Debug",
       "platform": "Win32",
       "toolset": "v145",
-      "runtime": "MultiThreadedDebugDLL",
-      "optimization": "Disabled",
-      "basicRuntimeChecks": "EnableFastChecks"
+      "runtime": "MultiThreadedDLL",
+      "optimization": "MaxSpeed",
+      "basicRuntimeChecks": "Default"
     },
     {
       "kind": "app",
       "config": "Debug",
       "platform": "x64",
       "toolset": "v145",
-      "runtime": "MultiThreadedDebugDLL",
-      "optimization": "Disabled",
-      "basicRuntimeChecks": "EnableFastChecks"
+      "runtime": "MultiThreadedDLL",
+      "optimization": "MaxSpeed",
+      "basicRuntimeChecks": "Default"
     },
     {
       "kind": "app",
@@ -62,7 +62,7 @@
       "config": "Debug",
       "platform": "Win32",
       "toolset": "v145",
-      "runtime": "MultiThreadedDebugDLL",
+      "runtime": "MultiThreadedDLL",
       "optimization": "MaxSpeed",
       "basicRuntimeChecks": "Default"
     },
@@ -71,7 +71,7 @@
       "config": "Debug",
       "platform": "x64",
       "toolset": "v145",
-      "runtime": "MultiThreadedDebugDLL",
+      "runtime": "MultiThreadedDLL",
       "optimization": "MaxSpeed",
       "basicRuntimeChecks": "Default"
     },

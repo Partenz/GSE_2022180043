@@ -137,8 +137,8 @@ namespace
         }
         if (state.events)
         {
-#ifdef _DEBUG
-            state.events << "build=Debug ";
+#ifdef GSE_DEBUG_BUILD
+            state.events << "build=Debug optimization=O2 crt=MD ";
 #else
             state.events << "build=Release ";
 #endif

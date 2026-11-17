@@ -33,7 +33,11 @@ assert(app.includes('ProjectReference Include="Dependencies\\GLFW\\GLFW.vcxproj"
 assert(app.includes('GLFW_INCLUDE_NONE'));
 assert(!library.includes('GLFW_INCLUDE_NONE;'), 'GLFW itself rejects application header-option macros');
 assert(library.includes('_GLFW_WIN32;'));
-assert(library.includes('MultiThreadedDebugDLL') && library.includes('MultiThreadedDLL'));
+for (const project of [app, library])
+{
+    assert(project.includes('<RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>'));
+    assert(!project.includes('MultiThreadedDebugDLL'));
+}
 assert(library.includes('StaticLibrary'));
 assert(!/freeglut/i.test(app));
 assert.equal((app.match(/opengl32\.lib/g) ?? []).length, 4);
@@ -96,11 +100,15 @@ for (const kind of ['app','library']) for (const config of ['Debug','Release']) 
     const sources = evaluation.Items.ClCompile;
     for (const item of sources)
     {
-        assert.equal(item.RuntimeLibrary, config==='Debug'?'MultiThreadedDebugDLL':'MultiThreadedDLL');
+        assert.equal(item.RuntimeLibrary, 'MultiThreadedDLL');
+        assert.equal(item.Optimization, 'MaxSpeed');
+        if (config === 'Debug')
+        {
+            assert.equal(item.BasicRuntimeChecks, 'Default', '/RTC1 conflicts with /O2');
+            assert.equal(item.DebugInformationFormat, 'ProgramDatabase');
+        }
         if (kind==='library')
         {
-            assert.equal(item.Optimization,'MaxSpeed');
-            assert.equal(item.BasicRuntimeChecks,'Default','/RTC1 conflicts with optimized GLFW Debug builds');
             assert(!item.PreprocessorDefinitions.includes('GLFW_INCLUDE_NONE'));
         }
     }
