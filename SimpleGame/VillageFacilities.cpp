@@ -10,7 +10,8 @@ VillageFacilityActor::VillageFacilityActor(
     SetLocalPosition(x, y);
     tickEnabled = false;
     layer = kind == VillageFacilityKind::Garden || kind == VillageFacilityKind::MarketSquare ||
-                    kind == VillageFacilityKind::TowerSquare
+                    kind == VillageFacilityKind::TowerSquare ||
+                    kind == VillageFacilityKind::PrimalAltarCourt
                 ? RenderLayer::GroundEffects
                 : RenderLayer::World;
     occludesPlayer =
@@ -27,10 +28,62 @@ VillageFacilityActor::VillageFacilityActor(
         SetCollisionBox(1.15, 1.15);
         depthOffset = 1.15;
     }
+    switch (kind)
+    {
+    case VillageFacilityKind::PrimalAltar:
+        drawHalfSize = {4.85, 2.15};
+        break;
+    case VillageFacilityKind::PrimalAltarCourt:
+        drawHalfSize = {7.0, 7.5};
+        break;
+    case VillageFacilityKind::PrimalAltarRecord:
+        drawHalfSize = {0.52, 0.72};
+        break;
+    case VillageFacilityKind::PrimalAltarGatePillar:
+        drawHalfSize = {0.78, 0.78};
+        break;
+    default:
+        return;
+    }
+    if (kind != VillageFacilityKind::PrimalAltarCourt)
+    {
+        occludesPlayer = true;
+        SetCollisionBox(drawHalfSize.x, drawHalfSize.y);
+        depthOffset = drawHalfSize.x + drawHalfSize.y;
+    }
 }
 
 void VillageFacilityActor::Draw(Renderer& r) const
 {
+    const char* shrineAsset = nullptr;
+    switch (m_Kind)
+    {
+    case VillageFacilityKind::PrimalAltar:
+        shrineAsset = "file:LowPolyWorld/Environment/PrimalAltar/Sanctum";
+        break;
+    case VillageFacilityKind::PrimalAltarCourt:
+        shrineAsset = "file:LowPolyWorld/Environment/PrimalAltar/Court";
+        break;
+    case VillageFacilityKind::PrimalAltarRecord:
+        shrineAsset = "file:LowPolyWorld/Environment/PrimalAltar/RecordStele";
+        break;
+    case VillageFacilityKind::PrimalAltarGatePillar:
+        shrineAsset = "file:LowPolyWorld/Environment/PrimalAltar/GatePillar";
+        break;
+    default:
+        break;
+    }
+    if (shrineAsset)
+    {
+        ArtDrawRequest model;
+        model.asset = shrineAsset;
+        model.origin = m_World.Project(X(), Y());
+        model.zoom = m_World.m_Zoom;
+        model.yaw = m_QuarterTurns * 1.57079633f;
+        model.fadeOccluder = occludesPlayer;
+        r.DrawArtAsset(model);
+        return;
+    }
     if (m_Kind == VillageFacilityKind::MarketStall)
     {
         if (m_World.DrawEnvironment(r,

@@ -16,7 +16,7 @@ void World::InitializeScene()
     m_LootRoot = m_Scene.Spawn<Actor>(m_Scene.Root()).Id();
     m_LegacyRoot = m_Scene.Spawn<Actor>(m_Scene.Root()).Id();
     m_Player = &m_Scene.Spawn<PlayerActor>(m_Scene.Root(), *this);
-    for (int marker = 0; marker < 8; ++marker)
+    for (int marker = 0; marker <= StoryActor::Lumea; ++marker)
     {
         m_Scene.Spawn<StoryActor>(m_VillageRoot, *this, marker);
     }
@@ -39,6 +39,34 @@ void World::InitializeScene()
         m_VillageRoot, *this, VillageFacilityKind::TowerSquare, -8, 2);
     m_Scene.Spawn<VillageFacilityActor>(
         m_VillageRoot, *this, VillageFacilityKind::BellTower, -8, 2);
+    m_Scene.Spawn<VillageFacilityActor>(m_Scene.Root(),
+                                        *this,
+                                        VillageFacilityKind::PrimalAltar,
+                                        LevelOne::PrimalAltarX,
+                                        LevelOne::PrimalAltarY);
+    m_Scene.Spawn<VillageFacilityActor>(m_Scene.Root(),
+                                        *this,
+                                        VillageFacilityKind::PrimalAltarCourt,
+                                        LevelOne::PrimalAltarX,
+                                        LevelOne::PrimalAltarCourtY);
+    for (const auto record : LevelOne::PrimalAltarRecords)
+    {
+        m_Scene.Spawn<VillageFacilityActor>(m_Scene.Root(),
+                                            *this,
+                                            VillageFacilityKind::PrimalAltarRecord,
+                                            LevelOne::PrimalAltarX + record.x,
+                                            LevelOne::PrimalAltarCourtY + record.y,
+                                            0,
+                                            record.x < 0 ? 3 : 1);
+    }
+    for (double side : {-1.0, 1.0})
+    {
+        m_Scene.Spawn<VillageFacilityActor>(m_Scene.Root(),
+                                            *this,
+                                            VillageFacilityKind::PrimalAltarGatePillar,
+                                            LevelOne::PrimalAltarX + side * 2.35,
+                                            LevelOne::PrimalAltarEntranceY - 1.25);
+    }
     // Face each stall into the square; opposing sides use opposite rotations.
     for (int side : {-1, 1})
     {

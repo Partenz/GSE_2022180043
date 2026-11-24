@@ -121,9 +121,13 @@ double World::RoadDistance(double x, double y) const
         }
         distance = std::sqrt(distanceSquared);
     }
-    if (y >= LevelOne::ForestBoundaryY - 4 && y <= LevelOne::GardenY + 4)
+    if (y >= LevelOne::ForestSanctuaryY && y <= LevelOne::GardenY + 4)
     {
-        distance = (std::min)(distance, std::abs(x));
+        distance = (std::min)(distance, std::abs(x - LevelOne::ForestBoundaryX));
+    }
+    if (x >= LevelOne::ForestBoundaryX && x <= LevelOne::PrimalAltarX)
+    {
+        distance = (std::min)(distance, std::abs(y - LevelOne::PrimalAltarEntranceY));
     }
     return distance;
 }
@@ -142,13 +146,14 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
                    static_cast<double>(y) - LevelOne::ForestBoundaryY) < 4.0 ||
         std::hypot(static_cast<double>(x) - LevelOne::GardenX,
                    static_cast<double>(y) - LevelOne::GardenY) < LevelOne::GardenClearRadius;
+    const bool forestClearing = LevelOne::InForestQuestClearing(x, y);
     Tile tile = {
         Ground::Grass, Prop::None, static_cast<float>(0.93 + Noise(x * 0.055, y * 0.055) * 0.12)};
     if (roadDistance < roadWidth || distance < 2.8)
     {
         tile.ground = Ground::Path;
     }
-    else if (arena || workplace || LevelOne::InCapital(x, y, 2.0))
+    else if (arena || workplace || forestClearing || LevelOne::InCapital(x, y, 2.0))
     {
         // Keep an open arena connected to the main road, independent of the seed.
         return tile;
@@ -233,7 +238,7 @@ Tile World::Generate(Coord x, Coord y) const
     }
     else
     {
-        if (LevelOne::InErdin(x, y, 1.0) ||
+        if (LevelOne::InErdin(x, y, 1.0) || LevelOne::InForestQuestClearing(x, y) ||
             std::hypot(static_cast<double>(x) - LevelOne::BossX, static_cast<double>(y)) < 6.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::HuntingX, static_cast<double>(y)) < 3.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::ForestBoundaryX,

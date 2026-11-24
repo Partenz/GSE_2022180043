@@ -117,6 +117,7 @@ class StoryActor : public WorldActor
 {
 public:
 
+    static constexpr int Lumea = 8;
     StoryActor(World& world, int marker);
     void Draw(Renderer& r) const override;
     bool CanInteract() const override;

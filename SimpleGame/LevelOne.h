@@ -33,6 +33,15 @@ struct LevelOne
     static constexpr double GardenClearRadius = 4.5 * FacilityScale;
     static constexpr double ForestBoundaryX = 0.0;
     static constexpr double ForestBoundaryY = -32.0;
+    static constexpr double ForestTracksY = -45.0;
+    static constexpr double ForestEncounterY = -56.0;
+    static constexpr double SilverwoodY = -66.0;
+    static constexpr double SilverSpringY = -76.0;
+    static constexpr double ForestSanctuaryY = -86.0;
+    static constexpr double PrimalAltarX = 12.0;
+    static constexpr double PrimalAltarCourtY = ForestSanctuaryY;
+    static constexpr double PrimalAltarY = PrimalAltarCourtY - 5.25;
+    static constexpr double PrimalAltarEntranceY = PrimalAltarCourtY + 8.0;
     static constexpr double HuntingX = 30.0;
     static constexpr double CapitalWallExtent = 25.0;
     // Twenty seconds of normal walking from Erdin's edge to Valtern's west gate.
@@ -50,6 +59,10 @@ struct LevelOne
         double x;
         double y;
     };
+
+    // Relative to the court center, in evidence ID order.
+    static constexpr MapPoint PrimalAltarRecords[] = {
+        {-5.1, -2.8}, {5.1, -2.8}, {-5.1, 2.8}, {5.1, 2.8}};
 
     static constexpr MapPoint ErdinBoundary[] = {
         {-29, -7}, {-25, -16}, {-20, -24}, {-8, -27}, {7, -25}, {21, -24},
@@ -102,6 +115,28 @@ struct LevelOne
     {
         return x >= ErdinEastExitX && x <= CapitalX - CapitalWallExtent &&
                std::abs(y - CapitalY) < 12.0;
+    }
+
+    static bool InForestQuestClearing(double x, double y)
+    {
+        if (std::abs(x - PrimalAltarX) <= 8.0 && std::abs(y - PrimalAltarCourtY) <= 8.5)
+        {
+            return true;
+        }
+        if (std::abs(x - ForestBoundaryX) >= 4.5)
+        {
+            return false;
+        }
+        constexpr double clearingCenters[] = {
+            ForestTracksY, ForestEncounterY, SilverwoodY, SilverSpringY, ForestSanctuaryY};
+        for (double centerY : clearingCenters)
+        {
+            if (std::hypot(x - ForestBoundaryX, y - centerY) < 4.5)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 
     static bool IsSafe(double x, double y, double margin = 0.0)

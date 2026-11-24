@@ -86,6 +86,15 @@ void World::SyncStoryActors()
                       m_Story.quest >= 16;
             pos = m_Story.quest <= 3 ? Position2D{0, 0} : Position2D{LevelOne::BossX, 0};
         }
+        else if (actor->marker == StoryActor::Lumea)
+        {
+            visible = m_Story.quest == 14 || m_Story.quest == 35;
+            if (visible)
+            {
+                const auto& objective = occupiedMarkers.front();
+                pos = {objective.x + 2.5, objective.y - 0.5};
+            }
+        }
         else if (actor->marker > 0)
         {
             const int bit = actor->marker - 1;
@@ -102,6 +111,11 @@ void World::SyncStoryActors()
             else if (m_Story.quest == 6)
             {
                 pos = {LevelOne::InvitationWaypointX, LevelOne::CapitalY};
+            }
+            else if (m_Story.quest == 15 && bit < RequiredEvidence(15))
+            {
+                const auto& record = LevelOne::PrimalAltarRecords[bit];
+                pos = {q.x + record.x - std::copysign(1.5, record.x), q.y + record.y};
             }
             else
             {

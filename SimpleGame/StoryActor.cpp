@@ -13,7 +13,7 @@ StoryActor::StoryActor(World& world, int index) : WorldActor(world), marker(inde
 
 bool StoryActor::CanInteract() const
 {
-    if (!IsVisible() || marker == 7 || m_World.m_Story.failed)
+    if (!IsVisible() || marker == 7 || marker == Lumea || m_World.m_Story.failed)
     {
         return false;
     }
@@ -50,6 +50,14 @@ std::wstring StoryActor::InteractionLabel() const
     {
         return L"E · 루메아";
     }
+    if (quest == 15 && marker > 0 && marker <= 4)
+    {
+        return L"E · 고대 석비 조사";
+    }
+    if (quest == 35)
+    {
+        return L"E · 루메아의 이별";
+    }
     if (quest == 30)
     {
         return L"E · 발리스타 사격";
@@ -66,6 +74,22 @@ void StoryActor::Draw(Renderer& r) const
     const Point p = m_World.Project(X(), Y());
     const float z = m_World.m_Zoom;
     const int quest = m_World.m_Story.quest;
+    if (marker == Lumea)
+    {
+        ArtDrawRequest model;
+        model.asset = "CrystalStag";
+        model.origin = p;
+        model.zoom = z;
+        model.scale = 1.15f;
+        model.yaw =
+            quest == 35
+                ? static_cast<float>(std::atan2(LevelOne::BossX - X(), Y() - LevelOne::BossY))
+                : 2.1f;
+        model.instance = Id();
+        model.animation.time = m_World.m_Time;
+        r.DrawArtAsset(model);
+        return;
+    }
     if (marker == 7)
     {
         const bool remains = quest >= 38;
@@ -126,18 +150,6 @@ void StoryActor::Draw(Renderer& r) const
         {
             m_World.DrawPerson(r, X() + 0.6, Y(), {0.58f, 0.24f, 0.26f}, false);
         }
-    }
-    if (marker == 0 && (quest == 14 || quest == 35))
-    {
-        r.Ellipse({p.x + 28 * z, p.y - 13 * z}, 16 * z, 8 * z, {0.91f, 0.94f, 0.91f});
-        r.Line({p.x + 36 * z, p.y - 14 * z},
-               {p.x + 45 * z, p.y - 36 * z},
-               4 * z,
-               {0.91f, 0.94f, 0.91f});
-        r.Line({p.x + 45 * z, p.y - 36 * z},
-               {p.x + 39 * z, p.y - 49 * z},
-               2 * z,
-               {0.7f, 0.92f, 1, 1, 2});
     }
     if (std::hypot(X() - m_World.m_Player->X(), Y() - m_World.m_Player->Y()) < 6)
     {

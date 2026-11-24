@@ -52,7 +52,11 @@ enum class VillageFacilityKind
     MarketSquare,
     MarketStall,
     BellTower,
-    TowerSquare
+    TowerSquare,
+    PrimalAltar,
+    PrimalAltarCourt,
+    PrimalAltarRecord,
+    PrimalAltarGatePillar
 };
 
 // Independent pieces retain scene depth sorting and cached primitive batching.
