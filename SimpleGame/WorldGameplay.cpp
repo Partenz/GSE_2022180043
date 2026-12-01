@@ -388,14 +388,16 @@ void World::PrepareCombat(float dt)
     SpawnEnemies(dt);
     if (m_Story.quest >= 31 && m_Story.quest <= 32 && m_Player->progress.shootTimer <= 0)
     {
-        const double distance = std::hypot(m_Player->X() - LevelOne::BossX, m_Player->Y());
+        const double dx = LevelOne::ArcadionX - m_Player->X();
+        const double dy = LevelOne::ArcadionY - m_Player->Y();
+        const double distance = std::hypot(dx, dy);
         if (distance > 0.01 && distance <= m_Player->progress.AttackRange() &&
-            ClearShot(m_Player->X(), m_Player->Y(), LevelOne::BossX, 0))
+            ClearShot(m_Player->X(), m_Player->Y(), LevelOne::ArcadionX, LevelOne::ArcadionY))
         {
             auto& shot = m_Scene.Spawn<Projectile>(m_ProjectileRoot, *this);
             shot.SetWorldPosition(m_Player->X(), m_Player->Y());
-            shot.dx = (LevelOne::BossX - m_Player->X()) / distance;
-            shot.dy = -m_Player->Y() / distance;
+            shot.dx = dx / distance;
+            shot.dy = dy / distance;
             shot.damage = m_Player->progress.Damage();
             shot.remaining = m_Player->progress.AttackRange();
             m_Player->progress.shootTimer = m_Player->progress.Cooldown();

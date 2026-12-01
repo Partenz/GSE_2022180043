@@ -84,7 +84,8 @@ void World::SyncStoryActors()
         {
             visible = m_Story.quest == 1 || m_Story.quest == 2 || m_Story.quest == 3 ||
                       m_Story.quest >= 16;
-            pos = m_Story.quest <= 3 ? Position2D{0, 0} : Position2D{LevelOne::BossX, 0};
+            pos = m_Story.quest <= 3 ? Position2D{0, 0}
+                                     : Position2D{LevelOne::ArcadionX, LevelOne::ArcadionY};
         }
         else if (actor->marker == StoryActor::Lumea)
         {
@@ -259,6 +260,8 @@ void World::AdvanceStory()
     m_Story.elapsed = 0;
     m_Story.combatKills = 0;
     m_Story.attackClock = 0;
+    m_Story.dangerX = LevelOne::ArcadionX;
+    m_Story.dangerY = LevelOne::ArcadionY;
     m_Story.ballistaCooldown = 0;
     m_Story.dragonHealth = 100;
     m_Story.informed = false;
@@ -533,7 +536,8 @@ void World::StoryCommand(int choice)
 
 bool World::HitStoryDragon(double x, double y, float damage)
 {
-    if (m_Story.quest < 30 || m_Story.quest > 32 || std::hypot(x - LevelOne::BossX, y) > 1.4)
+    if (m_Story.quest < 30 || m_Story.quest > 32 ||
+        std::hypot(x - LevelOne::ArcadionX, y - LevelOne::ArcadionY) > 1.4)
     {
         return false;
     }
@@ -552,6 +556,14 @@ void World::UpdateStory(float dt)
     m_Story.slowSeconds = (std::max)(0.0f, m_Story.slowSeconds - dt);
     if (m_Player->progress.dead || m_Story.failed || m_Story.quest == 39 || m_Dialog != 0 ||
         !m_ObjectMessage.empty())
+    {
+        return;
+    }
+    const bool arcadionBattle = m_Story.quest >= 30 && m_Story.quest <= 32;
+    const double arcadionDistance =
+        std::hypot(m_Player->X() - LevelOne::ArcadionX, m_Player->Y() - LevelOne::ArcadionY);
+    // Players continuing from the previous arena must be able to reach the forest.
+    if (arcadionBattle && arcadionDistance > LevelOne::ArcadionBattleRadius)
     {
         return;
     }
@@ -581,7 +593,7 @@ void World::UpdateStory(float dt)
         m_Story.armySurvivalRate =
             (std::max)(0.0f, m_Story.armySurvivalRate - dt * (m_Story.safeRoute ? 0.06f : 0.18f));
     }
-    if (m_Story.quest < 30 || m_Story.quest > 32)
+    if (!arcadionBattle)
     {
         return;
     }
@@ -589,18 +601,15 @@ void World::UpdateStory(float dt)
     if (m_Story.attackClock >= 6)
     {
         m_Story.attackClock = 0;
-        m_Story.attackPattern = std::hypot(m_Player->X() - LevelOne::BossX, m_Player->Y()) < 3 ? 1
-                                : m_Story.quest == 30                                          ? 2
-                                                                                               : 0;
+        m_Story.attackPattern = arcadionDistance < 3 ? 1 : (m_Story.quest == 30 ? 2 : 0);
         m_Story.dangerX = m_Player->X();
         m_Story.dangerY = m_Player->Y();
     }
     if (m_Story.attackClock >= 4.5f && m_Story.attackClock - dt < 4.5f)
     {
-        if (m_Story.attackPattern == 1
-                ? std::hypot(m_Player->X() - LevelOne::BossX, m_Player->Y()) < 3.4
-                : std::hypot(m_Player->X() - m_Story.dangerX, m_Player->Y() - m_Story.dangerY) <
-                      2.4)
+        if (m_Story.attackPattern == 1 ? arcadionDistance < 3.4
+                                       : std::hypot(m_Player->X() - m_Story.dangerX,
+                                                    m_Player->Y() - m_Story.dangerY) < 2.4)
         {
             DamagePlayer(m_Story.support == 3 ? 12.0f : 24.0f);
         }
@@ -608,8 +617,7 @@ void World::UpdateStory(float dt)
                              (m_Story.restoration == 1 ? 0.9f : 1.0f);
         m_Story.armySurvivalRate = (std::max)(0.0f, m_Story.armySurvivalRate - losses);
     }
-    if (m_Story.quest == 32 && std::hypot(m_Player->X() - LevelOne::BossX, m_Player->Y()) >
-                                   (std::max)(2.2f, 6.0f - m_Story.elapsed * 0.025f))
+    if (m_Story.quest == 32 && arcadionDistance > (std::max)(2.2f, 6.0f - m_Story.elapsed * 0.025f))
     {
         DamagePlayer(8);
     }

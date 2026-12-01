@@ -42,6 +42,10 @@ struct LevelOne
     static constexpr double PrimalAltarCourtY = ForestSanctuaryY;
     static constexpr double PrimalAltarY = PrimalAltarCourtY - 5.25;
     static constexpr double PrimalAltarEntranceY = PrimalAltarCourtY + 8.0;
+    static constexpr double ArcadionX = 28.0;
+    static constexpr double ArcadionY = -111.0;
+    static constexpr double ArcadionClearingRadius = 9.0;
+    static constexpr double ArcadionBattleRadius = 12.0;
     static constexpr double HuntingX = 30.0;
     static constexpr double CapitalWallExtent = 25.0;
     // Twenty seconds of normal walking from Erdin's edge to Valtern's west gate.
@@ -59,6 +63,12 @@ struct LevelOne
         double x;
         double y;
     };
+
+    static constexpr MapPoint ArcadionTrail[] = {
+        {PrimalAltarX, PrimalAltarEntranceY},
+        {22.0, PrimalAltarEntranceY},
+        {22.0, -100.0},
+        {ArcadionX, ArcadionY}};
 
     // Relative to the court center, in evidence ID order.
     static constexpr MapPoint PrimalAltarRecords[] = {
@@ -119,6 +129,10 @@ struct LevelOne
 
     static bool InForestQuestClearing(double x, double y)
     {
+        if (std::hypot(x - ArcadionX, y - ArcadionY) < ArcadionClearingRadius)
+        {
+            return true;
+        }
         if (std::abs(x - PrimalAltarX) <= 8.0 && std::abs(y - PrimalAltarCourtY) <= 8.5)
         {
             return true;

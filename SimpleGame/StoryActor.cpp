@@ -81,10 +81,9 @@ void StoryActor::Draw(Renderer& r) const
         model.origin = p;
         model.zoom = z;
         model.scale = 1.15f;
-        model.yaw =
-            quest == 35
-                ? static_cast<float>(std::atan2(LevelOne::BossX - X(), Y() - LevelOne::BossY))
-                : 2.1f;
+        model.yaw = quest == 35 ? static_cast<float>(std::atan2(LevelOne::ArcadionX - X(),
+                                                                Y() - LevelOne::ArcadionY))
+                                : 2.1f;
         model.instance = Id();
         model.animation.time = m_World.m_Time;
         r.DrawArtAsset(model);
@@ -110,25 +109,21 @@ void StoryActor::Draw(Renderer& r) const
             if (m_World.m_Story.attackClock < 4.5f)
             {
                 m_World.Diamond(r,
-                                m_World.m_Story.attackPattern == 1 ? LevelOne::BossX
-                                                                   : m_World.m_Story.dangerX,
-                                m_World.m_Story.attackPattern == 1 ? 0 : m_World.m_Story.dangerY,
+                                m_World.m_Story.attackPattern == 1 ? X() : m_World.m_Story.dangerX,
+                                m_World.m_Story.attackPattern == 1 ? Y() : m_World.m_Story.dangerY,
                                 m_World.m_Story.attackPattern == 1 ? 3.4f : 2.4f,
                                 {1, 0.15f, 0.05f, 0.35f});
             }
             const float safe = (std::max)(2.2f, 6.0f - m_World.m_Story.elapsed * 0.025f);
             if (quest == 32)
             {
-                m_World.Diamond(r, LevelOne::BossX, 0, safe, {0.9f, 0.55f, 0.1f, 0.12f});
+                m_World.Diamond(r, X(), Y(), safe, {0.9f, 0.55f, 0.1f, 0.12f});
             }
             // Representative formation, not 300 full-AI soldiers.
             for (int i = 0; i < 8; ++i)
             {
-                m_World.DrawPerson(r,
-                                   LevelOne::BossX - 4 + (i % 4),
-                                   3 + (i / 4) * 0.6,
-                                   {0.35f, 0.39f, 0.45f},
-                                   false);
+                m_World.DrawPerson(
+                    r, X() - 4 + (i % 4), Y() + 3 + (i / 4) * 0.6, {0.35f, 0.39f, 0.45f}, false);
             }
         }
         return;

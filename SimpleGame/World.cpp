@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
+#include <iterator>
 #include <sstream>
 #include <vector>
 
@@ -128,6 +129,19 @@ double World::RoadDistance(double x, double y) const
     if (x >= LevelOne::ForestBoundaryX && x <= LevelOne::PrimalAltarX)
     {
         distance = (std::min)(distance, std::abs(y - LevelOne::PrimalAltarEntranceY));
+    }
+    if (x >= LevelOne::PrimalAltarX - 3 && x <= LevelOne::ArcadionX + 3 &&
+        y >= LevelOne::ArcadionY - 3 && y <= LevelOne::PrimalAltarEntranceY + 3)
+    {
+        const auto& trail = LevelOne::ArcadionTrail;
+        double nearestSquared = distance * distance;
+        for (size_t segment = 1; segment < std::size(trail); ++segment)
+        {
+            nearestSquared = (std::min)(
+                nearestSquared,
+                LevelOne::SegmentDistanceSquared(x, y, trail[segment - 1], trail[segment]));
+        }
+        distance = std::sqrt(nearestSquared);
     }
     return distance;
 }

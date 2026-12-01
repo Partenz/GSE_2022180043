@@ -31,8 +31,8 @@ struct StoryState
     float slowSeconds = 0;
     int weakSpotHits = 0;
     int attackPattern = 0;
-    double dangerX = LevelOne::BossX;
-    double dangerY = 0;
+    double dangerX = LevelOne::ArcadionX;
+    double dangerY = LevelOne::ArcadionY;
     std::uint64_t evidence = 0;
     bool failed = false;
     bool lumeaTreated = false;
