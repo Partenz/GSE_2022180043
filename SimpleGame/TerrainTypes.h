@@ -5,7 +5,11 @@ enum class Ground
     Grass,
     Path,
     Water,
-    Flowers
+    Flowers,
+    VolcanicTrail,
+    VolcanicAsh,
+    VolcanicBasalt,
+    VolcanicRim
 };
 enum class Prop
 {
@@ -16,7 +20,10 @@ enum class Prop
     Chest,
     Herb,
     Lore,
-    Shrine
+    Shrine,
+    CharredTree,
+    VolcanicRock,
+    VolcanicRidge
 };
 
 struct Tile

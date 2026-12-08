@@ -73,7 +73,8 @@ bool World::QuestNavigationTarget(Position2D& target, std::wstring& label)
             }
         }
     }
-    else if (quest.task == StoryTask::Combat && m_Story.combatKills < (m_Story.quest == 28 ? 3 : 2))
+    else if (quest.task == StoryTask::Combat &&
+             m_Story.combatKills < RequiredCombatKills(m_Story.quest))
     {
         label = L"전투 목표 · 적 처치";
         if (m_Story.quest == 6)
@@ -83,9 +84,7 @@ bool World::QuestNavigationTarget(Position2D& target, std::wstring& label)
         }
         for (const auto* enemy : m_Scene.FindAll<Enemy>())
         {
-            if (enemy->health > 0 &&
-                (m_Story.quest == 6 ? LevelOne::OnInvitationRoute(enemy->X(), enemy->Y())
-                                    : std::hypot(enemy->X() - quest.x, enemy->Y() - quest.y) < 12))
+            if (enemy->health > 0 && InStoryHuntingArea(m_Story.quest, enemy->X(), enemy->Y()))
             {
                 select(*enemy);
             }

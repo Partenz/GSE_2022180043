@@ -31,8 +31,8 @@ struct StoryState
     float slowSeconds = 0;
     int weakSpotHits = 0;
     int attackPattern = 0;
-    double dangerX = LevelOne::ArcadionX;
-    double dangerY = LevelOne::ArcadionY;
+    double dangerX = LevelOne::FirstfireCraterX;
+    double dangerY = LevelOne::FirstfireCraterY;
     std::uint64_t evidence = 0;
     bool failed = false;
     bool lumeaTreated = false;
@@ -111,6 +111,8 @@ struct StoryQuest
 };
 
 const StoryQuest& MainQuest(int index);
+bool InStoryHuntingArea(int index, double x, double y);
+int RequiredCombatKills(int index);
 int StoryBits(int mask);
 
 class StoryActor : public WorldActor
@@ -118,6 +120,8 @@ class StoryActor : public WorldActor
 public:
 
     static constexpr int Lumea = 8;
+    static constexpr int FirstExpeditionMember = 9;
+    static constexpr int ExpeditionSize = 8;
     StoryActor(World& world, int marker);
     void Draw(Renderer& r) const override;
     bool CanInteract() const override;

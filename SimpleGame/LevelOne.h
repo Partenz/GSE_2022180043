@@ -42,10 +42,18 @@ struct LevelOne
     static constexpr double PrimalAltarCourtY = ForestSanctuaryY;
     static constexpr double PrimalAltarY = PrimalAltarCourtY - 5.25;
     static constexpr double PrimalAltarEntranceY = PrimalAltarCourtY + 8.0;
-    static constexpr double ArcadionX = 28.0;
-    static constexpr double ArcadionY = -111.0;
-    static constexpr double ArcadionClearingRadius = 9.0;
+    static constexpr double DragonNestX = 28.0;
+    static constexpr double DragonNestY = -111.0;
+    static constexpr double DragonNestRadius = 9.0;
+    static constexpr double DragonSpineX = 45.0;
+    static constexpr double DragonSpineY = -119.0;
+    static constexpr double FirstfireCraterX = 53.0;
+    static constexpr double FirstfireCraterY = -146.0;
+    static constexpr double FirstfireCraterRadius = 23.0;
+    static constexpr double CraterEntranceX = 46.0;
+    static constexpr double CraterEntranceY = -127.0;
     static constexpr double ArcadionBattleRadius = 12.0;
+    static constexpr double BallistaX = FirstfireCraterX - 3.0;
     static constexpr double HuntingX = 30.0;
     static constexpr double CapitalWallExtent = 25.0;
     // Twenty seconds of normal walking from Erdin's edge to Valtern's west gate.
@@ -68,7 +76,11 @@ struct LevelOne
         {PrimalAltarX, PrimalAltarEntranceY},
         {22.0, PrimalAltarEntranceY},
         {22.0, -100.0},
-        {ArcadionX, ArcadionY}};
+        {DragonNestX, DragonNestY},
+        {DragonSpineX, DragonSpineY},
+        {CraterEntranceX, CraterEntranceY},
+        {FirstfireCraterX, FirstfireCraterY},
+    };
 
     // Relative to the court center, in evidence ID order.
     static constexpr MapPoint PrimalAltarRecords[] = {
@@ -129,7 +141,8 @@ struct LevelOne
 
     static bool InForestQuestClearing(double x, double y)
     {
-        if (std::hypot(x - ArcadionX, y - ArcadionY) < ArcadionClearingRadius)
+        if (std::hypot(x - DragonNestX, y - DragonNestY) < DragonNestRadius ||
+            std::hypot(x - DragonSpineX, y - DragonSpineY) < 7.0)
         {
             return true;
         }
@@ -153,6 +166,13 @@ struct LevelOne
         return false;
     }
 
+    static bool InFirstfireCrater(double x, double y)
+    {
+        const double dx = x - FirstfireCraterX;
+        const double dy = y - FirstfireCraterY;
+        return dx * dx + dy * dy < FirstfireCraterRadius * FirstfireCraterRadius;
+    }
+
     static bool IsSafe(double x, double y, double margin = 0.0)
     {
         return InErdin(x, y, margin) ||
@@ -162,7 +182,6 @@ struct LevelOne
 
     static constexpr double BossX = 32.0;
     static constexpr double BossY = 0.0;
-    static constexpr int BossKills = 12;
     float spawnTimer = 1.0f;
     bool bossSpawned = false;
     bool cleared = false;

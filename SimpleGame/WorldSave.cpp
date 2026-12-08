@@ -250,12 +250,24 @@ try
     m_Player->SetVisible(!data.player.dead);
     m_Player->SetInput(0, 0, false);
     m_Level = data.level;
-    // Existing saves may stand inside a newly built house. Preserve progress and
-    // relocate only blocked living actors to the unchanged central square.
+    // The roaming guardian is no longer spawned. Keep older save files readable.
+    if (!m_Level.cleared)
+    {
+        m_Level.bossSpawned = false;
+    }
+    // Existing saves can land inside a newly placed structure or outcrop.
     if (!data.player.dead && !Walkable(m_Player->X(), m_Player->Y()))
     {
-        m_Player->SetWorldPosition(0, 2.5);
-        RenderProfiler::Event("village load_relocation=player reason=blocked_layout");
+        if (LevelOne::InFirstfireCrater(m_Player->X(), m_Player->Y()))
+        {
+            m_Player->SetWorldPosition(LevelOne::CraterEntranceX, LevelOne::CraterEntranceY);
+            RenderProfiler::Event("crater load_relocation=player reason=blocked_layout");
+        }
+        else
+        {
+            m_Player->SetWorldPosition(0, 2.5);
+            RenderProfiler::Event("village load_relocation=player reason=blocked_layout");
+        }
     }
     m_CameraX = data.cameraX;
     m_CameraY = data.cameraY;
@@ -269,6 +281,12 @@ try
     m_Records = data.records;
     m_Shrines = data.shrines;
     m_Story = data.story;
+    if (m_Story.quest >= 30 && m_Story.quest <= 32 &&
+        !LevelOne::InFirstfireCrater(m_Story.dangerX, m_Story.dangerY))
+    {
+        m_Story.dangerX = LevelOne::FirstfireCraterX;
+        m_Story.dangerY = LevelOne::FirstfireCraterY;
+    }
     m_StorySyncedQuest = -1;
     m_StorySyncedMask = -1;
     m_StoryRetryAfter = {};
@@ -326,8 +344,19 @@ try
                                                         : "village save_restored=1");
     m_UsedObjects.clear();
     m_UsedObjects.insert(data.usedObjects.begin(), data.usedObjects.end());
+    int remainingEnemies = RequiredCombatKills(m_Story.quest) - m_Story.combatKills;
+    const bool restoreHunt =
+        !m_Story.failed && InStoryHuntingArea(m_Story.quest, m_Player->X(), m_Player->Y());
     for (const auto& e : data.enemies)
     {
+        if (!restoreHunt || remainingEnemies <= 0)
+        {
+            break;
+        }
+        if (e.boss || !InStoryHuntingArea(m_Story.quest, e.x, e.y) || !Walkable(e.x, e.y))
+        {
+            continue;
+        }
         auto& actor = m_Scene.Spawn<Enemy>(m_EnemyRoot, *this);
         actor.SetWorldPosition(e.x, e.y);
         actor.health = e.health;
@@ -335,9 +364,9 @@ try
         actor.attackTimer = e.attackTimer;
         actor.windup = e.windup;
         actor.hitFlash = e.hitFlash;
-        actor.boss = e.boss;
         actor.fast = e.fast;
         actor.species = e.species;
+        --remainingEnemies;
     }
     for (const auto& item : data.loot)
     {

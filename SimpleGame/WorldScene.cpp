@@ -16,7 +16,8 @@ void World::InitializeScene()
     m_LootRoot = m_Scene.Spawn<Actor>(m_Scene.Root()).Id();
     m_LegacyRoot = m_Scene.Spawn<Actor>(m_Scene.Root()).Id();
     m_Player = &m_Scene.Spawn<PlayerActor>(m_Scene.Root(), *this);
-    for (int marker = 0; marker <= StoryActor::Lumea; ++marker)
+    for (int marker = 0; marker < StoryActor::FirstExpeditionMember + StoryActor::ExpeditionSize;
+         ++marker)
     {
         m_Scene.Spawn<StoryActor>(m_VillageRoot, *this, marker);
     }

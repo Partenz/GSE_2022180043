@@ -125,7 +125,14 @@ void World::DrawMiniMap(Renderer& r, float size)
             {
                 r.Ellipse(p, 2, 2, {0.85f, 0.74f, 0.51f});
             }
-            else if (dynamic_cast<const Enemy*>(actor) || dynamic_cast<const StoryActor*>(actor))
+            else if (const auto* story = dynamic_cast<const StoryActor*>(actor))
+            {
+                const Color marker = story->marker >= StoryActor::FirstExpeditionMember
+                                         ? Color{0.78f, 0.81f, 0.87f}
+                                         : Color{0.89f, 0.40f, 0.25f};
+                r.Ellipse(p, 3, 3, marker);
+            }
+            else if (dynamic_cast<const Enemy*>(actor))
             {
                 r.Ellipse(p, 3, 3, {0.89f, 0.40f, 0.25f});
             }

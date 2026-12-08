@@ -160,7 +160,8 @@ PropActor::PropActor(World& world, std::int64_t x, std::int64_t y, Prop type, fl
 {
     if (World::IsSolid(prop))
     {
-        SetCollisionBox(0.5, 0.5);
+        const double half = prop == Prop::VolcanicRidge ? 0.8 : 0.5;
+        SetCollisionBox(half, half);
     }
     occludesPlayer = true;
 }

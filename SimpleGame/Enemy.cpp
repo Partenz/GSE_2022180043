@@ -38,6 +38,13 @@ void Enemy::Update(float dt)
     }
     auto& enemy = *this;
     const auto& player = *m_World.m_Player;
+    const int quest = m_World.m_Story.quest;
+    if (m_World.m_Story.failed || !InStoryHuntingArea(quest, X(), Y()) ||
+        !InStoryHuntingArea(quest, player.X(), player.Y()))
+    {
+        Destroy();
+        return;
+    }
     const double playerDistance = std::hypot(X() - player.X(), Y() - player.Y());
     const bool playerSafe = LevelOne::IsSafe(player.X(), player.Y());
     auto* npc = FindNpcTarget(playerSafe ? 6.0 : (std::min)(6.0, playerDistance));
@@ -50,13 +57,7 @@ void Enemy::Update(float dt)
     if (enemy.health <= 0.0f)
     {
         ++m_World.m_Player->progress.life.kills;
-        const auto& quest = MainQuest(m_World.m_Story.quest);
-        if (quest.task == StoryTask::Combat &&
-            (m_World.m_Story.quest == 6 ? LevelOne::OnInvitationRoute(X(), Y())
-                                        : std::hypot(X() - quest.x, Y() - quest.y) < 12))
-        {
-            m_World.m_Story.combatKills = (std::min)(100000, m_World.m_Story.combatKills + 1);
-        }
+        m_World.m_Story.combatKills = (std::min)(100000, m_World.m_Story.combatKills + 1);
         m_World.GainExperience(enemy.boss ? 40 : 3);
         m_World.SpawnLoot(enemy.X(), enemy.Y(), DropKind::Soul, enemy.boss ? 40 : 8);
         if (enemy.boss || m_World.m_Player->progress.life.kills % 4 == 0)

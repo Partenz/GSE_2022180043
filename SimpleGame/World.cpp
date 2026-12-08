@@ -130,8 +130,8 @@ double World::RoadDistance(double x, double y) const
     {
         distance = (std::min)(distance, std::abs(y - LevelOne::PrimalAltarEntranceY));
     }
-    if (x >= LevelOne::PrimalAltarX - 3 && x <= LevelOne::ArcadionX + 3 &&
-        y >= LevelOne::ArcadionY - 3 && y <= LevelOne::PrimalAltarEntranceY + 3)
+    if (x >= LevelOne::PrimalAltarX - 3 && x <= LevelOne::FirstfireCraterX + 3 &&
+        y >= LevelOne::FirstfireCraterY - 3 && y <= LevelOne::PrimalAltarEntranceY + 3)
     {
         const auto& trail = LevelOne::ArcadionTrail;
         double nearestSquared = distance * distance;
@@ -152,6 +152,46 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
     const double distance = std::hypot(static_cast<double>(x), static_cast<double>(y));
     const double roadDistance = RoadDistance(static_cast<double>(x), static_cast<double>(y));
     const double roadWidth = 1.55 + Noise(x * 0.045 + 12.7, y * 0.045 - 9.1) * 0.35;
+    Tile tile = {
+        Ground::Grass, Prop::None, static_cast<float>(0.93 + Noise(x * 0.055, y * 0.055) * 0.12)};
+    if (LevelOne::InFirstfireCrater(x, y))
+    {
+        const double dx = x - LevelOne::FirstfireCraterX;
+        const double dy = y - LevelOne::FirstfireCraterY;
+        const double radius = std::hypot(dx, dy);
+        const double contour = radius + (Noise(x * 0.09 + 17, y * 0.09 - 42) - 0.5) * 2.8;
+        if (roadDistance < roadWidth && radius > LevelOne::ArcadionBattleRadius)
+        {
+            tile.ground = Ground::VolcanicTrail;
+        }
+        else if (contour >= 16.0 && contour < 21.5)
+        {
+            tile.ground = Ground::VolcanicRim;
+            // Stagger the largest outcrops around the rim and leave the approach open.
+            if (roadDistance > 3.1 && radius > LevelOne::ArcadionBattleRadius + 2.0)
+            {
+                if (x % 3 == 0 && (y - x / 3) % 3 == 0)
+                {
+                    tile.prop = Prop::VolcanicRidge;
+                }
+                else if (hash % 17 == 0)
+                {
+                    tile.prop = Prop::VolcanicRock;
+                }
+            }
+        }
+        else
+        {
+            const double strata = Noise(x * 0.14 + 37, y * 0.14 + 11);
+            tile.ground =
+                radius < 5.0 || strata < 0.49 ? Ground::VolcanicAsh : Ground::VolcanicBasalt;
+            if (radius > 21.0 && roadDistance > 2.8 && hash % 6 == 0)
+            {
+                tile.prop = hash % 5 == 0 ? Prop::VolcanicRock : Prop::CharredTree;
+            }
+        }
+        return tile;
+    }
     const bool arena =
         std::hypot(static_cast<double>(x) - LevelOne::BossX, static_cast<double>(y)) < 6.0;
     const bool workplace =
@@ -161,8 +201,6 @@ Tile World::GenerateTerrain(Coord x, Coord y) const
         std::hypot(static_cast<double>(x) - LevelOne::GardenX,
                    static_cast<double>(y) - LevelOne::GardenY) < LevelOne::GardenClearRadius;
     const bool forestClearing = LevelOne::InForestQuestClearing(x, y);
-    Tile tile = {
-        Ground::Grass, Prop::None, static_cast<float>(0.93 + Noise(x * 0.055, y * 0.055) * 0.12)};
     if (roadDistance < roadWidth || distance < 2.8)
     {
         tile.ground = Ground::Path;
@@ -253,6 +291,7 @@ Tile World::Generate(Coord x, Coord y) const
     else
     {
         if (LevelOne::InErdin(x, y, 1.0) || LevelOne::InForestQuestClearing(x, y) ||
+            LevelOne::InFirstfireCrater(x, y) ||
             std::hypot(static_cast<double>(x) - LevelOne::BossX, static_cast<double>(y)) < 6.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::HuntingX, static_cast<double>(y)) < 3.0 ||
             std::hypot(static_cast<double>(x) - LevelOne::ForestBoundaryX,
@@ -358,6 +397,18 @@ Color World::GroundColor(const Tile& tile)
         break;
     case Ground::Flowers:
         color = {0.38f, 0.46f, 0.29f};
+        break;
+    case Ground::VolcanicTrail:
+        color = {0.37f, 0.28f, 0.22f};
+        break;
+    case Ground::VolcanicAsh:
+        color = {0.28f, 0.23f, 0.21f};
+        break;
+    case Ground::VolcanicBasalt:
+        color = {0.36f, 0.19f, 0.14f};
+        break;
+    case Ground::VolcanicRim:
+        color = {0.22f, 0.18f, 0.17f};
         break;
     default:
         break;
@@ -745,6 +796,8 @@ void World::DrawProp(Renderer& r, double x, double y, Prop prop, float tint)
     const char* asset = nullptr;
     float width = 1.0f;
     float height = 0;
+    float yaw = 0;
+    float depth = 0;
     if (prop == Prop::Tree)
     {
         asset = variant % 3 ? "ENV_EDL_Tree_Oak_A" : "ENV_EDL_Tree_Pine_A";
@@ -762,7 +815,28 @@ void World::DrawProp(Renderer& r, double x, double y, Prop prop, float tint)
         width = 0.8f;
         height = 1.7f;
     }
-    if (asset && DrawEnvironment(r, asset, x, y, width, width, height))
+    else if (prop == Prop::CharredTree)
+    {
+        asset = "ENV_CRA_Tree_Charred";
+        width = 1.6f;
+        height = 2.8f;
+    }
+    else if (prop == Prop::VolcanicRock)
+    {
+        asset = "ENV_CRA_Rock_03";
+        width = 1.25f;
+    }
+    else if (prop == Prop::VolcanicRidge)
+    {
+        asset = "ENV_CRA_DragonSpine_Ridge";
+        width = 3.45f;
+        depth = 1.65f;
+        height = 2.55f + static_cast<float>(variant % 13) * 0.1f;
+        yaw = static_cast<float>(
+            std::atan2(x - LevelOne::FirstfireCraterX, LevelOne::FirstfireCraterY - y));
+    }
+    if (asset &&
+        DrawEnvironment(r, asset, x, y, width, depth > 0 ? depth : width, height, yaw, depth > 0))
     {
         return;
     }
@@ -784,20 +858,30 @@ void World::DrawProp(Renderer& r, double x, double y, Prop prop, float tint)
             r.Polygon({top, {p.x, bottom + 8 * z}, {p.x - half, bottom}}, Shade(leaf, 1.17f));
         }
     }
-    else if (prop == Prop::Rock)
+    else if (prop == Prop::Rock || prop == Prop::VolcanicRock || prop == Prop::VolcanicRidge)
     {
+        const Color stone =
+            prop == Prop::Rock ? Color{0.43f, 0.47f, 0.42f} : Color{0.29f, 0.22f, 0.20f};
         r.Polygon({Offset(p, -15 * z, -3 * z),
                    Offset(p, -10 * z, -19 * z),
                    Offset(p, 6 * z, -23 * z),
                    Offset(p, 17 * z, -8 * z),
                    Offset(p, 11 * z, 3 * z),
                    Offset(p, -5 * z, 6 * z)},
-                  {0.43f, 0.47f, 0.42f});
+                  stone);
         r.Polygon({Offset(p, -10 * z, -19 * z),
                    Offset(p, 6 * z, -23 * z),
                    Offset(p, 3 * z, -7 * z),
                    Offset(p, -15 * z, -3 * z)},
-                  {0.57f, 0.60f, 0.52f});
+                  Shade(stone, 1.3f));
+    }
+    else if (prop == Prop::CharredTree)
+    {
+        const Color bark{0.24f, 0.17f, 0.14f};
+        const Point trunk = Project(x, y, 80);
+        r.Line(p, trunk, 7 * z, bark);
+        r.Line(Offset(trunk, 0, 18 * z), Offset(trunk, -13 * z, 5 * z), 3 * z, bark);
+        r.Line(Offset(trunk, 0, 29 * z), Offset(trunk, 16 * z, 11 * z), 4 * z, bark);
     }
     else if (prop == Prop::Pillar)
     {
@@ -1160,6 +1244,14 @@ void World::DrawTerrain(Renderer& r, const TerrainChunkActor& chunk)
                        m_Zoom,
                        {0.76f, 0.70f, 0.53f, 0.5f});
             }
+            else if (tile.ground == Ground::VolcanicBasalt && h % 5 == 0)
+            {
+                const double side = (h & 8) ? 1.0 : -1.0;
+                const Point bend = Project(worldX + 0.08, worldY - 0.06 * side);
+                const Color ember = Glow({0.74f, 0.22f, 0.08f, 0.8f}, 1.4f);
+                r.Line(Project(worldX - 0.40, worldY + 0.28 * side), bend, 1.3f * m_Zoom, ember);
+                r.Line(bend, Project(worldX + 0.42, worldY + 0.12 * side), m_Zoom, ember);
+            }
             else if (tile.ground == Ground::Flowers)
             {
                 for (int i = 0; i < 3; ++i)
@@ -1185,12 +1277,14 @@ void World::DrawHUD(Renderer& r)
     r.Rect(20, 20, 3, 138, gold);
     r.Text(38, 44, L"삶과 세계 · 제" + std::to_wstring(m_Session.generation) + L"대 여정", gold);
     const bool village = LevelOne::IsSafe(m_Player->X(), m_Player->Y());
+    const bool crater = LevelOne::InFirstfireCrater(m_Player->X(), m_Player->Y());
     const wchar_t* villageName = m_Story.quest == 0 || m_Story.quest >= 37 ? L"에르딘 · 등불 수확제"
                                  : m_Story.quest <= 3 ? L"에르딘 · 붉은 날개"
                                                       : L"에르딘 · 복구의 나날";
     r.Text(38,
            70,
            LevelOne::InCapital(m_Player->X(), m_Player->Y()) ? L"발테른 성도 · 백작령"
+           : crater                                          ? L"첫불의 분화구"
            : village                                         ? villageName
                                                              : L"영지의 길 · 야외",
            ink,

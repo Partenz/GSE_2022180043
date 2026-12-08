@@ -22,11 +22,6 @@ namespace
         return quest == 15 ? 4 : 3;
     }
 
-    int RequiredCombatKills(int quest)
-    {
-        return quest == 28 ? 3 : 2;
-    }
-
     int RequiredBallistaHits(const StoryState& story)
     {
         return story.support == 1 ? 2 : 3;
@@ -84,8 +79,15 @@ void World::SyncStoryActors()
         {
             visible = m_Story.quest == 1 || m_Story.quest == 2 || m_Story.quest == 3 ||
                       m_Story.quest >= 16;
-            pos = m_Story.quest <= 3 ? Position2D{0, 0}
-                                     : Position2D{LevelOne::ArcadionX, LevelOne::ArcadionY};
+            if (m_Story.quest >= 29)
+            {
+                pos = {LevelOne::FirstfireCraterX, LevelOne::FirstfireCraterY};
+            }
+            else
+            {
+                pos = m_Story.quest <= 3 ? Position2D{0, 0}
+                                         : Position2D{LevelOne::DragonNestX, LevelOne::DragonNestY};
+            }
         }
         else if (actor->marker == StoryActor::Lumea)
         {
@@ -95,6 +97,14 @@ void World::SyncStoryActors()
                 const auto& objective = occupiedMarkers.front();
                 pos = {objective.x + 2.5, objective.y - 0.5};
             }
+        }
+        else if (actor->marker >= StoryActor::FirstExpeditionMember)
+        {
+            const int member = actor->marker - StoryActor::FirstExpeditionMember;
+            actor->SetWorldPosition(LevelOne::FirstfireCraterX - 4.5 + (member % 4) * 1.3,
+                                    LevelOne::FirstfireCraterY + 4.0 + (member / 4) * 1.4);
+            actor->SetVisible(m_Story.quest >= 29 && m_Story.quest <= 32);
+            continue;
         }
         else if (actor->marker > 0)
         {
@@ -260,8 +270,8 @@ void World::AdvanceStory()
     m_Story.elapsed = 0;
     m_Story.combatKills = 0;
     m_Story.attackClock = 0;
-    m_Story.dangerX = LevelOne::ArcadionX;
-    m_Story.dangerY = LevelOne::ArcadionY;
+    m_Story.dangerX = LevelOne::FirstfireCraterX;
+    m_Story.dangerY = LevelOne::FirstfireCraterY;
     m_Story.ballistaCooldown = 0;
     m_Story.dragonHealth = 100;
     m_Story.informed = false;
@@ -288,6 +298,8 @@ void World::FailStory(const std::wstring& reason)
         return;
     }
     m_Story.failed = true;
+    m_Scene.ClearChildren(m_EnemyRoot);
+    m_Scene.ClearChildren(m_ProjectileRoot);
     m_Dialog = 0;
     m_ObjectTitle = L"필수 목표 실패 · GAME OVER";
     m_ObjectMessage = reason + L"\nEnter로 퀘스트 시작 체크포인트에서 다시 진행하세요.";
@@ -305,7 +317,7 @@ void World::StoryInteract(int marker)
     if (m_Story.quest == 39 && marker == 0)
     {
         m_ObjectTitle = L"아르카디온의 유해";
-        m_ObjectMessage = L"거대한 백골이 남았습니다. 숲과 사람들은 그의 삶을 기억합니다.";
+        m_ObjectMessage = L"분화구에 거대한 백골이 남았습니다. 사람들은 그의 삶을 기억합니다.";
         return;
     }
     if (marker > 0 && marker < 7 && m_Story.quest >= 37)
@@ -537,7 +549,7 @@ void World::StoryCommand(int choice)
 bool World::HitStoryDragon(double x, double y, float damage)
 {
     if (m_Story.quest < 30 || m_Story.quest > 32 ||
-        std::hypot(x - LevelOne::ArcadionX, y - LevelOne::ArcadionY) > 1.4)
+        std::hypot(x - LevelOne::FirstfireCraterX, y - LevelOne::FirstfireCraterY) > 1.4)
     {
         return false;
     }
@@ -560,10 +572,14 @@ void World::UpdateStory(float dt)
         return;
     }
     const bool arcadionBattle = m_Story.quest >= 30 && m_Story.quest <= 32;
-    const double arcadionDistance =
-        std::hypot(m_Player->X() - LevelOne::ArcadionX, m_Player->Y() - LevelOne::ArcadionY);
-    // Players continuing from the previous arena must be able to reach the forest.
+    const double arcadionDistance = std::hypot(m_Player->X() - LevelOne::FirstfireCraterX,
+                                               m_Player->Y() - LevelOne::FirstfireCraterY);
+    // Start spending the battle timer when the player reaches the crater floor.
     if (arcadionBattle && arcadionDistance > LevelOne::ArcadionBattleRadius)
+    {
+        return;
+    }
+    if (m_Story.quest == 28 && !InStoryHuntingArea(m_Story.quest, m_Player->X(), m_Player->Y()))
     {
         return;
     }

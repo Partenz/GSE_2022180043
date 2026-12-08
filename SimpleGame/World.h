@@ -195,7 +195,6 @@ private:
     void DrawCombatGround(Renderer& r);
 
     void DrawCombatHUD(Renderer& r);
-    std::wstring TutorialGoal() const;
     void InitializeScene();
     void InitializeCapital();
     void SpawnStarterLoot();

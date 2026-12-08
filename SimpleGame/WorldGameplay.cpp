@@ -10,9 +10,6 @@
 
 namespace
 {
-    constexpr double BossX = LevelOne::BossX;
-    constexpr double BossY = LevelOne::BossY;
-    constexpr int BossKills = LevelOne::BossKills;
     constexpr int FlowRadius = 20;
 
     std::pair<std::int64_t, std::int64_t> Cell(double x, double y)
@@ -154,43 +151,23 @@ Point World::FlowDirection(double x, double y) const
 
 void World::SpawnEnemies(float dt)
 {
-    if ((m_Story.quest >= 1 && m_Story.quest <= 3) || (m_Story.quest >= 29 && m_Story.quest <= 38))
+    const int quest = m_Story.quest;
+    const int remaining = RequiredCombatKills(quest) - m_Story.combatKills;
+    if (remaining <= 0 || LevelOne::IsSafe(m_Player->X(), m_Player->Y()))
     {
         return;
-    }
-    if (m_Level.cleared)
-    {
-        return;
-    }
-
-    if (m_Story.quest == 39 && !m_Level.bossSpawned && m_Player->progress.life.kills >= BossKills &&
-        m_Player->progress.level >= 3 && m_Player->progress.weaponRank >= 1)
-    {
-        auto& boss = m_Scene.Spawn<Enemy>(m_EnemyRoot, *this);
-        boss.SetWorldPosition(BossX, BossY);
-        boss.health = 380.0f;
-        boss.maxHealth = boss.health;
-        boss.boss = true;
-        boss.attackTimer = 2.0f;
-
-        m_Level.bossSpawned = true;
-        Notify(L"보스 '잿빛 수호자'가 깨어났습니다. X 32 / Y 0의 공터로 향하세요.");
     }
 
     m_Level.spawnTimer -= dt;
-    if (LevelOne::IsSafe(m_Player->X(), m_Player->Y()) || m_Level.spawnTimer > 0.0f)
+    if (m_Level.spawnTimer > 0.0f || m_Scene.Count<Enemy>() >= static_cast<size_t>(remaining))
     {
         return;
     }
 
-    m_Level.spawnTimer = m_Level.bossSpawned ? 4.0f : 2.2f;
-    if (m_Scene.Count<Enemy>() >= (m_Level.bossSpawned ? 8U : 14U))
-    {
-        return;
-    }
+    m_Level.spawnTimer = 2.2f;
 
     std::uniform_real_distribution<double> angle(0.0, 6.283185307);
-    std::uniform_real_distribution<double> radius(7.0, 11.0);
+    std::uniform_real_distribution<double> radius(5.0, 9.0);
     for (int attempt = 0; attempt < 32; ++attempt)
     {
         const double a = angle(m_Session.random);
@@ -198,8 +175,8 @@ void World::SpawnEnemies(float dt)
         const auto cell = Cell(m_Player->X() + std::cos(a) * r, m_Player->Y() + std::sin(a) * r);
         const double x = static_cast<double>(cell.first);
         const double y = static_cast<double>(cell.second);
-        if (LevelOne::IsSafe(x, y, 1.0) ||
-            m_Navigation.costs.find(cell) == m_Navigation.costs.end() || !Walkable(x, y))
+        if (!InStoryHuntingArea(quest, x, y) || LevelOne::IsSafe(x, y, 1.0) ||
+            !HasNavigationPath(x, y) || !Walkable(x, y))
         {
             continue;
         }
@@ -219,10 +196,10 @@ void World::SpawnEnemies(float dt)
             auto& enemy = m_Scene.Spawn<Enemy>(m_EnemyRoot, *this);
             enemy.SetWorldPosition(x, y);
             const unsigned roll = m_Session.random();
-            enemy.species = m_Story.quest >= 28   ? 4 + roll % 3
-                            : m_Story.quest >= 16 ? 4 + roll % 2
-                            : m_Story.quest >= 12 ? 2 + roll % 2
-                                                  : roll % 2;
+            enemy.species = quest == 28   ? 4 + roll % 3
+                            : quest == 16 ? 4 + roll % 2
+                            : quest == 12 ? 2 + roll % 2
+                                          : roll % 2;
             enemy.fast = enemy.species == 0 || enemy.species == 2 || enemy.species == 4;
             const float health[] = {30, 50, 44, 28, 55, 80, 95};
             enemy.health = health[enemy.species];
@@ -378,21 +355,34 @@ void World::PrepareCombat(float dt)
     m_Session.noticeTimer = (std::max)(0.0f, m_Session.noticeTimer - dt);
     m_Player->progress.invulnerability = (std::max)(0.0f, m_Player->progress.invulnerability - dt);
     m_Player->progress.shootTimer = (std::max)(0.0f, m_Player->progress.shootTimer - dt);
-    m_Navigation.timer -= dt;
-    if (m_Navigation.timer <= 0.0f)
+    const bool hunting =
+        !m_Story.failed && InStoryHuntingArea(m_Story.quest, m_Player->X(), m_Player->Y());
+    if (hunting)
     {
-        BuildFlow();
-        m_Navigation.timer = 0.35f;
+        m_Navigation.timer -= dt;
+        if (m_Navigation.timer <= 0.0f)
+        {
+            BuildFlow();
+            m_Navigation.timer = 0.35f;
+        }
+        SpawnEnemies(dt);
+    }
+    else
+    {
+        m_Navigation.timer = 0.0f;
+        m_Navigation.costs.clear();
     }
 
-    SpawnEnemies(dt);
     if (m_Story.quest >= 31 && m_Story.quest <= 32 && m_Player->progress.shootTimer <= 0)
     {
-        const double dx = LevelOne::ArcadionX - m_Player->X();
-        const double dy = LevelOne::ArcadionY - m_Player->Y();
+        const double dx = LevelOne::FirstfireCraterX - m_Player->X();
+        const double dy = LevelOne::FirstfireCraterY - m_Player->Y();
         const double distance = std::hypot(dx, dy);
         if (distance > 0.01 && distance <= m_Player->progress.AttackRange() &&
-            ClearShot(m_Player->X(), m_Player->Y(), LevelOne::ArcadionX, LevelOne::ArcadionY))
+            ClearShot(m_Player->X(),
+                      m_Player->Y(),
+                      LevelOne::FirstfireCraterX,
+                      LevelOne::FirstfireCraterY))
         {
             auto& shot = m_Scene.Spawn<Projectile>(m_ProjectileRoot, *this);
             shot.SetWorldPosition(m_Player->X(), m_Player->Y());
@@ -413,7 +403,7 @@ void World::PrepareCombat(float dt)
         m_Player->progress.life.healing += healing;
     }
 
-    if (!safe && m_Player->progress.shootTimer <= 0.0f && !m_Level.cleared)
+    if (!safe && hunting && m_Player->progress.shootTimer <= 0.0f)
     {
         const Enemy* target = nullptr;
         double nearest = m_Player->progress.AttackRange();
@@ -423,6 +413,7 @@ void World::PrepareCombat(float dt)
             const double distance =
                 std::hypot(enemy.X() - m_Player->X(), enemy.Y() - m_Player->Y());
             if (enemy.health > 0.0f && distance <= nearest &&
+                InStoryHuntingArea(m_Story.quest, enemy.X(), enemy.Y()) &&
                 ClearShot(m_Player->X(), m_Player->Y(), enemy.X(), enemy.Y()))
             {
                 target = &enemy;
@@ -443,41 +434,6 @@ void World::PrepareCombat(float dt)
             ++m_Player->progress.life.shots;
         }
     }
-}
-
-std::wstring World::TutorialGoal() const
-{
-    if (m_Level.cleared)
-    {
-        return L"레벨 1 완료 · 남은 아이템을 모으고 세계를 탐험하세요.";
-    }
-    if (m_Player->progress.life.pickups < 3)
-    {
-        return L"1. 아이템에 접근해 자동 습득 익히기 (" +
-               std::to_wstring(m_Player->progress.life.pickups) + L"/3)";
-    }
-    if (m_Player->progress.level < 3)
-    {
-        return L"2. 마을 밖에서 자동 전투 · 영혼석을 모아 레벨 3 달성";
-    }
-    if (m_Player->progress.life.kills < BossKills || m_Player->progress.weaponRank < 1)
-    {
-        return L"3. 무기 강화 +1 · 적 처치 " + std::to_wstring(m_Player->progress.life.kills) +
-               L"/12";
-    }
-    for (auto* actor : m_Scene.FindAll<Enemy>())
-    {
-        const auto& enemy = *actor;
-        if (enemy.boss && enemy.health > 0.0f)
-        {
-            return L"4. 잿빛 수호자 처치 · " +
-                   std::to_wstring(static_cast<int>(
-                       std::hypot(enemy.X() - m_Player->X(), enemy.Y() - m_Player->Y()))) +
-                   L"타일\nX " + std::to_wstring(static_cast<int>(enemy.X())) + L" / Y " +
-                   std::to_wstring(static_cast<int>(enemy.Y()));
-        }
-    }
-    return L"4. X 32 / Y 0 공터의 보스 처치";
 }
 
 void World::DrawCombatGround(Renderer& r)
@@ -516,10 +472,6 @@ void World::DrawCombatGround(Renderer& r)
            LevelOne::GardenY,
            LevelOne::GardenClearRadius,
            {0.91f, 0.74f, 0.41f, 0.55f});
-    circle(BossX,
-           BossY,
-           4.5,
-           m_Level.cleared ? Color{0.57f, 0.82f, 0.62f, 0.6f} : Color{0.64f, 0.40f, 0.44f, 0.5f});
     if (m_Session.showRange && !m_Player->progress.dead)
     {
         circle(m_Player->X(),
@@ -551,8 +503,7 @@ void World::DrawCombatHUD(Renderer& r)
     }
     const Color ink = {0.91f, 0.88f, 0.78f};
     const Color gold = {0.94f, 0.76f, 0.42f};
-    const std::wstring goal = m_Story.quest >= 39 ? TutorialGoal() : std::wstring{};
-    const float footer = goal.empty() ? 338.0f : 358.0f + r.TextLines(goal, 272) * 24.0f;
+    const float footer = 338.0f;
     r.Rect(20, 170, 302, footer - 154, {0.08f, 0.14f, 0.14f, 0.94f});
     r.Text(34, 193, L"여정 · 성장과 전투", gold, true);
     const std::wstring hp = L"체력 " +
@@ -590,14 +541,18 @@ void World::DrawCombatHUD(Renderer& r)
     ranges << std::fixed << std::setprecision(1) << L"사거리 " << m_Player->progress.AttackRange()
            << L" · 흡수 " << m_Player->progress.MagnetRange() << L" · V 표시";
     r.Text(34, 310, ranges.str(), ink);
-    if (!goal.empty())
-    {
-        r.Text(34, 338, goal, gold, false, 272);
-    }
+    const bool hunting =
+        !m_Story.failed && InStoryHuntingArea(m_Story.quest, m_Player->X(), m_Player->Y());
+    const bool dragonBattle =
+        !m_Story.failed && m_Story.quest >= 30 && m_Story.quest <= 32 &&
+        std::hypot(m_Player->X() - LevelOne::FirstfireCraterX,
+                   m_Player->Y() - LevelOne::FirstfireCraterY) <= LevelOne::ArcadionBattleRadius;
     r.Text(34,
            footer,
            LevelOne::IsSafe(m_Player->X(), m_Player->Y()) ? L"안전 구역 · 회복 중 · 공격 중지"
-                                                          : L"야외 · 자동 조준 / 자동 발사",
+           : dragonBattle                                 ? L"분화구 · 아르카디온 전투"
+           : hunting                                      ? L"퀘스트 사냥터 · 자동 조준 / 발사"
+                                                          : L"야외 · 탐험 중",
            ink);
 
     if (m_Level.bossSpawned && !m_Level.cleared && !m_Player->progress.dead && m_Width >= 1100)
